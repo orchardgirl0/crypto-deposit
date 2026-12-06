@@ -2823,10 +2823,11 @@ function switchPage(page){
     const [name,pairName,,change,mark,color]=coins[coinIndex];
     const [base,quote='USDT']=pairName.split('/');
     const rate=price();
-    const showReferral = base !== 'USDT' && quote !== 'USDT' && cryptoTickers.has(base) && cryptoTickers.has(quote);
+    const isNonUsdtCryptoPair = base !== 'USDT' && quote !== 'USDT' && cryptoTickers.has(base) && cryptoTickers.has(quote);
+    const showReferral = isNonUsdtCryptoPair || pairName === 'ETH/USDT';
     const quoteBudget = quote === 'BTC' ? 2.42 / Number(coins[0][2].replaceAll(' ', '').replace(',', '.')) : 2.42;
     const maxQty=buying ? Math.floor(quoteBudget/(rate*(1+feeRate))*1e8)/1e8 : (base==='BTC'?.0504685:base==='ETH'?1.2:.021);
-    const formatQuote = showReferral ? number : money;
+    const formatQuote = isNonUsdtCryptoPair ? number : money;
     const icon=catalogIcon(pairName,mark);
     ticket.innerHTML=`<div class="order-head"><button class="order-back" aria-label="Назад к активу">‹</button><div class="order-toggle"><button aria-pressed="${buying}">Купить</button><button aria-pressed="${!buying}">Продать</button></div><div class="order-market"><b class="order-mini" style="background:${color}">${icon}</b>${base}/${quote}</div><h1>${formatQuote(rate)}</h1><b style="color:${change.startsWith('+')?'#45ce70':'#ff414a'}">${change} за сегодня</b></div>
     <form class="order-form"><b class="order-kind">Рыночная</b><label class="order-amount"><input aria-label="Количество ${base}" inputmode="decimal" autocomplete="off" placeholder="0 ${base}"><strong>${base}</strong></label><button type="button" class="order-max">${buying?'Хватит на':'Доступно'} ${number(maxQty)} ${base}</button><p class="order-error" role="alert"></p><button class="order-primary" type="submit">${buying?'Покупка':'Продажа'}</button><small>Точную сумму и комиссию<br>рассчитаем в момент сделки</small></form>`;
@@ -2852,7 +2853,7 @@ function switchPage(page){
           <span class="receipt-referral-copy"><strong>Пригласите друзей</strong><small>Вам — 20% от комиссий друга, другу — 1&nbsp;000&nbsp;₽</small></span>
           <span class="receipt-referral-arrow" aria-hidden="true">›</span>
         </button>` : '';
-      ticket.innerHTML=`<div class="order-receipt"><button class="order-close">Закрыть</button><div class="order-emblem" style="background:${color}">${icon}<i>✓</i></div><strong>${name}</strong><small>${base}/${quote}</small><h1>${buying?'+'+number(qty)+' '+base:'+'+formatQuote(total)+' '+quote}</h1><dl><div><dt>Средняя цена ${buying?'покупки':'продажи'}</dt><dd>${formatQuote(rate)}${showReferral?' '+quote:''}</dd></div><div><dt>Количество</dt><dd>${number(qty)} ${base}</dd></div><div><dt>Комиссия</dt><dd>${number(fee)} ${quote}</dd></div></dl>${referralCard}<button class="order-primary">Понятно</button></div>`;
+      ticket.innerHTML=`<div class="order-receipt"><button class="order-close">Закрыть</button><div class="order-emblem" style="background:${color}">${icon}<i>✓</i></div><strong>${name}</strong><small>${base}/${quote}</small><h1>${buying?'+'+number(qty)+' '+base:'+'+formatQuote(total)+' '+quote}</h1><dl><div><dt>Средняя цена ${buying?'покупки':'продажи'}</dt><dd>${formatQuote(rate)}${isNonUsdtCryptoPair?' '+quote:''}</dd></div><div><dt>Количество</dt><dd>${number(qty)} ${base}</dd></div><div><dt>Комиссия</dt><dd>${number(fee)} ${quote}</dd></div></dl>${referralCard}<button class="order-primary">Понятно</button></div>`;
       ticket.querySelector('.order-close').onclick=leaveOrder;
       ticket.querySelector('.order-primary').onclick=()=>{
         resumeCollection=false;
