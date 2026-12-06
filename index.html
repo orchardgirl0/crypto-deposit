@@ -228,21 +228,39 @@ body.in-history main:first-of-type{display:none}
 .portfolio-search-row{display:flex;align-items:center;gap:.65rem}
 .portfolio-search-row .search{flex:1;min-width:0}
 .portfolio-search-row .search input{min-width:0}
-.referral-gift{display:grid;place-items:center;flex:none;width:3.25rem;height:3.25rem;border-radius:50%;background:#eee8fc}
+.referral-gift{display:grid;place-items:center;flex:none;width:3.25rem;height:3.25rem;border:0;padding:0;border-radius:50%;background:#eee8fc;cursor:pointer}
 .referral-gift svg{display:block;width:1.75rem;height:1.75rem}
+#referral-screen{
+  position:fixed;inset:0;margin:auto;width:min(100%,33.6rem);height:100dvh;
+  max-width:none;max-height:none;box-sizing:border-box;border:0;border-radius:3.6rem;
+  padding:0 1.45rem max(2rem,env(safe-area-inset-bottom));background:#fff;color:var(--text);overflow:auto
+}
+#referral-screen::backdrop{background:#41484e}
+.referral-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:5.5rem;gap:.45rem}
+.referral-header strong{grid-column:2;font-size:1.55rem}
+.referral-close{justify-self:start;border:0;padding:.6rem 0;background:none;color:#246ac2;font:inherit;font-size:1.25rem;cursor:pointer}
+.referral-offer{text-align:center}
+.referral-art{display:block;width:min(100%,28rem,50dvh);height:auto;margin:.65rem auto 1.65rem}
+.referral-offer h1{margin:0;font-size:2.55rem;line-height:1.08;letter-spacing:-.035em;color:#242629}
+.referral-offer p{margin:1rem auto 1.65rem;max-width:28rem;font-size:1.48rem;line-height:1.32}
+.referral-cta{width:100%;border:0;border-radius:1.35rem;padding:1.45rem;background:#ffdf28;color:#242629;font:inherit;font-weight:600;font-size:1.5rem;cursor:pointer}
+.referral-offer .referral-feedback{margin:1rem auto 0;color:#606a75;font-size:1.25rem}
+.referral-offer .referral-feedback:empty{margin:0}
+@media(max-width:600px){#referral-screen{border-radius:0}}
+
 </style>
 <header class="status">9:41<svg viewBox="0 0 112 24" aria-hidden="true"><path d="M1 20v-6h4v6zm7 0V10h4v10zm7 0V6h4v14zm7 0V2h4v18z"/><path d="M39 8q12-11 24 0m-20 4q8-7 16 0m-12 4q4-4 8 0" fill="none" stroke="black" stroke-width="3.5"/><circle cx="51" cy="19" r="2"/><rect x="74" y="3" width="33" height="17" rx="5" fill="none" stroke="#888"/><rect x="76" y="5" width="29" height="13" rx="3"/><path d="M109 9h2v5h-2z"/></svg></header>
 <main>
 <div class="portfolio-search-row">
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 7 7"/></svg><input type="search" aria-label="Поиск актива" placeholder="Актив"></label>
-<span class="referral-gift" role="img" aria-label="Подарок">
+<button class="referral-gift" type="button" aria-label="Пригласить друзей" aria-haspopup="dialog" aria-controls="referral-screen">
   <svg viewBox="0 0 32 32" aria-hidden="true">
     <path d="M16 10C10 10 7.5 7 7.5 2h3.8c3 0 4.7 2.2 4.7 6 0-3.8 1.7-6 4.7-6h3.8c0 5-2.5 8-8.5 8Z" fill="#9871f4"/>
     <path d="M3.5 13h25v11a6 6 0 0 1-6 6h-19Z" fill="#895cf1"/>
     <path d="M13 13h6v12a5 5 0 0 1-5 5h-1Z" fill="#bda4fa"/>
     <path d="M2 9h28v5.5H2Z" fill="#713de7"/>
   </svg>
-</span>
+</button>
 </div>
 <section class="summary"><div class="balance"><strong>4 240 766 ₽</strong><b>USDT</b></div><div class="gain"><span>+784 117,63 ₽ · 18,49%</span>за всё время</div><div class="actions"></div></section>
 <button id="pending-card" hidden><span><strong>Пополнение на проверке</strong><small>Нажмите чтобы узнать подробнее</small></span><i aria-hidden="true"></i></button>
@@ -2614,4 +2632,31 @@ document.querySelectorAll('#assets .row').forEach((row,i)=>{
  row.onclick=()=>openWalletAsset(i,row);
  row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();row.click();}};
 });
-</script></html>
+</script>
+<dialog id="referral-screen" aria-labelledby="referral-heading">
+  <header class="referral-header">
+    <button class="referral-close" type="button" autofocus>Закрыть</button>
+    <strong>Приглашайте друзей</strong>
+  </header>
+  <div class="referral-offer">
+    <img class="referral-art" src="icons/referral-gift.webp" alt="" width="768" height="768">
+    <h1 id="referral-heading">Рекомендуйте Т-Крипто</h1>
+    <p>Вы получите 20% от комиссий друга, а друг — 1&nbsp;000&nbsp;₽.</p>
+    <button class="referral-cta" type="button">Рекомендовать</button>
+    <p class="referral-feedback" role="status"></p>
+  </div>
+</dialog>
+<script>
+{
+  const referralScreen = document.querySelector('#referral-screen');
+  const referralFeedback = referralScreen.querySelector('.referral-feedback');
+
+  document.querySelector('.referral-gift').addEventListener('click', () => referralScreen.showModal());
+  referralScreen.querySelector('.referral-close').addEventListener('click', () => referralScreen.close());
+  referralScreen.addEventListener('close', () => { referralFeedback.textContent = ''; });
+  referralScreen.querySelector('.referral-cta').addEventListener('click', () => {
+    referralFeedback.textContent = 'Реферальные ссылки появятся после подключения программы.';
+  });
+}
+</script>
+</html>
