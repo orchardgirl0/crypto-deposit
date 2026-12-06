@@ -305,6 +305,24 @@ button.referral-person{cursor:pointer}
 .referral-share-status:empty{margin:0}
 #referral-copy-url{margin-top:.35rem;padding:.65rem .8rem;border:1px solid #bdc9dc;border-radius:.75rem;font-size:1.1rem}
 @media(max-width:600px){#referral-screen{border-radius:0}}
+body.friend-home-active > main:first-of-type{display:none}
+#friend-home{scrollbar-width:none;padding-bottom:2.5rem}
+.friend-brand{display:flex;align-items:center;gap:.55rem;padding:.2rem 0 1.15rem;border-bottom:1px solid #e4e6e9;font-size:1.55rem;font-weight:800}
+.friend-brand-mark{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:.65rem;background:#ffdf28;color:var(--text)}
+.friend-hero{text-align:center;padding:2.15rem 0 0}
+.friend-hero h1{max-width:22ch;text-wrap:balance;margin:0 auto;font-size:2.85rem;line-height:1.06;letter-spacing:-.04em}
+.friend-hero p{margin:.95rem auto 1.5rem;font-size:1.43rem;line-height:1.4;max-width:29ch}
+.friend-hero button{width:auto;padding:1.15rem 1.65rem;min-height:4.15rem}
+.friend-art{display:block;width:min(100%,30.7rem,60dvh);height:auto;margin:1.3rem auto .3rem}
+.friend-bonus{background:var(--soft);border-radius:var(--card-radius);padding:1.35rem 1.45rem;margin-top:.4rem}
+.friend-bonus h2,.friend-steps h2{margin:0 0 .65rem;font-size:var(--section-text)}
+.friend-bonus p{margin:0;font-size:1.29rem;line-height:1.42}
+.friend-steps{margin-top:1.7rem}
+.friend-steps ol{list-style:none;padding:0;margin:.9rem 0 1.35rem;display:grid;gap:.65rem;counter-reset:friend-step}
+.friend-steps li{display:flex;align-items:center;gap:.8rem;background:var(--soft);border-radius:1.25rem;padding:.85rem 1rem;font-size:1.24rem;line-height:1.37}
+.friend-steps li::before{counter-increment:friend-step;content:counter(friend-step);flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:.65rem;background:#41484e;color:white;font-weight:700}
+.friend-steps strong{display:block;margin-bottom:.15rem}
+
 
 </style>
 <header class="status">9:41<svg viewBox="0 0 112 24" aria-hidden="true"><path d="M1 20v-6h4v6zm7 0V10h4v10zm7 0V6h4v14zm7 0V2h4v18z"/><path d="M39 8q12-11 24 0m-20 4q8-7 16 0m-12 4q4-4 8 0" fill="none" stroke="black" stroke-width="3.5"/><circle cx="51" cy="19" r="2"/><rect x="74" y="3" width="33" height="17" rx="5" fill="none" stroke="#888"/><rect x="76" y="5" width="29" height="13" rx="3"/><path d="M109 9h2v5h-2z"/></svg></header>
@@ -322,7 +340,30 @@ button.referral-person{cursor:pointer}
 </div>
 <section class="summary"><div class="balance"><strong>4 240 766 ₽</strong><b>USDT</b></div><div class="gain"><span>+784 117,63 ₽ · 18,49%</span>за всё время</div><div class="actions"></div></section>
 <button id="pending-card" hidden><span><strong>Пополнение на проверке</strong><small>Нажмите чтобы узнать подробнее</small></span><i aria-hidden="true"></i></button>
-<section><h2>Активы</h2><div id="assets"></div></section><section><h2>Валюта</h2><div id="currency"></div></section><section class="portfolio-predictions" aria-labelledby="portfolio-predictions-title" hidden><h2 id="portfolio-predictions-title">Мои прогнозы</h2><div id="portfolio-event-positions"></div></section><p id="empty" hidden>Ничего не найдено</p></main><main id="history" hidden aria-labelledby="history-title">
+<section><h2>Активы</h2><div id="assets"></div></section><section><h2>Валюта</h2><div id="currency"></div></section><section class="portfolio-predictions" aria-labelledby="portfolio-predictions-title" hidden><h2 id="portfolio-predictions-title">Мои прогнозы</h2><div id="portfolio-event-positions"></div></section><p id="empty" hidden>Ничего не найдено</p></main>
+<main id="friend-home" aria-labelledby="friend-home-title" hidden>
+  <header class="friend-brand"><span class="friend-brand-mark" aria-hidden="true">Т</span>Т-Крипто</header>
+  <div class="friend-hero">
+    <h1 id="friend-home-title">Мария рекомендует Т-Крипто</h1>
+    <p id="friend-home-intro">Откройте счёт по её приглашению и получите 1&nbsp;000&nbsp;₽ после выполнения условий.</p>
+    <button class="referral-cta" data-friend-open type="button">Открыть счёт</button>
+    <img class="friend-art" src="icons/referral-gift.webp" alt="" width="960" height="720">
+  </div>
+  <div class="friend-bonus">
+    <h2>Подарок — 1&nbsp;000&nbsp;₽</h2>
+    <p>Откройте счёт по рекомендации Марии и наберите торговый оборот от 100&nbsp;000&nbsp;₽ в парах «криптовалюта — криптовалюта».</p>
+  </div>
+  <div class="friend-steps">
+    <h2>Как получить бонус</h2>
+    <ol>
+      <li><span><strong>Откройте счёт</strong>Начните оформление по приглашению Марии.</span></li>
+      <li><span><strong>Пополните счёт</strong>Пополните баланс, чтобы начать торговать.</span></li>
+      <li><span><strong>Наберите нужный оборот</strong>Совершайте сделки, в которых одна криптовалюта обменивается на другую.</span></li>
+    </ol>
+    <button class="referral-cta" data-friend-open type="button">Открыть счёт</button>
+  </div>
+</main>
+<main id="history" hidden aria-labelledby="history-title">
 <header class="picker-bar"><button class="picker-back" id="history-back" aria-label="Назад в портфель"></button><h1 id="history-title" tabindex="-1">Криптосчет</h1></header>
 <div class="history-tabs"><button id="history-tab" aria-pressed="true">Операции</button><button id="orders-tab" aria-pressed="false">Активные заявки</button></div>
 <div id="history-list"><h2>Сегодня</h2><div id="history-today"></div><h2>Вчера</h2><div id="history-yesterday"></div></div>
@@ -386,6 +427,7 @@ button.referral-person{cursor:pointer}
 <label class="scenario-switch">Активное пополнение<input type="checkbox" role="switch" id="active-deposit"></label>
 <label class="scenario-switch">Отмененное пополнение<input type="checkbox" role="switch" id="cancelled-deposit"></label>
 <label class="scenario-switch">Ночное время<input type="checkbox" role="switch" id="night-mode"></label>
+<label class="scenario-switch">Друг<input type="checkbox" role="switch" id="friend-mode"></label>
 </div></dialog>
 <main id="maintenance" hidden aria-labelledby="maintenance-title">
 <header class="picker-bar"><button class="picker-back" id="maintenance-back" aria-label="Назад к сетям"></button><h1 id="maintenance-asset"></h1></header>
@@ -1399,6 +1441,7 @@ function switchPage(page){
   host.hidden=page==='home'||page==='chat';
   support.hidden=page!=='chat';
   if(page==='chat')selectChatThread(true);
+  renderFriendHome(page);
   if(!host.hidden)showCatalogPage(page);
 }
 
@@ -3060,10 +3103,78 @@ document.querySelectorAll('#assets .row').forEach((row,i)=>{
     });
   }
 
-  if (new URLSearchParams(location.search).get('ref') === 'maria') {
-    referralRole = 'friend';
-    switchPage('chat');
+}
+</script>
+<script>
+const friendHome = document.querySelector('#friend-home');
+const friendMode = document.querySelector('#friend-mode');
+const friendOpenButtons = friendHome.querySelectorAll('[data-friend-open]');
+const friendScenarioKey = 'crypto-deposit.friend-home.v1';
+let friendScenario = {};
+try {
+  friendScenario = JSON.parse(localStorage.getItem(friendScenarioKey)) || {};
+} catch {
+  // The simulator also works with the setting in memory.
+}
+
+function saveFriendHome() {
+  try {
+    localStorage.setItem(friendScenarioKey, JSON.stringify(friendScenario));
+  } catch {
+    // Keep the setting in memory if browser storage is unavailable.
   }
 }
+
+function renderFriendHome(page) {
+  const showFriend = friendMode.checked && page === 'home';
+  friendHome.hidden = !showFriend;
+  document.body.classList.toggle('friend-home-active', showFriend);
+  if (!showFriend) return;
+
+  const opened = friendScenario.opened === true;
+  friendHome.querySelector('#friend-home-title').textContent = opened
+    ? 'Демо-счёт открыт'
+    : 'Мария рекомендует Т-Крипто';
+  friendHome.querySelector('#friend-home-intro').textContent = opened
+    ? 'В чате можно посмотреть условия получения подарка.'
+    : 'Откройте счёт по её приглашению и получите 1 000 ₽ после выполнения условий.';
+  friendOpenButtons.forEach(button => { button.textContent = opened ? 'Перейти в чат' : 'Открыть счёт'; });
+}
+
+const inviteLocation = new URL(location.href);
+const fromMaria = inviteLocation.searchParams.get('ref') === 'maria';
+friendMode.checked = fromMaria || friendScenario.enabled === true;
+if (fromMaria) {
+  friendScenario.enabled = true;
+  referralRole = 'friend';
+  saveFriendHome();
+  saveReferralChat();
+}
+
+friendMode.addEventListener('change', () => {
+  friendScenario.enabled = friendMode.checked;
+  referralRole = friendMode.checked ? 'friend' : 'master';
+  if (!friendMode.checked && new URLSearchParams(location.search).get('ref') === 'maria') {
+    const currentUrl = new URL(location.href);
+    currentUrl.searchParams.delete('ref');
+    window.history.replaceState(null, '', currentUrl);
+  }
+  saveFriendHome();
+  saveReferralChat();
+  renderFriendHome(nav.dataset.page || 'home');
+});
+
+friendOpenButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    friendScenario.opened = true;
+    referralRole = 'friend';
+    saveFriendHome();
+    saveReferralChat();
+    switchPage('chat');
+    chatRoles.querySelector('input:checked').focus();
+  });
+});
+
+renderFriendHome(nav.dataset.page || 'home');
 </script>
 </html>
