@@ -1327,15 +1327,14 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 #crypto-app-demo .order-receipt dl div{display:flex;justify-content:space-between;align-items:center;gap:0.6892rem;min-height:4.3077rem;font-size:1.2923rem}
 #crypto-app-demo .order-receipt dd{margin:0;text-align:right}
 #crypto-app-demo .receipt-referral{
-  display:flex;align-items:center;gap:.85rem;width:100%;margin:0 0 1.05rem;padding:1.05rem;
-  border-radius:1.35rem;background:#f2edfc;color:#292340;text-align:left
+  display:flex;align-items:flex-start;gap:.9rem;width:100%;margin:0 0 1.05rem;padding:1.15rem 1.4646rem;
+  border-radius:var(--card-radius);background:var(--soft);color:var(--text);text-align:left
 }
-#crypto-app-demo .receipt-referral-icon{display:grid;place-items:center;flex:none;width:3.25rem;height:3.25rem;border-radius:50%;background:#e5d8fa;color:#7042c4}
-#crypto-app-demo .receipt-referral-icon svg{width:1.7rem;height:1.7rem}
-#crypto-app-demo .receipt-referral-copy{flex:1}
-#crypto-app-demo .receipt-referral-copy strong{display:block;font-size:1.42rem}
-#crypto-app-demo .receipt-referral-copy small{margin:.35rem 0 0;color:#564a6c;font-size:1.15rem;line-height:1.35}
-#crypto-app-demo .receipt-referral-arrow{color:#7042c4;font-size:1.65rem;flex:none}
+#crypto-app-demo .receipt-referral-icon svg{width:1.65rem;height:1.65rem}
+#crypto-app-demo .receipt-referral-copy{min-width:0}
+#crypto-app-demo .receipt-referral-copy strong{display:block;font-size:var(--row-text);font-weight:700}
+#crypto-app-demo .receipt-referral-copy small{margin:.35rem 0 0;color:#686e75;font-size:var(--caption-text);line-height:1.35}
+#crypto-app-demo .receipt-referral-link{display:block;margin-top:.55rem;color:var(--link);font-size:var(--caption-text);font-weight:600}
 
 </style>
 <style>
@@ -2847,11 +2846,10 @@ function switchPage(page){
       document.body.classList.add('receipt-open');
       const referralCard = showReferral ? `
         <button class="receipt-referral" type="button" aria-haspopup="dialog">
-          <span class="receipt-referral-icon" aria-hidden="true">
+          <span class="cd-icon receipt-referral-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10M2.5 6.5h19v4h-19zM12 6.5V20m0-13.5c-1-5-7.5-5-6 0m6 0c1-5 7.5-5 6 0"/></svg>
           </span>
-          <span class="receipt-referral-copy"><strong>Пригласите друзей</strong><small>Вам — 20% от комиссий друга, другу — 1&nbsp;000&nbsp;₽</small></span>
-          <span class="receipt-referral-arrow" aria-hidden="true">›</span>
+          <span class="receipt-referral-copy"><strong>Пригласите друзей</strong><small>Вам — 20% от комиссий друга, другу — 1&nbsp;000&nbsp;₽</small><span class="receipt-referral-link">Подробнее</span></span>
         </button>` : '';
       ticket.innerHTML=`<div class="order-receipt"><button class="order-close">Закрыть</button><div class="order-emblem" style="background:${color}">${icon}<i>✓</i></div><strong>${name}</strong><small>${base}/${quote}</small><h1>${buying?'+'+number(qty)+' '+base:'+'+formatQuote(total)+' '+quote}</h1><dl><div><dt>Средняя цена ${buying?'покупки':'продажи'}</dt><dd>${formatQuote(rate)}${isNonUsdtCryptoPair?' '+quote:''}</dd></div><div><dt>Количество</dt><dd>${number(qty)} ${base}</dd></div><div><dt>Комиссия</dt><dd>${number(fee)} ${quote}</dd></div></dl>${referralCard}<button class="order-primary">Понятно</button></div>`;
       ticket.querySelector('.order-close').onclick=leaveOrder;
