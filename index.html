@@ -249,25 +249,25 @@ body.in-history main:first-of-type{display:none}
 #referral-screen::backdrop{background:#41484e}
 .referral-header{position:sticky;top:0;z-index:1;background:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:5.5rem;gap:.45rem}
 .referral-header strong{grid-column:2;font-size:1.55rem}
-.referral-close{justify-self:start;border:0;padding:.6rem 0;background:none;color:#246ac2;font:inherit;font-size:1.25rem;cursor:pointer}
+.referral-close{justify-self:start;border:0;padding:.6rem 0;background:none;color:#267afa;font:inherit;font-size:1.25rem;cursor:pointer}
 .referral-offer{text-align:center}
 .referral-art{display:block;width:min(100%,30.7rem,66dvh);height:auto;margin:.65rem auto 1.65rem}
-.referral-offer h1{margin:0;font-size:2.55rem;line-height:1.08;letter-spacing:-.035em;color:#242629}
+.referral-offer h1{margin:0;font-size:2.55rem;line-height:1.08;letter-spacing:-.035em}
 .referral-offer p{margin:1rem auto 1.65rem;max-width:28rem;font-size:1.48rem;line-height:1.32}
-.referral-cta{width:100%;border:0;border-radius:1.35rem;padding:1.45rem;background:#ffdf28;color:#242629;font:inherit;font-weight:600;font-size:1.5rem;cursor:pointer}
-.referral-card{margin-top:1.55rem;padding:1.45rem;border-radius:1.85rem;background:#fff;box-shadow:0 .4rem 1.65rem #2222}
+.referral-cta{width:100%;border:0;border-radius:1.35rem;padding:1.45rem;background:#ffdf28;color:var(--text);font:inherit;font-weight:600;font-size:1.5rem;cursor:pointer}
+.referral-card{margin-top:1.55rem;padding:1.45rem;border-radius:1.85rem;background:#fff;box-shadow:var(--card-shadow)}
 .referral-card h2{margin:0;font-size:1.75rem;line-height:1.2}
-.referral-caption{margin:.5rem 0 0;color:#626c77;font-size:1.28rem;line-height:1.35}
+.referral-caption{margin:.5rem 0 0;color:#686e75;font-size:1.28rem;line-height:1.35}
 .referral-people{display:flex;gap:.45rem;overflow-x:auto;margin:1.05rem 0 0;padding:.3rem .2rem .65rem;list-style:none}
 .referral-people li{flex:0 0 5.2rem;min-width:0}
 .referral-person{display:grid;justify-items:center;align-content:start;gap:.45rem;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:1.05rem;line-height:1.25;text-align:center;overflow-wrap:anywhere}
 button.referral-person{cursor:pointer}
-.referral-avatar{display:grid;place-items:center;position:relative;width:3.85rem;height:3.85rem;border-radius:50%;background:#e4e6ec;color:#4f5767;font-size:1.45rem;font-weight:650}
-.referral-check{display:grid;place-items:center;position:absolute;right:-.2rem;bottom:-.1rem;width:1.35rem;height:1.35rem;border:.15rem solid white;border-radius:50%;background:#14824a;color:white;font-size:.8rem}
-.referral-faq{background:#f5f6f8;box-shadow:none}
-.referral-question{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.05rem 0;border:0;border-bottom:1px solid #e4e7eb;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;font-size:1.3rem;line-height:1.3}
-.referral-question::after{content:'';flex:none;width:.55rem;height:.55rem;border:solid #697482;border-width:0 .13rem .13rem 0;transform:rotate(-45deg);margin-right:.2rem}
-.referral-faq .referral-how{justify-content:center;margin-top:1rem;border:0;border-radius:1rem;background:#e9edf4;color:#246ac2}
+.referral-avatar{display:grid;place-items:center;position:relative;width:3.85rem;height:3.85rem;border-radius:50%;background:#767b82;color:white;font-size:1.45rem;font-weight:650}
+.referral-check{display:grid;place-items:center;position:absolute;right:-.2rem;bottom:-.1rem;width:1.35rem;height:1.35rem;border:.15rem solid white;border-radius:50%;background:#087b36;color:white;font-size:.8rem}
+.referral-faq{background:var(--soft);box-shadow:none}
+.referral-question{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.05rem 0;border:0;border-bottom:1px solid #e4e6e9;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;font-size:1.3rem;line-height:1.3}
+.referral-question::after{content:'';flex:none;width:.55rem;height:.55rem;border:solid #89929b;border-width:0 .13rem .13rem 0;transform:rotate(-45deg);margin-right:.2rem}
+.referral-faq .referral-how{justify-content:center;margin-top:1rem;border:0;border-radius:1rem;background:#eff0f1;color:#267afa}
 .referral-how::after{content:none}
 #referral-answer{
   position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,33.6rem);height:88dvh;
@@ -275,7 +275,7 @@ button.referral-person{cursor:pointer}
   padding:0 1.45rem max(2rem,env(safe-area-inset-bottom));background:#fff;color:var(--text);overflow:auto;
   overscroll-behavior:contain
 }
-#referral-answer::backdrop{background:#24293455}
+#referral-answer::backdrop{background:#0007}
 .referral-answer-toolbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;min-height:4.7rem;background:#fff}
 #referral-answer-title{margin:.65rem 0 1.45rem;font-size:2.55rem;line-height:1.12;letter-spacing:-.03em}
 .referral-answer-copy p{margin:0 0 1.15rem;font-size:1.45rem;line-height:1.43}
