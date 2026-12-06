@@ -349,7 +349,7 @@ body.friend-home-active > main:first-of-type{display:none}
   <header class="friend-brand"><span class="friend-brand-mark" aria-hidden="true">Т</span>Т-Крипто</header>
   <div class="friend-hero">
     <h1 id="friend-home-title">Мария рекомендует Т-Крипто</h1>
-    <p id="friend-home-intro">Откройте счёт по приглашению и получите 1&nbsp;000&nbsp;₽ в подарок по условиям программы.</p>
+    <p>Откройте счёт по приглашению и получите 1&nbsp;000&nbsp;₽ в подарок по условиям программы.</p>
     <button class="referral-cta" data-friend-open type="button">Открыть счёт</button>
     <img class="friend-art" src="icons/referral-gift.webp" alt="" width="960" height="720">
   </div>
@@ -3163,7 +3163,7 @@ try {
 
 function saveFriendHome() {
   try {
-    localStorage.setItem(friendScenarioKey, JSON.stringify(friendScenario));
+    localStorage.setItem(friendScenarioKey, JSON.stringify({enabled:friendScenario.enabled}));
   } catch {
     // Keep the setting in memory if browser storage is unavailable.
   }
@@ -3173,16 +3173,6 @@ function renderFriendHome(page) {
   const showFriend = friendMode.checked && page === 'home';
   friendHome.hidden = !showFriend;
   document.body.classList.toggle('friend-home-active', showFriend);
-  if (!showFriend) return;
-
-  const opened = friendScenario.opened === true;
-  friendHome.querySelector('#friend-home-title').textContent = opened
-    ? 'Демо-счёт открыт'
-    : 'Мария рекомендует Т-Крипто';
-  friendHome.querySelector('#friend-home-intro').textContent = opened
-    ? 'В чате можно посмотреть условия получения подарка.'
-    : 'Откройте счёт по приглашению и получите 1 000 ₽ в подарок по условиям программы.';
-  friendOpenButton.textContent = opened ? 'Перейти в чат' : 'Открыть счёт';
 }
 
 const inviteLocation = new URL(location.href);
@@ -3209,9 +3199,7 @@ friendMode.addEventListener('change', () => {
 });
 
 friendOpenButton.addEventListener('click', () => {
-  friendScenario.opened = true;
   referralRole = 'friend';
-  saveFriendHome();
   saveReferralChat();
   switchPage('chat');
   chatRoles.querySelector('input:checked').focus();
