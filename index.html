@@ -265,17 +265,22 @@ button.referral-person{cursor:pointer}
 .referral-invite-list li + li{border-top:1px solid #e8eaee}
 .referral-invite-list span{color:#626c77;text-align:right}
 .referral-faq{background:#f5f6f8;box-shadow:none}
-.referral-faq details{border-bottom:1px solid #e4e7eb}
-.referral-faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.05rem 0;cursor:pointer;font-size:1.3rem;line-height:1.3;list-style:none}
-.referral-faq summary::-webkit-details-marker{display:none}
-.referral-faq summary::after{content:'';flex:none;width:.55rem;height:.55rem;border:solid #697482;border-width:0 .13rem .13rem 0;transform:rotate(-45deg)}
-.referral-faq details[open] summary::after{transform:rotate(45deg)}
-.referral-faq details p{margin:0 0 1rem;font-size:1.2rem;line-height:1.45;color:#525c68}
-.referral-faq .referral-how{margin-top:1rem;border:0}
-.referral-how summary{justify-content:center;border-radius:1rem;background:#e9edf4;color:#246ac2}
-.referral-how summary::after{content:none}
-.referral-how[open] p{margin:.9rem 0 0}
-
+.referral-question{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.05rem 0;border:0;border-bottom:1px solid #e4e7eb;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;font-size:1.3rem;line-height:1.3}
+.referral-question::after{content:'';flex:none;width:.55rem;height:.55rem;border:solid #697482;border-width:0 .13rem .13rem 0;transform:rotate(-45deg);margin-right:.2rem}
+.referral-faq .referral-how{justify-content:center;margin-top:1rem;border:0;border-radius:1rem;background:#e9edf4;color:#246ac2}
+.referral-how::after{content:none}
+#referral-answer{
+  position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,33.6rem);height:88dvh;
+  max-width:none;max-height:none;box-sizing:border-box;border:0;border-radius:1.65rem 1.65rem 0 0;
+  padding:0 1.45rem max(2rem,env(safe-area-inset-bottom));background:#fff;color:var(--text);overflow:auto;
+  overscroll-behavior:contain
+}
+#referral-answer::backdrop{background:#24293455}
+.referral-answer-toolbar{position:sticky;top:0;z-index:1;display:flex;align-items:center;min-height:4.7rem;background:#fff}
+#referral-answer-title{margin:.65rem 0 1.45rem;font-size:2.55rem;line-height:1.12;letter-spacing:-.03em}
+.referral-answer-copy p{margin:0 0 1.15rem;font-size:1.45rem;line-height:1.43}
+.referral-answer-related .referral-question:last-child{border-bottom:0;padding-bottom:0}
+.referral-answer-related h2{margin-bottom:.55rem}
 @media(max-width:600px){#referral-screen{border-radius:0}}
 
 </style>
@@ -2711,28 +2716,75 @@ document.querySelectorAll('#assets .row').forEach((row,i)=>{
 
   <div class="referral-card referral-faq" role="region" aria-labelledby="referral-faq-heading">
     <h2 id="referral-faq-heading">Дополнительно</h2>
-    <details>
-      <summary>Как пригласить друга и получить бонусы?</summary>
-      <p>Поделитесь реферальной ссылкой. Бонусы начислят после выполнения условий программы.</p>
-    </details>
-    <details>
-      <summary>Когда начислят бонус?</summary>
-      <p>Срок начисления будет указан в условиях программы.</p>
-    </details>
-    <details>
-      <summary>Почему бонус за приглашение ещё не пришёл?</summary>
-      <p>Проверьте статус в разделе «Вы пригласили». Если друг принял приглашение, сверьтесь с условиями и сроками начисления.</p>
-    </details>
-    <details class="referral-how">
-      <summary>Как это работает</summary>
-      <p>Вы делитесь ссылкой на Т-Крипто. По условиям программы вы будете получать 20% от комиссий друга, а друг получит 1&nbsp;000&nbsp;₽.</p>
-    </details>
+    <button class="referral-question" type="button" aria-haspopup="dialog" aria-controls="referral-answer" data-question="invite">Как пригласить друга и получить бонусы?</button>
+    <button class="referral-question" type="button" aria-haspopup="dialog" aria-controls="referral-answer" data-question="timing">Когда начислят бонус?</button>
+    <button class="referral-question" type="button" aria-haspopup="dialog" aria-controls="referral-answer" data-question="missing">Почему бонус за приглашение ещё не пришёл?</button>
+    <button class="referral-question referral-how" type="button" aria-haspopup="dialog" aria-controls="referral-answer" data-question="overview">Как это работает</button>
+  </div>
+</dialog>
+<dialog id="referral-answer" aria-labelledby="referral-answer-title">
+  <header class="referral-answer-toolbar">
+    <button class="referral-close" type="button" autofocus>Закрыть</button>
+  </header>
+  <h2 id="referral-answer-title" tabindex="-1"></h2>
+  <div class="referral-answer-copy"></div>
+  <div class="referral-card referral-faq referral-answer-related">
+    <h2>Узнать больше</h2>
+    <div class="referral-related-questions"></div>
   </div>
 </dialog>
 <script>
 {
   const referralScreen = document.querySelector('#referral-screen');
   const referralFeedback = referralScreen.querySelector('.referral-feedback');
+  const answerSheet = document.querySelector('#referral-answer');
+  const answerTitle = answerSheet.querySelector('#referral-answer-title');
+  const answerCopy = answerSheet.querySelector('.referral-answer-copy');
+  const relatedQuestions = answerSheet.querySelector('.referral-related-questions');
+  const questionButtons = [...referralScreen.querySelectorAll('[data-question]')];
+  const answers = {
+    invite: [
+      'Поделитесь с другом реферальной ссылкой Т-Крипто. Другу нужно перейти по ней и выполнить условия программы.',
+      'Ваш бонус — 20% от комиссий друга. Бонус друга — 1 000 ₽.',
+    ],
+    timing: [
+      'Бонус начисляется после того, как друг выполнит условия реферальной программы Т-Крипто.',
+      'Точные сроки будут указаны в условиях программы. Статус приглашения можно посмотреть в разделе «Вы пригласили».',
+    ],
+    missing: [
+      'Откройте раздел «Вы пригласили» и проверьте, принял ли друг приглашение.',
+      'Если приглашение принято, проверьте, выполнил ли друг условия программы и прошёл ли срок начисления.',
+    ],
+    overview: [
+      'Вы делитесь реферальной ссылкой Т-Крипто, а друг переходит по ней и выполняет условия программы.',
+      'Вы будете получать 20% от комиссий друга, а друг получит 1 000 ₽.',
+    ],
+  };
+
+  function showAnswer(question) {
+    answerTitle.textContent = question.textContent.trim();
+    answerCopy.replaceChildren(...answers[question.dataset.question].map(text => {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      return paragraph;
+    }));
+    relatedQuestions.replaceChildren(...questionButtons.filter(button => button !== question).map(button => {
+      const related = document.createElement('button');
+      related.type = 'button';
+      related.className = 'referral-question';
+      related.textContent = button.textContent;
+      related.addEventListener('click', () => showAnswer(button));
+      return related;
+    }));
+
+    if (!answerSheet.open) answerSheet.showModal();
+    answerSheet.scrollTop = 0;
+    answerTitle.focus({preventScroll: true});
+  }
+
+  questionButtons.forEach(button => button.addEventListener('click', () => showAnswer(button)));
+  answerSheet.querySelector('.referral-close').addEventListener('click', () => answerSheet.close());
+
 
   const openReferral = () => referralScreen.showModal();
   document.querySelector('.referral-gift').addEventListener('click', openReferral);
