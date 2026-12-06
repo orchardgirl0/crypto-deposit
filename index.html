@@ -898,6 +898,10 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
         <button type="button" class="cd-card cd-profile-row cursor-interaction" data-detail="plan"><span><strong>Тариф</strong><small>Инвестор</small></span><span class="cd-icon">✓</span></button>
         <button type="button" class="cd-card cd-profile-row cursor-interaction" data-detail="help"><span><strong>Помощь</strong><small>Ответы на часто задаваемые вопросы</small></span><span class="cd-icon">?</span></button>
         <button type="button" class="cd-card cd-profile-row cursor-interaction" data-detail="about"><span><strong>О приложении</strong><small>Версия 1.0</small></span><span class="cd-icon">i</span></button>
+        <button type="button" class="cd-card cd-profile-row cursor-interaction" id="profile-referral" aria-haspopup="dialog">
+          <span><strong>Приглашайте друзей</strong><small>Бонус вам и другу</small></span>
+          <span class="cd-icon" aria-hidden="true">›</span>
+        </button>
       </div>
     </section>
     <nav class="cd-nav" aria-label="Разделы приложения">
@@ -2651,7 +2655,9 @@ document.querySelectorAll('#assets .row').forEach((row,i)=>{
   const referralScreen = document.querySelector('#referral-screen');
   const referralFeedback = referralScreen.querySelector('.referral-feedback');
 
-  document.querySelector('.referral-gift').addEventListener('click', () => referralScreen.showModal());
+  const openReferral = () => referralScreen.showModal();
+  document.querySelector('.referral-gift').addEventListener('click', openReferral);
+  shell.querySelector('#profile-referral').addEventListener('click', openReferral);
   referralScreen.querySelector('.referral-close').addEventListener('click', () => referralScreen.close());
   referralScreen.addEventListener('close', () => { referralFeedback.textContent = ''; });
   referralScreen.querySelector('.referral-cta').addEventListener('click', () => {
