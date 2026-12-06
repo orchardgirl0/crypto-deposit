@@ -224,9 +224,26 @@ body.in-history main:first-of-type{display:none}
 #credit-help h2{font-size:2.55rem;line-height:1.12;margin:2.7rem 0 3rem}
 #credit-help ul{padding-left:1.45em}
 #credit-help li+li{margin-top:.55em}
+/* Referral icon beside the portfolio search field */
+.portfolio-search-row{display:flex;align-items:center;gap:.65rem}
+.portfolio-search-row .search{flex:1;min-width:0}
+.portfolio-search-row .search input{min-width:0}
+.referral-gift{display:grid;place-items:center;flex:none;width:3.25rem;height:3.25rem;border-radius:50%;background:#eee8fc}
+.referral-gift svg{display:block;width:1.75rem;height:1.75rem}
 </style>
 <header class="status">9:41<svg viewBox="0 0 112 24" aria-hidden="true"><path d="M1 20v-6h4v6zm7 0V10h4v10zm7 0V6h4v14zm7 0V2h4v18z"/><path d="M39 8q12-11 24 0m-20 4q8-7 16 0m-12 4q4-4 8 0" fill="none" stroke="black" stroke-width="3.5"/><circle cx="51" cy="19" r="2"/><rect x="74" y="3" width="33" height="17" rx="5" fill="none" stroke="#888"/><rect x="76" y="5" width="29" height="13" rx="3"/><path d="M109 9h2v5h-2z"/></svg></header>
-<main><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 7 7"/></svg><input type="search" aria-label="Поиск актива" placeholder="Актив"></label>
+<main>
+<div class="portfolio-search-row">
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 7 7"/></svg><input type="search" aria-label="Поиск актива" placeholder="Актив"></label>
+<span class="referral-gift" role="img" aria-label="Подарок">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16 10C10 10 7.5 7 7.5 2h3.8c3 0 4.7 2.2 4.7 6 0-3.8 1.7-6 4.7-6h3.8c0 5-2.5 8-8.5 8Z" fill="#9871f4"/>
+    <path d="M3.5 13h25v11a6 6 0 0 1-6 6h-19Z" fill="#895cf1"/>
+    <path d="M13 13h6v12a5 5 0 0 1-5 5h-1Z" fill="#bda4fa"/>
+    <path d="M2 9h28v5.5H2Z" fill="#713de7"/>
+  </svg>
+</span>
+</div>
 <section class="summary"><div class="balance"><strong>4 240 766 ₽</strong><b>USDT</b></div><div class="gain"><span>+784 117,63 ₽ · 18,49%</span>за всё время</div><div class="actions"></div></section>
 <button id="pending-card" hidden><span><strong>Пополнение на проверке</strong><small>Нажмите чтобы узнать подробнее</small></span><i aria-hidden="true"></i></button>
 <section><h2>Активы</h2><div id="assets"></div></section><section><h2>Валюта</h2><div id="currency"></div></section><section class="portfolio-predictions" aria-labelledby="portfolio-predictions-title" hidden><h2 id="portfolio-predictions-title">Мои прогнозы</h2><div id="portfolio-event-positions"></div></section><p id="empty" hidden>Ничего не найдено</p></main><main id="history" hidden aria-labelledby="history-title">
