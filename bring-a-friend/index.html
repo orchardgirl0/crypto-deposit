@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пригласить друга · Т-Крипто</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../">← Портфель</a>
+    <span>Т-Крипто</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="label">Реферальная программа</p>
+      <h1 id="title">Пригласите друга в Т-Крипто</h1>
+      <p id="description">Поделитесь демоссылкой, чтобы посмотреть, как будет выглядеть приглашение для друга.</p>
+    </section>
+    <section class="card" id="invite" aria-labelledby="invite-title">
+      <form id="copy-form">
+        <label id="invite-title" for="invite-link">Демоссылка</label>
+        <input id="invite-link" type="url" readonly>
+        <button type="submit">Скопировать ссылку</button>
+        <p class="muted" id="copy-status" role="status"></p>
+      </form>
+    </section>
+    <section class="card" id="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">Как пригласить друга</h2>
+      <ol>
+        <li>Скопируйте демоссылку.</li>
+        <li>Откройте её, чтобы увидеть экран приглашённого друга.</li>
+      </ol>
+    </section>
+    <details class="settings">
+      <summary>Флаги прототипа</summary>
+      <label><input type="checkbox" id="flag-link"> Показывать демоссылку</label>
+      <label><input type="checkbox" id="flag-steps"> Показывать инструкцию</label>
+    </details>
+  </main>
+</body>
+</html>
