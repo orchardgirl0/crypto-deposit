@@ -1247,6 +1247,17 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 #crypto-app-demo .order-receipt dl{background:#f7f7f8;border-radius:1.5508rem;width:100%;padding:0 1.4646rem;margin:0 0 1.0338rem}
 #crypto-app-demo .order-receipt dl div{display:flex;justify-content:space-between;align-items:center;gap:0.6892rem;min-height:4.3077rem;font-size:1.2923rem}
 #crypto-app-demo .order-receipt dd{margin:0;text-align:right}
+#crypto-app-demo .receipt-referral{
+  display:flex;align-items:center;gap:.85rem;width:100%;margin:0 0 1.05rem;padding:1.05rem;
+  border-radius:1.35rem;background:#f2edfc;color:#292340;text-align:left
+}
+#crypto-app-demo .receipt-referral-icon{display:grid;place-items:center;flex:none;width:3.25rem;height:3.25rem;border-radius:50%;background:#e5d8fa;color:#7042c4}
+#crypto-app-demo .receipt-referral-icon svg{width:1.7rem;height:1.7rem}
+#crypto-app-demo .receipt-referral-copy{flex:1}
+#crypto-app-demo .receipt-referral-copy strong{display:block;font-size:1.42rem}
+#crypto-app-demo .receipt-referral-copy small{margin:.35rem 0 0;color:#564a6c;font-size:1.15rem;line-height:1.35}
+#crypto-app-demo .receipt-referral-arrow{color:#7042c4;font-size:1.65rem;flex:none}
+
 </style>
 <style>
 #crypto-app-demo .cd-phone{font-family:var(--portfolio-font);font-size:var(--row-text);color:var(--text);--secondary:var(--caption);--control:var(--soft);--link:#257bff}
@@ -1432,6 +1443,11 @@ function switchPage(page){
     ['Dogecoin','DOGE/USDT','0,05891','−0,01 · 0,54%','Ð','#bba343'],
     ['TRON','TRX/USDT','0,2914','+0,001 · 0,34%','T','#dd1830']
   );
+  const cryptoTickers = new Set([...sections[0][2], ...sections[3][2]].map(asset => asset[1].split('/')[0]));
+  const cryptoPairs = [
+    ['Ethereum', 'ETH/BTC', '0,02806', '+0,02%', '◆', '#536bd4'],
+  ];
+  sections.push(['Криптовалютные пары', '', cryptoPairs]);
   const collection=document.createElement('dialog');
   collection.className='collection';
   collection.setAttribute('aria-labelledby','collection-title');
@@ -1460,7 +1476,7 @@ function switchPage(page){
   let previousFocus;
   const logos = { 'BTC/USDT':'btc','USDT/RUB':'usdt',AAPLX:'apple',NVDAX:'nvidia',GOOGLX:'google','XAMD/USDT':'amd' };
   function catalogIcon(ticker, mark) {
-    if(ticker==='ETH/USDT') return ether;
+    if(ticker.startsWith('ETH/')) return ether;
     const symbol=ticker.split('/')[0].toLowerCase();
     const logo=logos[ticker] || (['xrp','bnb','usdc','sol','doge','trx'].includes(symbol) && symbol);
     if(!logo) return mark;
@@ -2652,7 +2668,7 @@ function switchPage(page){
   const trade = phone.querySelector('.trade');
   const panel = trade.querySelector('main');
   const pair = trade.querySelector('select');
-  const coins = [...sections[0][2], ...sections[3][2], ...sections[1][2], ...sections[2][2]];
+  const coins = [...sections[0][2], ...sections[3][2], ...sections[1][2], ...sections[2][2], ...cryptoPairs];
   const periods = ['Д','Н','М','6М','Г','Все'];
   const descriptions = ['Bitcoin (BTC) — цифровая валюта сети Bitcoin.','Ethereum (ETH) — криптовалюта, запущенная в 2015 году для расчётов внутри сети Ethereum.','Tether (USDT) — стейблкоин, курс которого привязан к доллару США.','XRP — цифровой актив сети XRP Ledger.','BNB — токен сети BNB Chain.','USDC — стейблкоин, привязанный к доллару США.','SOL — токен сети Solana.','DOGE — криптовалюта сети Dogecoin.','TRX — токен сети TRON.','STRK — токен сети Starknet.','ZRO — токен протокола LayerZero.','NEAR — токен сети NEAR Protocol.'];
   pair.innerHTML = coins.map((c,i)=>`<option value="${i}">${c[1]} ▾</option>`).join('');
@@ -2727,9 +2743,12 @@ function switchPage(page){
     const [name,pairName,,change,mark,color]=coins[coinIndex];
     const [base,quote='USDT']=pairName.split('/');
     const rate=price();
-    const maxQty=buying ? Math.floor(2.42/(rate*(1+feeRate))*1e8)/1e8 : (base==='BTC'?.0504685:base==='ETH'?1.2:.021);
+    const showReferral = base !== 'USDT' && quote !== 'USDT' && cryptoTickers.has(base) && cryptoTickers.has(quote);
+    const quoteBudget = quote === 'BTC' ? 2.42 / Number(coins[0][2].replaceAll(' ', '').replace(',', '.')) : 2.42;
+    const maxQty=buying ? Math.floor(quoteBudget/(rate*(1+feeRate))*1e8)/1e8 : (base==='BTC'?.0504685:base==='ETH'?1.2:.021);
+    const formatQuote = showReferral ? number : money;
     const icon=catalogIcon(pairName,mark);
-    ticket.innerHTML=`<div class="order-head"><button class="order-back" aria-label="Назад к активу">‹</button><div class="order-toggle"><button aria-pressed="${buying}">Купить</button><button aria-pressed="${!buying}">Продать</button></div><div class="order-market"><b class="order-mini" style="background:${color}">${icon}</b>${base}/${quote}</div><h1>${money(rate)}</h1><b style="color:${change.startsWith('+')?'#45ce70':'#ff414a'}">${change} за сегодня</b></div>
+    ticket.innerHTML=`<div class="order-head"><button class="order-back" aria-label="Назад к активу">‹</button><div class="order-toggle"><button aria-pressed="${buying}">Купить</button><button aria-pressed="${!buying}">Продать</button></div><div class="order-market"><b class="order-mini" style="background:${color}">${icon}</b>${base}/${quote}</div><h1>${formatQuote(rate)}</h1><b style="color:${change.startsWith('+')?'#45ce70':'#ff414a'}">${change} за сегодня</b></div>
     <form class="order-form"><b class="order-kind">Рыночная</b><label class="order-amount"><input aria-label="Количество ${base}" inputmode="decimal" autocomplete="off" placeholder="0 ${base}"><strong>${base}</strong></label><button type="button" class="order-max">${buying?'Хватит на':'Доступно'} ${number(maxQty)} ${base}</button><p class="order-error" role="alert"></p><button class="order-primary" type="submit">${buying?'Покупка':'Продажа'}</button><small>Точную сумму и комиссию<br>рассчитаем в момент сделки</small></form>`;
     ticket.querySelector('.order-back').onclick=leaveOrder;
     ticket.querySelectorAll('.order-toggle button').forEach((b,i)=>b.onclick=()=>{buying=i===0;showOrder();});
@@ -2745,7 +2764,15 @@ function switchPage(page){
       }
       const total=qty*rate,fee=total*feeRate;
       document.body.classList.add('receipt-open');
-      ticket.innerHTML=`<div class="order-receipt"><button class="order-close">Закрыть</button><div class="order-emblem" style="background:${color}">${icon}<i>✓</i></div><strong>${name}</strong><small>${base}/${quote}</small><h1>${buying?'+'+number(qty)+' '+base:'+'+money(total)+' '+quote}</h1><dl><div><dt>Средняя цена ${buying?'покупки':'продажи'}</dt><dd>${money(rate)}</dd></div><div><dt>Количество</dt><dd>${number(qty)} ${base}</dd></div><div><dt>Комиссия</dt><dd>${number(fee)} ${quote}</dd></div></dl><button class="order-primary">Понятно</button></div>`;
+      const referralCard = showReferral ? `
+        <button class="receipt-referral" type="button" aria-haspopup="dialog">
+          <span class="receipt-referral-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10M2.5 6.5h19v4h-19zM12 6.5V20m0-13.5c-1-5-7.5-5-6 0m6 0c1-5 7.5-5 6 0"/></svg>
+          </span>
+          <span class="receipt-referral-copy"><strong>Пригласите друзей</strong><small>Вам — 20% от комиссий друга, другу — 1&nbsp;000&nbsp;₽</small></span>
+          <span class="receipt-referral-arrow" aria-hidden="true">›</span>
+        </button>` : '';
+      ticket.innerHTML=`<div class="order-receipt"><button class="order-close">Закрыть</button><div class="order-emblem" style="background:${color}">${icon}<i>✓</i></div><strong>${name}</strong><small>${base}/${quote}</small><h1>${buying?'+'+number(qty)+' '+base:'+'+formatQuote(total)+' '+quote}</h1><dl><div><dt>Средняя цена ${buying?'покупки':'продажи'}</dt><dd>${formatQuote(rate)}${showReferral?' '+quote:''}</dd></div><div><dt>Количество</dt><dd>${number(qty)} ${base}</dd></div><div><dt>Комиссия</dt><dd>${number(fee)} ${quote}</dd></div></dl>${referralCard}<button class="order-primary">Понятно</button></div>`;
       ticket.querySelector('.order-close').onclick=leaveOrder;
       ticket.querySelector('.order-primary').onclick=()=>{
         resumeCollection=false;
@@ -2961,6 +2988,9 @@ document.querySelectorAll('#assets .row').forEach((row,i)=>{
 
 
   const openReferral = () => referralScreen.showModal();
+  shell.addEventListener('click', event => {
+    if (event.target.closest('.receipt-referral')) openReferral();
+  });
   document.querySelector('.referral-gift').addEventListener('click', openReferral);
   shell.querySelector('#profile-referral').addEventListener('click', openReferral);
   referralScreen.querySelector('.referral-close').addEventListener('click', () => referralScreen.close());
