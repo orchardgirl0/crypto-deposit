@@ -314,14 +314,18 @@ body.friend-home-active > main:first-of-type{display:none}
 .friend-hero p{margin:.95rem auto 1.5rem;font-size:1.43rem;line-height:1.4;max-width:29ch}
 .friend-hero button{width:auto;padding:1.15rem 1.65rem;min-height:4.15rem}
 .friend-art{display:block;width:min(100%,30.7rem,60dvh);height:auto;margin:1.3rem auto .3rem}
-.friend-bonus{background:var(--soft);border-radius:var(--card-radius);padding:1.35rem 1.45rem;margin-top:.4rem}
-.friend-bonus h2,.friend-steps h2{margin:0 0 .65rem;font-size:var(--section-text)}
-.friend-bonus p{margin:0;font-size:1.29rem;line-height:1.42}
-.friend-steps{margin-top:1.7rem}
-.friend-steps ol{list-style:none;padding:0;margin:.9rem 0 1.35rem;display:grid;gap:.65rem;counter-reset:friend-step}
-.friend-steps li{display:flex;align-items:center;gap:.8rem;background:var(--soft);border-radius:1.25rem;padding:.85rem 1rem;font-size:1.24rem;line-height:1.37}
-.friend-steps li::before{counter-increment:friend-step;content:counter(friend-step);flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:.65rem;background:#41484e;color:white;font-weight:700}
-.friend-steps strong{display:block;margin-bottom:.15rem}
+.friend-product,.friend-faq{margin-top:1.75rem}
+.friend-product h2,.friend-faq h2{margin:0 0 .75rem;font-size:var(--section-text)}
+.friend-product ul{display:grid;gap:.65rem;list-style:none;padding:0;margin:0}
+.friend-product li{background:var(--soft);border-radius:1.25rem;padding:1.05rem 1.15rem;font-size:1.27rem;line-height:1.4}
+.friend-product strong{display:block;margin-bottom:.3rem;font-size:1.38rem}
+.friend-faq details{border-bottom:1px solid #e4e6e9}
+.friend-faq summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;font-size:1.33rem;font-weight:600;line-height:1.3;cursor:pointer;list-style:none}
+.friend-faq summary::-webkit-details-marker{display:none}
+.friend-faq summary::after{content:'';flex:none;width:.65rem;height:.65rem;margin-right:.2rem;border:solid #89929b;border-width:0 .14rem .14rem 0;transform:rotate(45deg)}
+.friend-faq details[open] summary::after{transform:rotate(225deg)}
+.friend-faq details p{margin:0 0 1rem;font-size:1.23rem;line-height:1.45}
+.friend-faq-source{display:inline-block;margin-top:1rem;color:#267afa;font-size:1.25rem}
 
 
 </style>
@@ -345,22 +349,62 @@ body.friend-home-active > main:first-of-type{display:none}
   <header class="friend-brand"><span class="friend-brand-mark" aria-hidden="true">Т</span>Т-Крипто</header>
   <div class="friend-hero">
     <h1 id="friend-home-title">Мария рекомендует Т-Крипто</h1>
-    <p id="friend-home-intro">Откройте счёт по её приглашению и получите 1&nbsp;000&nbsp;₽ после выполнения условий.</p>
+    <p id="friend-home-intro">Откройте счёт по приглашению и получите 1&nbsp;000&nbsp;₽ в подарок по условиям программы.</p>
     <button class="referral-cta" data-friend-open type="button">Открыть счёт</button>
     <img class="friend-art" src="icons/referral-gift.webp" alt="" width="960" height="720">
   </div>
-  <div class="friend-bonus">
-    <h2>Подарок — 1&nbsp;000&nbsp;₽</h2>
-    <p>Откройте счёт по рекомендации Марии и наберите торговый оборот от 100&nbsp;000&nbsp;₽ в парах «криптовалюта — криптовалюта».</p>
+  <div class="friend-product" aria-labelledby="friend-product-title">
+    <h2 id="friend-product-title">Что можно делать в Т-Крипто</h2>
+    <ul>
+      <li><strong>Пополнять счёт в рублях</strong>Переводите деньги с дебетовой карты Т-Банка мгновенно и без комиссии.</li>
+      <li><strong>Покупать и продавать активы</strong>Доступны биткоин, эфир, стейблкоины и токены, привязанные к акциям американских компаний.</li>
+      <li><strong>Выводить криптовалюту</strong>Переводите активы на свой кошелёк или на биржу через поддерживаемые сети.</li>
+    </ul>
   </div>
-  <div class="friend-steps">
-    <h2>Как получить бонус</h2>
-    <ol>
-      <li><span><strong>Откройте счёт</strong>Начните оформление по приглашению Марии.</span></li>
-      <li><span><strong>Пополните счёт</strong>Пополните баланс, чтобы начать торговать.</span></li>
-      <li><span><strong>Наберите нужный оборот</strong>Совершайте сделки, в которых одна криптовалюта обменивается на другую.</span></li>
-    </ol>
-    <button class="referral-cta" data-friend-open type="button">Открыть счёт</button>
+  <div class="friend-faq" aria-labelledby="friend-faq-title">
+    <h2 id="friend-faq-title">Частые вопросы</h2>
+    <details>
+      <summary>Как регулируется деятельность Т-Крипто?</summary>
+      <p>Т-Крипто работает по законодательству Республики Беларусь и правилам Парка высоких технологий. Они определяют требования к хранению средств, защите пользователей и контролю операций.</p>
+    </details>
+    <details>
+      <summary>Кто может открыть счёт?</summary>
+      <p>Счёт доступен клиентам старше 21 года, у которых есть счёт и дебетовая карта Т-Банка.</p>
+    </details>
+    <details>
+      <summary>Почему счёт можно открыть только клиенту Т-Банка?</summary>
+      <p>Т-Банк помогает идентифицировать клиента. С его согласия банк передаёт необходимые данные в Т-Крипто, поэтому повторная проверка документов не требуется.</p>
+    </details>
+    <details>
+      <summary>Можно ли вывести криптовалюту со счёта на внешний кошелёк?</summary>
+      <p>Да. В мобильной версии Т-Крипто выберите «Вывести», а затем «Вывести криптовалюту». Доступны Tron, Ethereum, Mantle, BSC, TON, Polygon, Bitcoin и Solana.</p>
+    </details>
+    <details>
+      <summary>Где проходит торговля криптовалютой?</summary>
+      <p>Сделки проходят через операторов криптоплатформ в Беларуси. Торги доступны круглосуточно, кроме технологического окна с 02:00 до 05:00 по Москве, когда операции могут быть ограничены.</p>
+    </details>
+    <details>
+      <summary>Какая комиссия за торговлю криптовалютой?</summary>
+      <p>По тарифам Т-Крипто комиссия составляет 1% за покупку или продажу USDT и BTC за рубли и 0,5% за сделки с криптоактивами за USDT. Пополнение и вывод рублей через карту Т-Банка — без комиссии.</p>
+    </details>
+    <details>
+      <summary>Нужно ли сообщать в ФНС об открытии счёта?</summary>
+      <p>По информации Т-Крипто, об открытии счёта нужно самостоятельно уведомить ФНС в течение месяца. Это можно сделать в личном кабинете налогоплательщика в разделе уведомлений о счетах в иностранных банках. Реквизиты доступны в условиях пополнения или вывода рублей в Т-Крипто. Актуальный порядок уточняйте в ФНС.</p>
+    </details>
+    <details>
+      <summary>Влияют ли изменения законодательства Российской Федерации о цифровой валюте на работу Т-Крипто?</summary>
+      <p>Т-Крипто работает по законодательству Беларуси. По информации сервиса, российские изменения, вступившие в силу 1 сентября 2026 года, не меняют его условия работы и не вводят на платформе российские лимиты, требования к квалификации инвестора или обязательное тестирование.</p>
+    </details>
+    <details>
+      <summary>Нужно ли подавать налоговую декларацию?</summary>
+      <p>По информации Т-Крипто, в России доход от продажи криптовалюты нужно задекларировать и уплатить НДФЛ. При расчёте учитываются подтверждённые расходы на покупку и комиссии. Обычно 3-НДФЛ подают до 30 апреля, а налог платят до 15 июля следующего года.</p>
+      <p>В Беларуси для граждан страны доход по операциям с токенами через резидентов ПВТ, которые ведут такую деятельность, не облагается подоходным налогом. Для других стран действуют местные правила.</p>
+    </details>
+    <details>
+      <summary>Когда нужно подтверждать происхождение денег?</summary>
+      <p>Т-Крипто может запросить документы по операциям на сумму свыше 2 000 базовых величин Беларуси или по операциям, которые вызывают подозрения. Подойдут, например, справка о доходах, банковские выписки или договор продажи имущества.</p>
+    </details>
+    <a class="friend-faq-source" href="https://t-crypto.by/" target="_blank" rel="noopener noreferrer">Официальный сайт Т-Крипто</a>
   </div>
 </main>
 <main id="history" hidden aria-labelledby="history-title">
@@ -3108,7 +3152,7 @@ document.querySelectorAll('#assets .row').forEach((row,i)=>{
 <script>
 const friendHome = document.querySelector('#friend-home');
 const friendMode = document.querySelector('#friend-mode');
-const friendOpenButtons = friendHome.querySelectorAll('[data-friend-open]');
+const friendOpenButton = friendHome.querySelector('[data-friend-open]');
 const friendScenarioKey = 'crypto-deposit.friend-home.v1';
 let friendScenario = {};
 try {
@@ -3137,8 +3181,8 @@ function renderFriendHome(page) {
     : 'Мария рекомендует Т-Крипто';
   friendHome.querySelector('#friend-home-intro').textContent = opened
     ? 'В чате можно посмотреть условия получения подарка.'
-    : 'Откройте счёт по её приглашению и получите 1 000 ₽ после выполнения условий.';
-  friendOpenButtons.forEach(button => { button.textContent = opened ? 'Перейти в чат' : 'Открыть счёт'; });
+    : 'Откройте счёт по приглашению и получите 1 000 ₽ в подарок по условиям программы.';
+  friendOpenButton.textContent = opened ? 'Перейти в чат' : 'Открыть счёт';
 }
 
 const inviteLocation = new URL(location.href);
@@ -3164,15 +3208,13 @@ friendMode.addEventListener('change', () => {
   renderFriendHome(nav.dataset.page || 'home');
 });
 
-friendOpenButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    friendScenario.opened = true;
-    referralRole = 'friend';
-    saveFriendHome();
-    saveReferralChat();
-    switchPage('chat');
-    chatRoles.querySelector('input:checked').focus();
-  });
+friendOpenButton.addEventListener('click', () => {
+  friendScenario.opened = true;
+  referralRole = 'friend';
+  saveFriendHome();
+  saveReferralChat();
+  switchPage('chat');
+  chatRoles.querySelector('input:checked').focus();
 });
 
 renderFriendHome(nav.dataset.page || 'home');
