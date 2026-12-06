@@ -141,6 +141,17 @@ body.picking main:first-of-type,body.picking nav{display:none}
 .composer{padding-bottom:max(1rem,env(safe-area-inset-bottom));border-top:1px solid #eee}
 .composer input[type=text]{background:#eff0f1;border-radius:1.1rem;padding:.65rem;min-width:0}
 .composer button[type=submit]{background:#478afa;color:white;border-radius:50%;width:3rem;height:3rem;flex:none}
+body:has(> nav[data-page="chat"]) > main:first-of-type{display:none}
+body > nav[data-page="chat"]{order:1}
+.chat-thread:not([hidden]){display:flex;flex-direction:column;gap:.65rem}
+.chat-role:not([hidden]){display:flex;gap:.25rem;margin:.75rem 1rem 0;padding:.25rem;background:#eff0f3;border-radius:1rem}
+.chat-role label{flex:1;position:relative;text-align:center;cursor:pointer}
+.chat-role input{position:absolute;inset:0;opacity:0;margin:0;height:100%;cursor:pointer}
+.chat-role span{display:block;padding:.55rem .65rem;border-radius:.8rem;color:#596272;font-size:1.18rem}
+.chat-role input:checked + span{background:#fff;color:#252a32;font-weight:650;box-shadow:0 .1rem .35rem #26304718}
+.chat-role input:focus-visible + span{outline:2px solid #246ac2}
+.chat-notice{border-left:.25rem solid #ffdf28;white-space:pre-line}
+
 
 #pending-card:not([hidden]){display:flex}
 #pending-card{width:100%;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.8rem;padding:1.5rem 1.45rem 1.5rem 1.75rem;background:white;border:0;border-radius:2rem;box-shadow:0 .7rem 2.8rem #0002;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -337,9 +348,27 @@ button.referral-person{cursor:pointer}
 <button class="handle" aria-label="Закрыть"></button><h2 id="proof-title">Пришлите документ<br> о происхождении средств</h2>
 <p>Чтобы пополнить на сумму свыше 2 500 000 ₽, нужно прислать документ в чат. Проверим его в течение 3 рабочих дней</p>
 <button id="to-chat">В чат</button></div></dialog>
-<main id="support" hidden aria-label="Чат поддержки"><header class="chat-head"><button id="chat-back" aria-label="Назад к сумме">‹</button><span class="chat-logo" aria-hidden="true">Т</span><div><strong>Чат</strong><small>На связи 24/7</small></div></header>
-<div id="messages" role="log" aria-live="polite"><p class="bubble"><b>Иван</b>Здравствуйте! Пришлите документ о происхождении средств. Проверим его в течение 3 рабочих дней.</p></div>
-<form class="composer"><button type="button" class="attach" aria-label="Прикрепить документ">📎</button><input type="file" id="chat-file" hidden><input type="text" id="chat-text" aria-label="Сообщение" placeholder="Сообщение" autocomplete="off"><button type="submit" aria-label="Отправить сообщение">↑</button></form></main>
+<main id="support" hidden aria-label="Чат поддержки">
+  <header class="chat-head">
+    <button id="chat-back" type="button" aria-label="Назад к сумме">‹</button>
+    <span class="chat-logo" aria-hidden="true">Т</span>
+    <div><strong>Чат</strong><small id="chat-subtitle">На связи 24/7</small></div>
+  </header>
+  <div class="chat-role" role="radiogroup" aria-label="Режим реферального чата" hidden>
+    <label><input type="radio" name="chat-role" value="master" checked><span>Мастер</span></label>
+    <label><input type="radio" name="chat-role" value="friend"><span>Друг</span></label>
+  </div>
+  <div id="messages" role="log" aria-live="polite">
+    <div id="deposit-thread" class="chat-thread"><p class="bubble"><b>Иван</b>Здравствуйте! Пришлите документ о происхождении средств. Проверим его в течение 3 рабочих дней.</p></div>
+    <div id="referral-thread" class="chat-thread" hidden></div>
+  </div>
+  <form class="composer">
+    <button type="button" class="attach" aria-label="Прикрепить документ">📎</button>
+    <input type="file" id="chat-file" hidden>
+    <input type="text" id="chat-text" aria-label="Сообщение" placeholder="Сообщение" autocomplete="off">
+    <button type="submit" aria-label="Отправить сообщение">↑</button>
+  </form>
+</main>
 <dialog id="profile-settings" class="deposit" aria-labelledby="settings-title"><div class="sheet">
 <button class="handle" aria-label="Закрыть"></button><h2 id="settings-title">Настройки симулятора</h2>
 <label class="scenario-switch">Активное пополнение<input type="checkbox" role="switch" id="active-deposit"></label>
@@ -730,6 +759,94 @@ const proof = document.querySelector('#proof');
 const support = document.querySelector('#support');
 const chatText = document.querySelector('#chat-text');
 const messages = document.querySelector('#messages');
+const depositThread = document.querySelector('#deposit-thread');
+const referralThread = document.querySelector('#referral-thread');
+const chatRoles = document.querySelector('.chat-role');
+const chatBack = document.querySelector('#chat-back');
+const chatSubtitle = document.querySelector('#chat-subtitle');
+const chatAttach = document.querySelector('.attach');
+const turnoverRequirement = 'оборот от 100 000 ₽ в парах «криптовалюта — криптовалюта»';
+const referralNotices = {
+  master: 'Александр открыл криптосчёт по вашей рекомендации.\n\nКогда он наберёт торговый ' + turnoverRequirement + ', вы начнёте получать 20% от его комиссий, а Александр получит бонус 1 000 ₽.',
+  friend: 'Вы открыли криптосчёт по рекомендации Марии.\n\nЧтобы получить 1 000 ₽, наберите торговый ' + turnoverRequirement + '. В оборот засчитываются сделки, в которых вы обмениваете одну криптовалюту на другую.',
+};
+const referralHistoryKey = 'crypto-deposit.referral-chat.v1';
+let savedChat = {};
+try {
+  savedChat = JSON.parse(localStorage.getItem(referralHistoryKey)) || {};
+} catch {
+  // The chat can still run when browser storage is unavailable.
+}
+const referralHistory = {
+  master: Array.isArray(savedChat.master) ? savedChat.master.filter(value => typeof value === 'string') : [],
+  friend: Array.isArray(savedChat.friend) ? savedChat.friend.filter(value => typeof value === 'string') : [],
+};
+let referralRole = savedChat.role === 'friend' ? 'friend' : 'master';
+let activeChatThread = depositThread;
+
+function saveReferralChat() {
+  try {
+    localStorage.setItem(referralHistoryKey, JSON.stringify({...referralHistory, role: referralRole}));
+  } catch {
+    // Keep the conversation in memory if storage is unavailable.
+  }
+}
+
+function createChatBubble(text, {author, outgoing = false, notice = false} = {}) {
+  const bubble = document.createElement('p');
+  bubble.className = 'bubble' + (outgoing ? ' outgoing' : '') + (notice ? ' chat-notice' : '');
+  if (author) {
+    const name = document.createElement('b');
+    name.textContent = author;
+    bubble.append(name);
+  }
+  bubble.append(text);
+  return bubble;
+}
+
+function referralReply(text) {
+  const question = text.toLowerCase();
+  if (/оборот|парах|сделк|100/.test(question)) {
+    return 'Учитывается торговый ' + turnoverRequirement + '. Обмен криптовалюты на рубли в этот оборот не входит.';
+  }
+  if (/бонус|комисси|когда|сколько/.test(question)) {
+    return referralRole === 'master'
+      ? 'После того как Александр выполнит условие по торговому обороту, он получит 1 000 ₽, а вы начнёте получать 20% от его комиссий.'
+      : 'Вы получите 1 000 ₽ после выполнения условия по торговому обороту. Точный срок начисления будет указан в условиях программы.';
+  }
+  return 'Я могу подсказать, какой оборот нужен, какие сделки учитываются и кто получит бонус.';
+}
+
+function appendReferralExchange(text) {
+  referralThread.append(
+    createChatBubble(text, {outgoing:true}),
+    createChatBubble(referralReply(text), {author:'Автоответ Т-Крипто'})
+  );
+}
+
+function renderReferralChat() {
+  chatRoles.querySelector('input[value="' + referralRole + '"]').checked = true;
+  referralThread.replaceChildren(createChatBubble(referralNotices[referralRole], {author:'Т-Крипто', notice:true}));
+  referralHistory[referralRole].forEach(appendReferralExchange);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function selectChatThread(isReferral) {
+  activeChatThread = isReferral ? referralThread : depositThread;
+  referralThread.hidden = chatRoles.hidden = !isReferral;
+  depositThread.hidden = chatBack.hidden = chatAttach.hidden = isReferral;
+  chatSubtitle.textContent = isReferral ? 'Реферальная программа · демо' : 'На связи 24/7';
+  chatText.value = '';
+  if (isReferral) renderReferralChat();
+}
+
+chatRoles.addEventListener('change', event => {
+  referralRole = event.target.value;
+  chatText.value = '';
+  saveReferralChat();
+  renderReferralChat();
+});
+
 function openProof() {
   if (!proof.open) proof.showModal();
 }
@@ -743,9 +860,9 @@ document.querySelector('#to-chat').onclick = () => {
 function openSupport(source, returnFocus, backLabel) {
   source.hidden = true;
   support.hidden = false;
-  const back = document.querySelector('#chat-back');
-  back.setAttribute('aria-label', backLabel);
-  back.onclick = () => {
+  selectChatThread(false);
+  chatBack.setAttribute('aria-label', backLabel);
+  chatBack.onclick = () => {
     support.hidden = true;
     source.hidden = false;
     returnFocus.focus();
@@ -754,10 +871,13 @@ function openSupport(source, returnFocus, backLabel) {
   chatText.focus();
 }
 function addChatMessage(text) {
-  const bubble = document.createElement('p');
-  bubble.className = 'bubble outgoing';
-  bubble.textContent = text;
-  messages.append(bubble);
+  if (activeChatThread === referralThread) {
+    referralHistory[referralRole].push(text);
+    appendReferralExchange(text);
+    saveReferralChat();
+  } else {
+    depositThread.append(createChatBubble(text, {outgoing:true}));
+  }
   messages.scrollTop = messages.scrollHeight;
 }
 document.querySelector('.composer').onsubmit = event => {
@@ -1253,7 +1373,9 @@ function switchPage(page){
   if(!historyScreen.hidden)closeHistory();
   nav.dataset.page=page;
   navItems.forEach((item,i)=>item.classList.toggle('selected',['home','market','chat','profile'][i]===page));
-  host.hidden=page==='home';
+  host.hidden=page==='home'||page==='chat';
+  support.hidden=page!=='chat';
+  if(page==='chat')selectChatThread(true);
   if(!host.hidden)showCatalogPage(page);
 }
 
@@ -2665,6 +2787,11 @@ function switchPage(page){
 
 walletButton.addEventListener('click',()=>switchPage('home'));
 const marketButton=document.createElement('button');marketButton.append(...navItems[1].childNodes);navItems[1].append(marketButton);marketButton.onclick=()=>switchPage('market');
+const chatButton=document.createElement('button');
+chatButton.type='button';
+chatButton.append(...navItems[2].childNodes);
+navItems[2].append(chatButton);
+chatButton.onclick=()=>switchPage('chat');
 profileButton.onclick=()=>switchPage('profile');
 document.querySelectorAll('#assets .row').forEach((row,i)=>{
  row.setAttribute('role','button');row.tabIndex=0;row.style.cursor='pointer';
