@@ -1156,7 +1156,7 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 #crypto-app-demo .et-footer{margin-top:auto;padding-top:1.6rem}
 #crypto-app-demo .et-review{margin:0 0 .85rem;text-align:center;font-size:1.15rem;font-variant-numeric:tabular-nums}
 #crypto-app-demo .et-review:empty{display:none}
-#crypto-app-demo .et-purchase-summary{margin:0 0 1.15rem;padding-inline:1.0338rem;text-align:left;white-space:pre-line;line-height:1.5}
+#crypto-app-demo .et-purchase-summary{margin:0 0 1.15rem;padding-inline-start:1.0338rem;text-align:left;font-size:1.05rem;line-height:1.5}
 #crypto-app-demo .et-trade-form .et-fee{margin-top:.85rem}
 #crypto-app-demo .et-trade-form .order-primary{margin-top:0}
 #crypto-app-demo .event-ticket .order-primary:disabled{opacity:.55}
@@ -2337,7 +2337,7 @@ function switchPage(page){
         const action=buying?'Купить':'Продать';
         submit.textContent=error?action:buying?action+' за '+fmt(total)+' USDT':action;
         review.textContent=error?'':buying
-          ?'Покупаете '+formatShares(units)+'\nВыплата при выигрыше — '+fmt(units)+' USDC'
+          ?'Покупаете '+formatShares(units)+' · выплата при выигрыше — '+fmt(units)+' USDC'
           :'К получению '+fmt(total)+' USDT';
         screen.querySelector('.order-error').textContent=error.trim();
         return {error,total,units,cost,fills};
