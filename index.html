@@ -1,0 +1,2600 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Портфель</title>
+<style>
+.prediction-txn{width:100%;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;padding:.7rem 0}
+.prediction-txn .coin{object-fit:cover}
+.prediction-txn .txn-name{overflow:visible;white-space:normal}
+.prediction-txn small{line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#prediction-trade-details{background:#0007}
+#prediction-trade-details .sheet{height:92dvh;border-radius:1.9rem 1.9rem 0 0;padding:0 1.3rem 3.2rem;text-align:center;overscroll-behavior:contain}
+.prediction-detail-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:4.7rem}
+.prediction-detail-close{justify-self:start;font:inherit;color:#267afa;background:none;border:0;padding:1rem 0;cursor:pointer}
+.prediction-detail-header time{font-weight:700;font-size:1.32rem;white-space:nowrap}
+.prediction-detail-logo{display:block;width:6rem;height:6rem;object-fit:cover;border-radius:50%;margin:1rem auto 1.3rem}
+#prediction-detail-title{font-size:var(--row-text);font-weight:550;margin:0}
+.prediction-detail-event{font-size:var(--caption-text);color:#727c87;line-height:1.35;margin:.55rem auto 0;max-width:27rem}
+.prediction-detail-total{display:block;font-size:var(--balance-text);margin:1.55rem 0 1.65rem;overflow-wrap:anywhere}
+#prediction-trade-details .prediction-detail-card{padding:1.25rem 1.5rem;margin:0 0 1.3rem;background:var(--soft);border-radius:1.65rem;text-align:left}
+#prediction-trade-details dl{margin:0}
+#prediction-trade-details dl div,.prediction-fill{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.65rem 0;font-size:1.34rem}
+#prediction-trade-details dd,.prediction-fill>span:last-child{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.prediction-detail-loss{color:#e22432}
+.prediction-detail-fills h3{margin:0 0 .45rem;font-size:var(--section-text)}
+.prediction-fill time,.prediction-fill small{color:#727c87;font-size:var(--caption-text)}
+.prediction-fill+.prediction-fill{border-top:1px solid #e4e6e9}
+#crypto-app-demo .history.prediction-event-operation{width:100%;text-align:left;cursor:pointer}
+.portfolio-predictions .position-row{display:block;width:100%;height:auto;min-height:0;padding:1.15rem 0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.portfolio-predictions .position-row[hidden]{display:none}
+.portfolio-predictions .position-row:focus-visible{outline:2px solid #267afa;outline-offset:3px;border-radius:.75rem}
+.portfolio-predictions .position-heading{display:flex;align-items:flex-start;gap:.85rem}
+.portfolio-predictions .position-logo{width:3.1rem;height:3.1rem;flex:none;border-radius:.75rem;object-fit:cover}
+.portfolio-predictions .position-title{display:block;font-size:var(--row-text);font-weight:550;line-height:1.3;letter-spacing:-.02rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.portfolio-predictions .position-metrics{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.45rem 1rem;margin-top:.85rem;font-variant-numeric:tabular-nums}
+.portfolio-predictions .position-metric:first-child{color:var(--caption)}
+.portfolio-predictions .position-metric:last-child{text-align:right}
+.portfolio-predictions .position-number{display:block;font-size:1.18rem;line-height:1.3;white-space:nowrap;letter-spacing:-.025rem}
+.portfolio-predictions .position-profit{color:#009b34}
+.portfolio-predictions .position-loss{color:#e22432}
+.portfolio-predictions .position-flat{color:#666c75}
+
+:root{--portfolio-font:Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif;--row-text:1.5rem;--section-text:1.75rem;--balance-text:2.65rem;--caption-text:1.19rem;--caption:#969faa;--soft:#f7f7f8;--text:#323232;--page-gutter:1.45rem;--card-radius:2rem;--card-space:1.75rem;--card-shadow:0 .7rem 2.8rem #0002}
+
+*{box-sizing:border-box}html{font-size:min(3vw,1.24dvh,16px);background:#41484e}body{margin:auto;width:33.6rem;height:100dvh;max-width:100%;background:white;color:#323232;font-family:var(--portfolio-font);border-radius:3.6rem;overflow:hidden;display:flex;flex-direction:column}.status{display:flex;justify-content:space-between;align-items:center;height:5.5rem;flex:none;padding:0 2.4rem 0 4rem;font-size:1.55rem;font-weight:650;color:black}.status svg{width:7rem;height:1.5rem}main{overflow:auto;flex:1;padding:0 1.45rem 2rem;scrollbar-width:none}.search{display:flex;align-items:center;background:#f7f8f8;border-radius:.9rem;height:3.25rem;padding:0 .65rem;color:#939ca7;gap:.6rem}.search svg{width:1.55rem}input{border:0;background:none;width:100%;font:inherit;font-size:1.5rem;color:inherit}input::placeholder{color:#939ca7}section{background:white;border-radius:var(--card-radius);padding:var(--card-space);box-shadow:var(--card-shadow);margin-top:1.8rem}.summary{margin-top:1.45rem}.balance,.gain,.actions,.row,nav{display:flex;align-items:center}.balance,.row{justify-content:space-between}.balance strong{font-size:var(--balance-text);letter-spacing:-.09rem}.balance b{font-size:2.45rem;color:#c8ccd0}.gain{gap:.85rem;margin:.6rem 0 1.8rem;color:#949ca6;font-size:1.25rem;font-weight:600}.gain span{background:#d5f5dc;color:#00ad31;padding:.4rem .72rem;border-radius:2rem;font-size:1.18rem}.actions{gap:1rem;text-align:center;font-size:.98rem;color:#555}.action{flex:1}.pad{display:grid;place-items:center;background:#f7f7f8;height:4.3rem;border-radius:1.4rem;margin-bottom:.4rem}.symbol{background:linear-gradient(135deg,#333,#808080);border-radius:50%;width:2rem;height:2rem;color:white;font-size:1.55rem;font-weight:bold;display:grid;place-items:center}h2{margin:0 0 1.1rem;font-size:var(--section-text)}.row{height:7.55rem;gap:1.4rem;font-size:var(--row-text);letter-spacing:-.025rem}.coin{width:3.6rem;height:3.6rem;border-radius:50%;display:grid;place-items:center;flex:none;color:white;font-size:2.45rem;font-weight:bold}.btc{background:#ff9417;transform:rotate(12deg)}.eth{background:#657eee}.usd{background:#00999a}.rub{background:linear-gradient(white 33%,#0560c8 33% 66%,#eb342a 66%);border:1px solid #dadde0}.name{flex:1}.amount{text-align:right;white-space:nowrap}small{display:block;margin-top:.45rem;font-size:1.19rem;color:#969faa}.amount small{color:#00b337}section:not(.summary){padding-top:1.5rem;padding-bottom:.85rem}nav{justify-content:space-around;border-top:1px solid #ebebeb;background:#f9f9fa;padding:.5rem 0 2.8rem;position:relative;color:#949ca6}nav div{text-align:center;font-size:.9rem;flex:1}nav div:first-child{color:#333}nav svg{display:block;margin:0 auto .35rem;width:2.25rem;height:2.25rem;fill:currentColor}nav:after{content:'';position:absolute;bottom:.55rem;background:black;border-radius:1rem;width:12rem;height:.4rem}[hidden]{display:none}#empty{text-align:center;color:#75808c}@media(max-width:600px){html{font-size:2.976vw;background:white}body{width:100%;border-radius:0}}
+
+.action-button,.handle{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.deposit{position:fixed;inset:0;margin:auto;width:min(100%,33.6rem);height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:#0008;color:inherit;border-radius:3.6rem;overflow:hidden}
+.deposit::backdrop{background:transparent}
+.sheet{position:absolute;bottom:0;width:100%;max-height:100%;overflow:auto;background:white;border-radius:1.1rem 1.1rem 0 0;padding:0 1.45rem 5.15rem}
+.handle{display:grid;place-items:center;width:5rem;height:2.2rem;margin:auto;touch-action:none}
+.handle:after{content:'';width:2.85rem;height:.35rem;background:#c7cbce;border-radius:1rem}
+.sheet h2{margin:1.1rem 0 1.15rem}
+.method{display:flex;align-items:center;gap:1.45rem;min-height:5rem;font-size:1.5rem}
+.method:after{content:'';width:.6rem;height:.6rem;border:solid #c7cbce;border-width:.18rem .18rem 0 0;transform:rotate(45deg);margin-left:auto;flex:none}
+.method-icon{display:grid;place-items:center;width:3.6rem;height:3.6rem;background:#f1f1f2;border-radius:50%;flex:none}
+.sheet:after{content:'';position:absolute;bottom:.65rem;left:32%;width:36%;height:.45rem;border-radius:1rem;background:black}
+@media(max-width:600px){.deposit{border-radius:0}}
+
+#crypto-method,.asset-option,.picker-back{border:0;background:transparent;color:inherit;padding:0;cursor:pointer;font-family:inherit}
+#crypto-method{width:100%;text-align:left}
+body.picking .status{height:4rem;padding:0 1rem 0 2.5rem}
+body.picking main:first-of-type,body.picking nav{display:none}
+#picker{padding:0 1rem 1rem}
+.picker-bar{height:5.1rem;display:grid;place-items:center;position:relative}
+.picker-bar h1{font-size:1.55rem;margin:0;font-weight:600}
+.picker-back{position:absolute;left:-1rem;width:3rem;height:3rem;display:grid;place-items:center}
+.picker-back::after{content:'';width:1.05rem;height:1.05rem;border:solid #478aff;border-width:0 0 .24rem .24rem;transform:rotate(45deg)}
+#asset-options{padding-top:1rem}
+.asset-option{width:100%;min-height:6.25rem;display:flex;align-items:center;gap:1.5rem;text-align:left;font-size:1.55rem}
+.asset-option[hidden]{display:none}
+.asset-option[aria-pressed=true]::after{content:'✓';color:#478aff;margin-left:auto}
+.asset-option .coin{width:3.65rem;height:3.65rem}
+.asset-option small{font-size:1.17rem}
+#no-assets{text-align:center;color:#75808c}
+
+#networks{padding:0 1rem 2rem}
+#network-title{display:flex;align-items:center;gap:.8rem}
+#network-title .coin{width:2.2rem;height:2.2rem;font-size:1.55rem}
+.network-note{display:flex;align-items:flex-start;gap:1.2rem;padding:1.1rem 1.2rem;margin:.25rem 0 .55rem;background:#e2ecff;border-radius:1.1rem;font-size:1.36rem;line-height:1.22}
+.network-note b{flex:none;display:grid;place-items:center;background:#5997ff;color:white;border-radius:50%;width:2rem;height:2rem}
+#networks:not([hidden]) + .home-line{display:block;width:12rem;height:.45rem;flex:none;background:black;border-radius:1rem;margin:.25rem auto}
+.home-line{display:none}
+
+#amount-screen:not([hidden]){display:flex;flex-direction:column}
+#amount-screen{padding:0;background:white}
+#amount-screen button{font-family:inherit;cursor:pointer}
+#amount-screen .picker-back{left:0}
+#amount-title{display:flex;align-items:center;gap:.8rem}
+#amount-title .coin{width:2.2rem;height:2.2rem;font-size:1.5rem}
+.amount-entry{display:flex;align-items:center;justify-content:center;gap:.45rem;font-weight:650;font-size:4rem;margin:clamp(1rem,5vh,4rem) 1rem 1rem}
+#quantity{width:1ch;max-width:67%;min-width:1ch;text-align:right;font:inherit;color:inherit;caret-color:#458aff;outline:none;padding:0}
+.amount-entry.invalid,#minimum-note{color:#d83244}
+.feedback{text-align:center;font-size:1.35rem;line-height:1.22;color:#949ca7;padding:0 1.5rem;min-height:3.5rem}
+.text-action{display:inline;border:0;padding:0;background:none;color:#478aff;font:inherit}
+#presets{display:flex;gap:1rem;justify-content:center;margin:1.5rem 0}
+#presets button{padding:.85rem 1.2rem;border:0;border-radius:3rem;background:#f6f7f8;color:#333;font-size:1.35rem}
+.amount-footer{margin:auto 1.25rem 0;text-align:center;color:#959daa}
+#continue{background:#ffdf28;color:#333;border:0;border-radius:1.4rem;width:100%;padding:1.45rem;font-size:1.5rem}
+#continue:disabled{opacity:.5}
+.amount-footer p{font-size:1.16rem}
+#keypad{background:#d3d5da;display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;padding:.55rem .35rem max(2rem,7vh);position:relative}
+#keypad:after{content:'';position:absolute;bottom:.4rem;left:32%;width:36%;height:.4rem;border-radius:1rem;background:black}
+#keypad button{border:0;border-radius:.35rem;background:white;box-shadow:0 1px #888;font-size:2.2rem;height:clamp(2.8rem,6vh,4.4rem);color:black;line-height:1}
+#keypad button:nth-child(10),#keypad button:last-child{background:none;box-shadow:none}
+#keypad small{font-size:.85rem;color:black;letter-spacing:.19rem;font-weight:bold;margin:.1rem 0 0}
+
+#receipt{padding:0 1.3rem 2.2rem}
+#receipt .picker-bar{text-align:center;height:5.5rem}
+#receipt-title{overflow-wrap:anywhere}
+#receipt-network{font-size:1.15rem;margin:.25rem 0 0;color:#949ca7}
+.receipt-card{border-radius:2.5rem;padding:1.8rem;margin:1.5rem 0;background:white;box-shadow:0 .6rem 2.8rem #0002;font-size:1.48rem}
+.receipt-card p{text-align:center;margin:1rem 0}
+#qr-image{display:block;width:min(100%,22rem);margin:2rem auto;height:auto;image-rendering:pixelated}
+#receipt button:not(.picker-back){font:inherit;border:0;cursor:pointer}
+#copy-address{background:#f7f8f8;border-radius:1.4rem;text-align:left;padding:.9rem 3rem .9rem 1.1rem;width:100%;position:relative;color:inherit}
+#copy-address small{margin:0 0 .25rem}
+#copy-address:after{content:'▣';position:absolute;right:1rem;top:38%;color:#488aff}
+#address-text{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.receipt-card ul{padding-left:1.6rem;margin-bottom:.4rem}
+.receipt-card li{padding-left:.2rem;margin:1.3rem 0}
+.receipt-card li::marker{color:#468aff}
+#receipt footer{text-align:center;font-size:1.48rem}
+#share-qr,#receipt-home{width:100%;border-radius:1.4rem;padding:1.45rem}
+#share-qr{background:#ffdf28;color:#333}
+#receipt-home{background:white;color:#478aff;margin-top:.6rem}
+
+#proof{background:rgba(18,18,18,.93)}
+#proof .sheet{padding:0 1.35rem 4.8rem}
+#proof h2{margin:1.2rem 0 .8rem;font-size:1.8rem}
+#proof p{font-size:1.5rem;line-height:1.22;margin:0 0 2.2rem}
+#to-chat{background:#ffdf28;border:0;border-radius:1.4rem;width:100%;padding:1.55rem;font:inherit;font-size:1.5rem;color:inherit;cursor:pointer}
+#support:not([hidden]){display:flex;flex-direction:column}
+#support{padding:0;overflow:hidden}
+.chat-head,.composer{display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem;background:white}
+.chat-head{border-bottom:1px solid #eee}
+.chat-head button,.composer button,.attach{border:0;background:none;color:#468aff;cursor:pointer;font-size:1.8rem}
+.chat-head strong{font-size:1.5rem}
+.chat-head small{font-size:1.08rem;margin:.1rem 0}
+.chat-logo{background:#434650;color:#ffdf28;border-radius:50%;padding:.7rem;font-weight:bold}
+#messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:.65rem;padding:1rem .65rem}
+.bubble{background:#eff0f1;border-radius:1.35rem;padding:.8rem 1rem;align-self:flex-start;max-width:85%;font-size:1.45rem;overflow-wrap:anywhere;margin:0}
+.bubble b{display:block;color:#4387ff;font-size:1.05rem;margin-bottom:.3rem}
+.outgoing{background:#478afa;color:white;align-self:flex-end}
+.composer{padding-bottom:max(1rem,env(safe-area-inset-bottom));border-top:1px solid #eee}
+.composer input[type=text]{background:#eff0f1;border-radius:1.1rem;padding:.65rem;min-width:0}
+.composer button[type=submit]{background:#478afa;color:white;border-radius:50%;width:3rem;height:3rem;flex:none}
+
+#pending-card:not([hidden]){display:flex}
+#pending-card{width:100%;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.8rem;padding:1.5rem 1.45rem 1.5rem 1.75rem;background:white;border:0;border-radius:2rem;box-shadow:0 .7rem 2.8rem #0002;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#pending-card strong{font-size:1.48rem}
+#pending-card small{margin-top:.7rem;font-size:1.27rem}
+#pending-card i{position:relative;flex:none;width:3.65rem;height:3.65rem;border-radius:50%;background:#066aff}
+#pending-card i::after{content:'';position:absolute;left:46%;top:19%;height:28%;width:22%;border:solid white;border-width:0 0 .3rem .3rem;border-radius:.12rem}
+#held:not([hidden]){display:table}
+#held{background:#d6d8da;color:#40454a;border-radius:1rem;padding:.2rem .45rem;font-size:.9rem;white-space:nowrap;margin-top:.4rem}
+#profile-open{background:none;color:inherit;border:none;padding:0;cursor:pointer;font:inherit;width:100%}
+.scenario-switch{display:flex;align-items:center;justify-content:space-between;font-size:1.4rem;cursor:pointer}
+.scenario-switch input{appearance:none;width:3.2rem;height:1.9rem;border-radius:2rem;background:#d6d8db;position:relative;cursor:pointer}
+.scenario-switch input:checked{background:#397cff}
+.scenario-switch input::before{content:'';position:absolute;left:.2rem;top:.2rem;width:1.5rem;height:1.5rem;background:white;border-radius:50%}
+.scenario-switch input:checked::before{left:1.5rem}
+
+#maintenance:not([hidden]),#pending-details:not([hidden]){display:flex;flex-direction:column}
+#pending-details{padding:0 1rem}
+#pending-heading,#maintenance-asset{display:flex;align-items:center;gap:.7rem}
+#pending-heading .coin,#maintenance-asset .coin{width:2.1rem;height:2.1rem;font-size:1.4rem}
+.review-body{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;padding-bottom:1.5rem}
+.hourglass-disc{width:10.6rem;height:10.6rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#f7f9fb,#dbe2eb)}
+.hourglass{position:relative;width:3.8rem;height:8.3rem;transform:rotate(29deg)}
+.hourglass::before,.hourglass::after{content:'';position:absolute;left:0;width:100%;height:50%;box-sizing:border-box;border:2px solid #ffffffcc;border-radius:50% 50% 48% 48% / 18% 18% 85% 85%;background:radial-gradient(ellipse at 50% 0%,#bdcbdc 0 28%,transparent 31%),linear-gradient(95deg,#dce9fa,#fff 56%,#cfdded 75%,#a6c1e8);box-shadow:inset 0 -1rem .2rem #4a91ff}
+.hourglass::after{bottom:0;transform:rotate(180deg);background:linear-gradient(105deg,#e6eef9,#fff 28%,#a6caff);box-shadow:inset 0 2.3rem .2rem #478eff}
+.review-body h2{margin:1.7rem 0 2.2rem;font-size:1.8rem;line-height:1.2}
+.review-actions{display:flex;gap:.9rem;width:min(26rem,100%)}
+.review-actions button{flex:1;border:0;border-radius:1.1rem;padding:1.15rem .3rem;font:inherit;font-size:1.28rem;cursor:pointer}
+#review-time{background:#ffdf28;color:#292929}
+#review-done{background:#f6f6f7;color:#257bff}
+#review-schedule .sheet{display:flex;flex-direction:column;max-height:90%;padding-bottom:2.2rem}
+#review-schedule .handle{flex:none}
+.schedule-copy{overflow:auto;line-height:1.45;font-size:1.18rem}
+.schedule-copy p:first-child{margin-top:0}
+.schedule-copy ul{padding-left:1.35em}
+.schedule-copy li+li{margin-top:.5em}
+
+body.in-history main:first-of-type{display:none}
+#history{padding:0 1.55rem 1.5rem}
+#history .picker-back::after{border-color:currentColor}
+.history-tabs{display:flex;border-radius:2rem;background:#f6f6f7;padding:.18rem;margin:1rem 0 2.4rem}
+.history-tabs button{flex:1;padding:.65rem .3rem;border:0;border-radius:2rem;background:transparent;color:inherit;font:inherit;font-size:1.13rem;cursor:pointer}
+.history-tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #0002}
+#history-list h2{margin:2.8rem 0 1rem}
+.txn:not([hidden]){display:flex;align-items:center;gap:1.35rem;min-height:7.2rem}
+.txn .coin{transform:none}
+.txn .cash{background:black;font-size:1.75rem}
+.txn-info{min-width:0;flex:1}
+.txn-line{display:flex;align-items:center;gap:.6rem;font-size:1.42rem}
+.txn-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.txn-value{white-space:nowrap}
+.credit{color:#35ab32}
+.txn-clock{border-radius:50%;background:#555;color:white;font-size:.95rem;width:1.3rem;text-align:center}
+#orders-empty{text-align:center;color:#9098a2}
+
+#bitcoin-deposit{width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+#btc-detail{background:linear-gradient(transparent 0 3.5rem,#0009 3.5rem)}
+#btc-detail .sheet{height:calc(100% - 4.6rem);text-align:center;padding:0 1.25rem 3rem;box-shadow:0 -1.3rem 0 -.4rem #ccc}
+#btc-detail header{position:relative;display:grid;place-items:center;min-height:5.1rem;font-size:1.5rem}
+#btc-detail button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
+#btc-close{position:absolute;left:0;color:#2385ff}
+#btc-detail .coin{margin:1.4rem auto 1.7rem;width:7.25rem;height:7.25rem;font-size:4.6rem}
+#btc-detail h2{font-size:1.5rem;font-weight:500;margin:0}
+#btc-value{display:block;color:#00b734;font-size:2.65rem;margin:2rem 0 .55rem}
+#btc-detail dl{margin:3rem 0 0;padding:.65rem 1.6rem;border-radius:2rem;background:#f6f7f8;font-size:1.45rem}
+#btc-detail dl div{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:5.45rem}
+#btc-detail dd{margin:0}
+.scenario-switch + .scenario-switch{margin-top:1.25rem}
+#btc-detail #refund-row[hidden]{display:none}
+#refund-row dt{text-align:left;max-width:48%}
+#refund-note{margin:2.7rem auto;max-width:25rem;font-size:1.5rem;line-height:1.35}
+#bitcoin-deposit.cancelled .txn-value,#btc-detail.cancelled #btc-value{color:#d70812}
+#bitcoin-deposit.cancelled .txn-clock,#btc-detail.cancelled #btc-mark{display:inline-grid;place-items:center;background:#db0010;color:white;border-radius:50%;width:1.3rem;height:1.3rem;line-height:1}
+#maintenance{padding:0 1.25rem}
+#maintenance h2{margin-bottom:.65rem}
+#maintenance p{max-width:29rem;margin:.3rem 0;color:#78838e;font-size:1.25rem;line-height:1.35}
+#maintenance-done{border:0;border-radius:1rem;background:#f6f6f7;color:#257bff;padding:1.25rem 1.8rem;font:inherit;font-size:1.3rem;margin-top:1.5rem;cursor:pointer}
+#credit-help .sheet{display:flex;flex-direction:column;height:calc(100% - 4.8rem);padding:0 1rem 2.4rem;box-shadow:0 -1.3rem 0 -.4rem #ccc}
+#credit-help-close{align-self:flex-start;padding:1.5rem 0;font-size:1.5rem}
+#credit-help article{overflow:auto;overscroll-behavior:contain;font-size:1.45rem;line-height:1.35}
+#credit-help h2{font-size:2.55rem;line-height:1.12;margin:2.7rem 0 3rem}
+#credit-help ul{padding-left:1.45em}
+#credit-help li+li{margin-top:.55em}
+</style>
+<header class="status">9:41<svg viewBox="0 0 112 24" aria-hidden="true"><path d="M1 20v-6h4v6zm7 0V10h4v10zm7 0V6h4v14zm7 0V2h4v18z"/><path d="M39 8q12-11 24 0m-20 4q8-7 16 0m-12 4q4-4 8 0" fill="none" stroke="black" stroke-width="3.5"/><circle cx="51" cy="19" r="2"/><rect x="74" y="3" width="33" height="17" rx="5" fill="none" stroke="#888"/><rect x="76" y="5" width="29" height="13" rx="3"/><path d="M109 9h2v5h-2z"/></svg></header>
+<main><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 7 7"/></svg><input type="search" aria-label="Поиск актива" placeholder="Актив"></label>
+<section class="summary"><div class="balance"><strong>4 240 766 ₽</strong><b>USDT</b></div><div class="gain"><span>+784 117,63 ₽ · 18,49%</span>за всё время</div><div class="actions"></div></section>
+<button id="pending-card" hidden><span><strong>Пополнение на проверке</strong><small>Нажмите чтобы узнать подробнее</small></span><i aria-hidden="true"></i></button>
+<section><h2>Активы</h2><div id="assets"></div></section><section><h2>Валюта</h2><div id="currency"></div></section><section class="portfolio-predictions" aria-labelledby="portfolio-predictions-title" hidden><h2 id="portfolio-predictions-title">Мои прогнозы</h2><div id="portfolio-event-positions"></div></section><p id="empty" hidden>Ничего не найдено</p></main><main id="history" hidden aria-labelledby="history-title">
+<header class="picker-bar"><button class="picker-back" id="history-back" aria-label="Назад в портфель"></button><h1 id="history-title" tabindex="-1">Криптосчет</h1></header>
+<div class="history-tabs"><button id="history-tab" aria-pressed="true">Операции</button><button id="orders-tab" aria-pressed="false">Активные заявки</button></div>
+<div id="history-list"><h2>Сегодня</h2><div id="history-today"></div><h2>Вчера</h2><div id="history-yesterday"></div></div>
+<p id="orders-empty" hidden>Нет активных заявок</p></main><nav aria-label="Разделы"></nav>
+<main id="picker" aria-labelledby="picker-title" hidden>
+<header class="picker-bar"><button class="picker-back" aria-label="Назад"></button><h1 id="picker-title" tabindex="-1">Выбор актива</h1></header>
+<div id="picker-search"></div><div id="asset-options"></div><p id="no-assets" hidden>Ничего не найдено</p>
+</main>
+<main id="networks" aria-labelledby="network-title" hidden>
+<header class="picker-bar"><button class="picker-back" id="network-back" aria-label="Назад к активам"></button><h1 id="network-title" tabindex="-1"></h1></header>
+<p class="network-note"><b aria-hidden="true">ℹ</b>Проверьте, что сеть отправки и сеть получения совпадают</p>
+<div id="network-options"></div>
+</main><div class="home-line" aria-hidden="true"></div>
+<main id="amount-screen" hidden>
+<header class="picker-bar"><button class="picker-back" id="amount-back" aria-label="Назад к сетям"></button><h1 id="amount-title">Пополнить</h1></header>
+<div class="amount-entry"><input id="quantity" aria-label="Сумма пополнения" aria-describedby="minimum-note limit-note" autocomplete="off" inputmode="none" placeholder="0" maxlength="22"><span id="unit"></span></div>
+<div class="feedback" aria-live="polite"><span id="minimum-note" hidden></span><span id="limit-note" hidden>Чтобы пополнить на эту сумму, пришлите <button class="text-action">документ о происхождении средств</button> в чат</span></div>
+<div id="presets"></div>
+<div class="amount-footer"><button id="continue" disabled>Продолжить</button><p>Без комиссии</p></div>
+<div id="keypad" aria-label="Цифровая клавиатура"></div>
+</main><main id="receipt" hidden aria-labelledby="receipt-title">
+<header class="picker-bar"><button class="picker-back" id="receipt-back" aria-label="Назад к сумме"></button><div><h1 id="receipt-title" tabindex="-1"></h1><p id="receipt-network"></p></div></header>
+<article class="receipt-card"><p>Отсканируйте QR-код или скопируйте адрес для перевода</p>
+<canvas id="qr-image" role="img" aria-label="QR-код демонстрационного адреса"></canvas>
+<button id="copy-address" aria-label="Скопировать адрес"><small id="copy-label" aria-live="polite">Демоадрес кошелька</small><span id="address-text"></span></button></article>
+<article class="receipt-card"><h2>Важные условия</h2><ul><li>При пополнении более 2 500 000 ₽ в месяц нужно предоставить документ о происхождении средств</li><li>Запрашивайте новый адрес при каждом пополнении</li><li>Пополняйте счёт только со своего кошелька или своего аккаунта на бирже. Переводы с чужих кошельков и аккаунтов запрещены.</li><li>Переводы через DeFi-сервисы и другие смарт-контракты не поддерживаются</li><li><button id="credit-help-open" class="text-action" aria-haspopup="dialog" aria-controls="credit-help">Узнать время зачисления</button></li></ul></article>
+<footer><button id="share-qr">↑　Отправить QR-код</button><button id="receipt-home">На главную</button></footer></main>
+<dialog class="deposit" aria-labelledby="deposit-title"><div class="sheet">
+<button type="button" class="handle" aria-label="Закрыть"></button>
+<h2 id="deposit-title">Пополнить криптосчет</h2>
+<button class="method" id="crypto-method"><span class="method-icon" aria-hidden="true"><span class="symbol">₿</span></span>Пополнить криптовалютой</button>
+<div class="method"><span class="method-icon" aria-hidden="true"><span class="symbol">₽</span></span><span>Пополнить рублями с карты<br>Т-Банка</span></div>
+</div></dialog>
+<dialog id="proof" class="deposit" aria-labelledby="proof-title"><div class="sheet">
+<button class="handle" aria-label="Закрыть"></button><h2 id="proof-title">Пришлите документ<br> о происхождении средств</h2>
+<p>Чтобы пополнить на сумму свыше 2 500 000 ₽, нужно прислать документ в чат. Проверим его в течение 3 рабочих дней</p>
+<button id="to-chat">В чат</button></div></dialog>
+<main id="support" hidden aria-label="Чат поддержки"><header class="chat-head"><button id="chat-back" aria-label="Назад к сумме">‹</button><span class="chat-logo" aria-hidden="true">Т</span><div><strong>Чат</strong><small>На связи 24/7</small></div></header>
+<div id="messages" role="log" aria-live="polite"><p class="bubble"><b>Иван</b>Здравствуйте! Пришлите документ о происхождении средств. Проверим его в течение 3 рабочих дней.</p></div>
+<form class="composer"><button type="button" class="attach" aria-label="Прикрепить документ">📎</button><input type="file" id="chat-file" hidden><input type="text" id="chat-text" aria-label="Сообщение" placeholder="Сообщение" autocomplete="off"><button type="submit" aria-label="Отправить сообщение">↑</button></form></main>
+<dialog id="profile-settings" class="deposit" aria-labelledby="settings-title"><div class="sheet">
+<button class="handle" aria-label="Закрыть"></button><h2 id="settings-title">Настройки симулятора</h2>
+<label class="scenario-switch">Активное пополнение<input type="checkbox" role="switch" id="active-deposit"></label>
+<label class="scenario-switch">Отмененное пополнение<input type="checkbox" role="switch" id="cancelled-deposit"></label>
+<label class="scenario-switch">Ночное время<input type="checkbox" role="switch" id="night-mode"></label>
+</div></dialog>
+<main id="maintenance" hidden aria-labelledby="maintenance-title">
+<header class="picker-bar"><button class="picker-back" id="maintenance-back" aria-label="Назад к сетям"></button><h1 id="maintenance-asset"></h1></header>
+<div class="review-body"><div class="hourglass-disc" aria-hidden="true"><i class="hourglass"></i></div>
+<h2 id="maintenance-title" tabindex="-1">Пополнение временно недоступно</h2>
+<p>Ежедневно с 01:45 до 04:30 по московскому времени пополнение криптовалютой недоступно в связи с регламентными работами на стороне биржи.</p>
+<p>Попробуйте снова после 04:30 МСК.</p><button id="maintenance-done">Понятно</button>
+</div></main>
+<main id="pending-details" hidden aria-labelledby="pending-heading">
+<header class="picker-bar"><button class="picker-back" id="review-back" aria-label="Назад в портфель"></button><h1 id="pending-heading" tabindex="-1"><span class="coin usd" aria-hidden="true">₮</span>Вывод USDT</h1></header>
+<div class="review-body"><div class="hourglass-disc" aria-hidden="true"><i class="hourglass"></i></div>
+<h2>Проверяем пополнение<br>криптовалютой</h2>
+<div class="review-actions"><button id="review-time" aria-haspopup="dialog" aria-controls="review-schedule">Узнать сроки</button><button id="review-done">Понятно</button></div></div></main>
+<dialog id="prediction-trade-details" class="deposit" aria-labelledby="prediction-detail-title">
+<div class="sheet">
+<header class="prediction-detail-header"><button class="prediction-detail-close" type="button" autofocus>Закрыть</button><time></time></header>
+<img class="prediction-detail-logo" alt="">
+<h2 id="prediction-detail-title"></h2>
+<p class="prediction-detail-event"></p>
+<strong class="prediction-detail-total"></strong>
+<div class="prediction-detail-card"><dl></dl></div>
+<div class="prediction-detail-card prediction-detail-fills" hidden><h3></h3><div></div></div>
+</div></dialog>
+<dialog id="btc-detail" class="deposit" aria-labelledby="btc-name"><div class="sheet">
+<header><button id="btc-close">Закрыть</button><strong>25 апреля 13:59</strong></header>
+<div class="coin btc" aria-hidden="true">₿</div>
+<h2 id="btc-name"></h2><small>Перевод</small><strong id="btc-value"></strong><small><span id="btc-status">Пополнение на исполнении</span>　<span id="btc-mark" aria-hidden="true">◷</span></small>
+<dl><div><dt>Сеть</dt><dd>Bitcoin</dd></div><div><dt>ID транзакции</dt><dd><button id="btc-copy" aria-label="Скопировать ID транзакции"></button></dd></div><div id="refund-row" hidden><dt>ID транзакции возврата</dt><dd><button id="refund-copy" aria-label="Скопировать ID транзакции возврата"></button></dd></div></dl>
+<p id="refund-note" hidden>Пополнение отменено биржей, используйте другой кошелек для следующей попытки</p>
+</div></dialog>
+<dialog id="credit-help" class="deposit" aria-labelledby="credit-help-title">
+<div class="sheet"><button id="credit-help-close" class="text-action">Закрыть</button>
+<article aria-label="Помощь">
+<h2 id="credit-help-title">Сколько будет зачисляться пополнение?</h2>
+<p>Срок зачисления криптовалюты зависит от скорости подтверждения транзакции в блокчейне и необходимости дополнительной проверки на стороне биржи.</p>
+<p>Как правило, дополнительная проверка требуется при пополнении на сумму от 20 000 ₽ в эквиваленте, однако может проводиться и при меньшей сумме.</p>
+<p><strong>В рабочие дни:</strong></p>
+<ul><li>До 18:00 МСК — проверка обычно занимает 30–60 минут.</li>
+<li>После 18:00 МСК — проверка переносится на следующий день.</li></ul>
+<p><strong>В выходные и праздничные дни Беларуси, а также в пятницу после 18:00 МСК действует особый график:</strong></p>
+<ul><li>Пополнения от 20 000 до 100 000 ₽, совершённые до 17:00 МСК, проверяются с 17:00 до 19:00 МСК текущего дня.</li>
+<li>Пополнения от 20 000 до 100 000 ₽, совершённые после 17:00 МСК, проверяются с 17:00 до 19:00 МСК следующего дня либо до 12:00 МСК следующего рабочего дня.</li>
+<li>Пополнения свыше 100 000 ₽ обрабатываются в понедельник.</li></ul>
+<p>При выявлении рисков, связанных с противодействием отмыванию денежных средств (AML), санкционными ограничениями или необходимостью дополнительного анализа сроки обработки могут увеличиться. Повторные заявки после отказа могут обрабатываться до конца дня.</p>
+<p><strong>Ежедневно с 02:00 до 05:00 МСК криптовалюта не зачисляется</strong> в связи с графиком работы биржи. Обработка пополнений возобновляется после 05:00 МСК.</p>
+</article></div></dialog>
+<dialog id="review-schedule" class="deposit" aria-labelledby="schedule-title">
+<div class="sheet"><button class="handle" aria-label="Закрыть"></button>
+<h2 id="schedule-title">Сроки проверки</h2>
+<div class="schedule-copy">
+<p>В рабочие дни до 18:00 МСК проверка обычно занимает 30–60 минут, после 18:00 — переносится на следующий день.</p>
+<p>В выходные и праздничные дни Беларуси, а также в пятницу после 18:00 действует особый график:</p>
+<ul>
+<li>От 20 000 до 100 000 ₽, до 17:00 — проверка с 17:00 до 19:00 текущего дня.</li>
+<li>От 20 000 до 100 000 ₽, после 17:00 — с 17:00 до 19:00 следующего дня либо до 12:00 следующего рабочего дня.</li>
+<li>Свыше 100 000 ₽ — обработка в понедельник.</li>
+</ul>
+<p>При выявлении AML-рисков, сроки обработки могут увеличиться. Повторные заявки после отказа могут обрабатываться до конца дня.</p>
+</div></div></dialog>
+<script src="event-history.js"></script><script src="qr-code.js"></script>
+<script>
+const actions=[['✚','Пополнить'],['◷','Операции'],['➜','Вывести']];
+const deposit = document.querySelector('.deposit');
+for (const [icon, label] of actions) {
+  const isDeposit = label === 'Пополнить';
+  const interactive = isDeposit || label === 'Операции';
+  const action = document.createElement(interactive ? 'button' : 'div');
+  action.className = interactive ? 'action action-button' : 'action';
+  action.innerHTML = `<span class="pad"><span class="symbol" aria-hidden="true">${icon}</span></span>${label}`;
+  if (isDeposit) {
+    action.setAttribute('aria-haspopup', 'dialog');
+    action.onclick = () => deposit.showModal();
+  } else if (interactive) {
+    action.id = 'open-history';
+    action.onclick = openHistory;
+  }
+  document.querySelector('.actions').append(action);
+}
+const handle = deposit.querySelector('.handle');
+handle.onclick = () => deposit.close();
+deposit.onclick = event => {
+  if (event.target === deposit) deposit.close();
+};
+let dragStart;
+handle.onpointerdown = event => {
+  dragStart = event.clientY;
+  handle.setPointerCapture(event.pointerId);
+};
+handle.onpointerup = event => {
+  if (event.clientY - dragStart > 32) deposit.close();
+};
+const ether='<svg width="60%" height="80%" viewBox="0 0 28 44"><path fill="#fff" d="M14 0 0 23l14 8 14-8zM0 26l14 18 14-18-14 8z"/><path fill="#bac7ff" d="m14 0 14 23-14 8zm0 34 14-8-14 18z"/><path fill="#879cf6" d="m0 23 14-7 14 7-14 8z"/></svg>';
+const initialEventUsdt=1000;
+const rows=[['btc','₿','Bitcoin','0,0504685 BTC','33 816,13 USDT','+4 275,41 · 8,9%'],['eth',ether,'Ethereum','1,2 ETH','20 816,13 USDT','+4 275,41 · 3,9%'],['usd','₮','Tether','',initialEventUsdt.toLocaleString('ru-RU')+' USDT',''],['rub','','RUB','','0,09 ₽','']];
+for(const [cls,icon,name,units,value,change] of rows){
+document.querySelector(cls==='rub'?'#currency':'#assets').insertAdjacentHTML('beforeend',`<div class="row" data-search="${name} ${units} ${cls==='usd'?'USDT':''}"><span class="coin ${cls}">${icon}</span><div class="name">${name}${cls==='usd' ? '<span id="held" hidden aria-label="На проверке 30 999 USDT">🔒 30 999 USDT</span>' : ''}${units?`<small>${units}</small>`:''}</div><div class="amount">${value}${change?`<small>${change}</small>`:''}</div></div>`);
+}
+const tabs=[['Портфель','M3 7h5V5q0-3 3-3h4q3 0 3 3v2h3q2 0 2 2v11q0 2-2 2H3q-2 0-2-2V9q0-2 2-2m7 0h6V5h-6z'],['Что купить','M10 1a9 9 0 1 0 5 16l6 6 3-3-6-6a9 9 0 0 0-8-13m0 4a5 5 0 1 1 0 10 5 5 0 0 1 0-10'],['Чат','M1 3h18q4 0 4 4v16l-5-4H5q-4 0-4-4zm5 5v2h11V8zm0 5v2h7v-2z'],['Профиль','M12 1a5 5 0 1 1 0 10 5 5 0 0 1 0-10M2 22q0-9 10-9t10 9z']];
+document.querySelector('nav').innerHTML=tabs.map(([name,path])=>`<div><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="${path}"/></svg>${name}</div>`).join('');
+document.querySelector('input').oninput=event=>{
+const query=event.target.value.trim().toLowerCase();
+for(const row of document.querySelectorAll('.row'))row.hidden=!row.dataset.search.toLowerCase().includes(query);
+for(const section of document.querySelectorAll('section:not(.summary)'))section.hidden=!section.querySelector('.row:not([hidden])');
+document.querySelector('#empty').hidden=!!document.querySelector('.row:not([hidden])');
+};
+
+const picker = document.querySelector('#picker');
+const method = document.querySelector('#crypto-method');
+const options = document.querySelector('#asset-options');
+const searchLabel = document.querySelector('.search').cloneNode(true);
+document.querySelector('#picker-search').append(searchLabel);
+const assetSearch = searchLabel.querySelector('input');
+const catalog = [
+  ['Tether','USDT','#00999a','₮'], ['Bitcoin','BTC','#ff9417','₿'],
+  ['Ethereum','ETH','#657eee',ether], ['USD Coin','USDC','#2775ca','ⓢ'],
+  ['Solana','SOL','#100532','<i style="color:#65dec4">≋</i>'], ['Ripple','XRP','#23282d','✕'],
+  ['Tron','TRX','#ff0808','▽'], ['Dogecoin','DOGE','#b99b39','Ð'],
+  ['Cardano','ADA','#0834a3','✺'], ['Litecoin','LTC','#365da0','Ł'], ['Gram','GRAM','#0098ea','◇']
+];
+for (const [name, ticker, color, icon] of catalog) {
+  const button = document.createElement('button');
+  button.className = 'asset-option';
+  button.setAttribute('aria-pressed', 'false');
+  button.dataset.filter = (name + ' ' + ticker).toLowerCase();
+  button.innerHTML = `<span class="coin" style="background:${color}" aria-hidden="true">${icon}</span><span>${name}<small>${ticker}</small></span>`;
+  button.onclick = () => {
+    for (const item of options.children) item.setAttribute('aria-pressed', String(item === button));
+    openNetworks(ticker, name, button);
+  };
+  options.append(button);
+}
+function filterAssets() {
+  const query = assetSearch.value.trim().toLowerCase();
+  for (const item of options.children) item.hidden = !item.dataset.filter.includes(query);
+  document.querySelector('#no-assets').hidden = Boolean(options.querySelector('button:not([hidden])'));
+}
+assetSearch.oninput = filterAssets;
+method.onclick = () => {
+  deposit.close();
+  document.body.classList.add('picking');
+  picker.hidden = false;
+  assetSearch.value = '';
+  filterAssets();
+  picker.scrollTop = 0;
+  document.querySelector('#picker-title').focus();
+};
+document.querySelector('#picker .picker-back').onclick = () => {
+  picker.hidden = true;
+  document.body.classList.remove('picking');
+  document.querySelector('.action-button').focus();
+  deposit.showModal();
+  method.focus();
+};
+
+const networkScreen = document.querySelector('#networks');
+const networkOptions = document.querySelector('#network-options');
+const networkTitle = document.querySelector('#network-title');
+const tokenNetworks = {
+  USDT: [
+    ['Tron • TRC-20', '#ff0808', '▽'],
+    ['Ethereum • ERC-20', '#657eee', ether],
+    ['Mantle Network • USDT0', '#7200ff', '⬡'],
+    ['BSC (BEP-20)', '#f3b600', '◇'],
+    ['TON', '#008acb', '▽'],
+    ['SOL', '#100532', '<i style="color:#65dec4">≋</i>']
+  ],
+  USDC: [['Ethereum • ERC-20', '#657eee', ether], ['Solana', '#100532', '<i style="color:#65dec4">≋</i>']]
+};
+function openNetworks(ticker, name, assetButton) {
+  const badge = assetButton.querySelector('.coin');
+  networkTitle.replaceChildren(badge.cloneNode(true), 'Выбор сети для ' + ticker);
+  const networks = tokenNetworks[ticker] || [[name, badge.style.background, badge.innerHTML]];
+  networkOptions.replaceChildren();
+  for (const [label, color, icon] of networks) {
+    const option = document.createElement('button');
+    option.className = 'asset-option';
+    option.innerHTML = `<span class="coin" style="background:${color}" aria-hidden="true">${icon}</span><span>${label}</span>`;
+    option.setAttribute('aria-pressed', 'false');
+    option.onclick = () => {
+      for (const item of networkOptions.children) item.setAttribute('aria-pressed', String(item === option));
+      if (nightToggle.checked) openMaintenance(ticker, badge, option);
+      else openAmount(ticker, badge, option);
+    };
+    networkOptions.append(option);
+  }
+  picker.hidden = true;
+  networkScreen.hidden = false;
+  networkScreen.scrollTop = 0;
+  networkTitle.focus();
+  document.querySelector('#network-back').onclick = () => {
+    networkScreen.hidden = true;
+    picker.hidden = false;
+    assetButton.focus();
+  };
+}
+
+// Fixed RUB quotes for the prototype.
+const demoRates = {BTC:8000000, ETH:250000, USDT:100, SOL:15000, GRAM:1, TRX:25, USDC:100, XRP:200, DOGE:15, ADA:60, LTC:8000};
+const minimums = {BTC:.00005, ETH:.00029, USDT:1, SOL:.0001, GRAM:1, TRX:1};
+const rubLimit = 2500000;
+const amountScreen = document.querySelector('#amount-screen');
+const quantity = document.querySelector('#quantity');
+const minimumNote = document.querySelector('#minimum-note');
+const limitNote = document.querySelector('#limit-note');
+let currentTicker;
+function validateAmount() {
+  const raw = quantity.value.replace(/\s/g,'').replace(',', '.');
+  const numeric = /^\d*\.?\d*$/.test(raw) && /\d/.test(raw);
+  const amount = Number(raw);
+  const minimum = minimums[currentTicker] || 0;
+  const invalid = Boolean(raw) && (!numeric || amount <= 0 || amount < minimum);
+  quantity.style.width = Math.max(1, quantity.value.length) + 'ch';
+  quantity.parentElement.style.fontSize = Math.min(4, 42 / (quantity.value.length + currentTicker.length + 1)) + 'rem';
+  quantity.parentElement.classList.toggle('invalid', invalid);
+  quantity.setAttribute('aria-invalid', String(invalid));
+  minimumNote.hidden = !invalid;
+  minimumNote.textContent = numeric && minimum && amount < minimum
+    ? 'Сумма меньше минимальной — ' + minimum.toLocaleString('ru-RU',{maximumFractionDigits:8}) + ' ' + currentTicker
+    : 'Введите положительную сумму';
+  limitNote.hidden = !numeric || amount <= rubLimit / demoRates[currentTicker];
+  document.querySelector('#continue').disabled = !raw || invalid;
+}
+quantity.oninput = validateAmount;
+const keypad = document.querySelector('#keypad');
+const letters = ['', 'АБВГ','ДЕЖЗ','ИЙКЛ','МНОП','РСТУ','ФХЦЧ','ШЩЪЫ','ЬЭЮЯ'];
+for (const [index,key] of [...'123456789,0','⌫'].entries()) {
+  const button = document.createElement('button');
+  button.innerHTML = key + (letters[index] ? '<small>'+letters[index]+'</small>' : '');
+  button.setAttribute('aria-label',key === '⌫' ? 'Стереть' : key);
+  button.onmousedown = event => event.preventDefault();
+  button.onclick = () => {
+    let start = quantity.selectionStart;
+    const end = quantity.selectionEnd;
+    const insert = key === '⌫' ? '' : key;
+    if (!insert && start === end) start = Math.max(0,start-1);
+    const next = quantity.value.slice(0,start) + insert + quantity.value.slice(end);
+    if (next.length > quantity.maxLength || !/^\d*(?:[.,]\d*)?$/.test(next)) return;
+    quantity.setRangeText(insert,start,end,'end');
+    quantity.focus();
+    validateAmount();
+  };
+  keypad.append(button);
+}
+const maintenance = document.querySelector('#maintenance');
+function openMaintenance(ticker, badge, networkButton) {
+  document.querySelector('#maintenance-asset').replaceChildren(badge.cloneNode(true), 'Пополнение ' + ticker);
+  networkScreen.hidden = true;
+  maintenance.hidden = false;
+  maintenance.scrollTop = 0;
+  document.querySelector('#maintenance-title').focus({preventScroll:true});
+  document.querySelector('#maintenance-back').onclick = () => {
+    maintenance.hidden = true;
+    networkScreen.hidden = false;
+    networkButton.focus();
+  };
+}
+document.querySelector('#maintenance-done').onclick = () => {
+  maintenance.hidden = true;
+  document.body.classList.remove('picking');
+  document.querySelector('.action-button').focus();
+};
+function openAmount(ticker,badge,networkButton) {
+  currentTicker = ticker;
+  document.querySelector('#continue').onclick = () => {
+    validateAmount();
+    if (document.querySelector('#continue').disabled) return;
+    if (!limitNote.hidden) openProof();
+    else {
+      showReceipt(ticker, networkButton.lastElementChild.textContent);
+    }
+  };
+  networkScreen.hidden = true;
+  amountScreen.hidden = false;
+  amountScreen.scrollTop = 0;
+  document.querySelector('#amount-title').replaceChildren(badge.cloneNode(true),'Пополнить');
+  document.querySelector('#unit').textContent = ticker;
+  quantity.value = '';
+  validateAmount();
+  const presets = document.querySelector('#presets');
+  presets.replaceChildren();
+  for (const rubles of [100000,50000]) {
+    const value = Number((rubles / demoRates[ticker]).toPrecision(3));
+    const button = document.createElement('button');
+    button.textContent = value.toLocaleString('ru-RU',{maximumFractionDigits:8}) + ' ' + ticker;
+    button.onclick = () => {
+      quantity.value = String(value).replace('.',',');
+      validateAmount();
+      quantity.focus();
+    };
+    presets.append(button);
+  }
+  quantity.focus();
+  document.querySelector('#amount-back').onclick = () => {
+    amountScreen.hidden = true;
+    networkScreen.hidden = false;
+    networkButton.focus();
+  };
+}
+
+const creditHelp = document.querySelector('#credit-help');
+document.querySelector('#credit-help-open').onclick = () => {
+  creditHelp.showModal();
+  creditHelp.querySelector('article').scrollTop = 0;
+};
+document.querySelector('#credit-help-close').onclick = () => creditHelp.close();
+const receipt = document.querySelector('#receipt');
+const canvas = document.querySelector('#qr-image');
+const addressText = document.querySelector('#address-text');
+function showReceipt(ticker, network) {
+  const amount = quantity.value.trim().replace(/\s/g,'').replace('.', ',').replace(/,$/,'');
+  const title = document.querySelector('#receipt-title');
+  title.textContent = 'Адрес · ' + amount + ' ' + ticker;
+  document.querySelector('#receipt-network').textContent = 'Сеть ' + network;
+  const bytes = crypto.getRandomValues(new Uint8Array(10));
+  const suffix = Array.from(bytes, byte => byte.toString(16).padStart(2,'0')).join('');
+  addressText.textContent = 'DEMO-' + ticker + '-' + suffix;
+  document.querySelector('#copy-label').textContent = 'Демоадрес кошелька';
+  const qr = qrcode(0,'H');
+  qr.addData(addressText.textContent);
+  qr.make();
+  const size = qr.getModuleCount();
+  const scale = 12;
+  canvas.width = canvas.height = (size + 8) * scale;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'white';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = 'black';
+  for (let row = 0; row < size; row++) {
+    for (let col = 0; col < size; col++) {
+      if (qr.isDark(row,col)) ctx.fillRect((4+col)*scale,(4+row)*scale,scale,scale);
+    }
+  }
+  amountScreen.hidden = true;
+  receipt.hidden = false;
+  receipt.scrollTop = 0;
+  title.focus();
+}
+document.querySelector('#receipt-back').onclick = () => {
+  receipt.hidden = true;
+  amountScreen.hidden = false;
+  quantity.focus();
+};
+document.querySelector('#receipt-home').onclick = () => {
+  receipt.hidden = true;
+  document.body.classList.remove('picking');
+  document.querySelector('main').scrollTop = 0;
+  document.querySelector('.action-button').focus({preventScroll:true});
+};
+document.querySelector('#copy-address').onclick = async () => {
+  const label = document.querySelector('#copy-label');
+  try {
+    await navigator.clipboard.writeText(addressText.textContent);
+    label.textContent = 'Адрес скопирован';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(addressText);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent = document.execCommand('copy') ? 'Адрес скопирован' : 'Скопируйте выделенный адрес';
+  }
+};
+document.querySelector('#share-qr').onclick = () => {
+  canvas.toBlob(async blob => {
+    const file = new File([blob], 'QR-' + currentTicker + '.png', {type:'image/png'});
+    if (navigator.canShare?.({files:[file]})) {
+      try {
+        await navigator.share({files:[file],title:document.querySelector('#receipt-title').textContent});
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(file);
+    link.download = file.name;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href),10000);
+  }, 'image/png');
+};
+
+const proof = document.querySelector('#proof');
+const support = document.querySelector('#support');
+const chatText = document.querySelector('#chat-text');
+const messages = document.querySelector('#messages');
+function openProof() {
+  if (!proof.open) proof.showModal();
+}
+document.querySelector('.text-action').onclick = openProof;
+proof.querySelector('.handle').onclick = () => proof.close();
+proof.onclick = event => { if (event.target === proof) proof.close(); };
+document.querySelector('#to-chat').onclick = () => {
+  proof.close();
+  openSupport(amountScreen, quantity, 'Назад к сумме');
+};
+function openSupport(source, returnFocus, backLabel) {
+  source.hidden = true;
+  support.hidden = false;
+  const back = document.querySelector('#chat-back');
+  back.setAttribute('aria-label', backLabel);
+  back.onclick = () => {
+    support.hidden = true;
+    source.hidden = false;
+    returnFocus.focus();
+  };
+  messages.scrollTop = messages.scrollHeight;
+  chatText.focus();
+}
+function addChatMessage(text) {
+  const bubble = document.createElement('p');
+  bubble.className = 'bubble outgoing';
+  bubble.textContent = text;
+  messages.append(bubble);
+  messages.scrollTop = messages.scrollHeight;
+}
+document.querySelector('.composer').onsubmit = event => {
+  event.preventDefault();
+  if (!chatText.value.trim()) return;
+  addChatMessage(chatText.value.trim());
+  chatText.value = '';
+  chatText.focus();
+};
+const chatFile = document.querySelector('#chat-file');
+document.querySelector('.attach').onclick = () => chatFile.click();
+chatFile.onchange = () => {
+  if (chatFile.files.length) addChatMessage('📎 ' + chatFile.files[0].name);
+  chatFile.value = '';
+};
+
+const profileTab = document.querySelector('nav div:last-child');
+const profileButton = document.createElement('button');
+profileButton.id = 'profile-open';
+profileButton.append(...profileTab.childNodes);
+profileTab.append(profileButton);
+const settings = document.querySelector('#profile-settings');
+const pendingDetails = document.querySelector('#pending-details');
+const pendingCard = document.querySelector('#pending-card');
+const scenarioToggle = document.querySelector('#active-deposit');
+const historyScreen = document.querySelector('#history');
+const historyTab = document.querySelector('#history-tab');
+const ordersTab = document.querySelector('#orders-tab');
+function selectHistoryTab(showOrders) {
+  historyTab.setAttribute('aria-pressed', String(!showOrders));
+  ordersTab.setAttribute('aria-pressed', String(showOrders));
+  document.querySelector('#history-list').hidden = showOrders;
+  document.querySelector('#orders-empty').hidden = !showOrders;
+}
+historyTab.onclick = () => selectHistoryTab(false);
+ordersTab.onclick = () => selectHistoryTab(true);
+function openHistory() {
+  document.body.classList.add('in-history');
+  historyScreen.hidden = false;
+  selectHistoryTab(false);
+  historyScreen.scrollTop = 0;
+  document.querySelector('#history-title').focus();
+}
+function closeHistory() {
+  document.body.classList.remove('in-history');
+  historyScreen.hidden = true;
+  document.querySelector('#open-history').focus();
+}
+document.querySelector('#history-back').onclick = closeHistory;
+const walletTab = document.querySelector('nav div:first-child');
+const walletButton = document.createElement('button');
+walletButton.style.cssText = 'font:inherit;color:inherit;background:none;border:0;padding:0;width:100%;cursor:pointer';
+walletButton.append(...walletTab.childNodes);
+walletTab.append(walletButton);
+walletButton.onclick = () => { if (!historyScreen.hidden) closeHistory(); };
+const transactions = [
+  ['today','btc','₿','Пополнение Bitcoin','Т-Крипто','+0,00312084 BTC'],
+  ['today','cash','▰','Пополнение счета','Т-Крипто','+666 ₽'],
+  ['today','cash','▰','Пополнение счета','Т-Крипто','+20 000 ₽'],
+  ['yesterday','eth',ether,'Покупка 1,2 ETH','По цене 3 114,00','−1 816,13 USDT'],
+  ['yesterday','eth',ether,'Продажа 1 ETH','По цене 3 114,00','+2 816,13 USDT'],
+  ['yesterday','eth',ether,'Покупка 5,2 ETH','По цене 3 254,00','−12 816,13 USDT']
+];
+for (const [day, asset, icon, name, detail, value] of transactions) {
+  const pending = asset === 'btc';
+  const row = document.createElement(pending ? 'button' : 'div');
+  row.className = 'txn';
+  if (pending) {
+    row.id = 'bitcoin-deposit';
+    row.setAttribute('aria-haspopup', 'dialog');
+    row.onclick = () => {
+      document.querySelector('#btc-name').textContent = name;
+      document.querySelector('#btc-value').textContent = value;
+      resetTransactionIds();
+      btcDetail.showModal();
+    };
+  }
+  row.innerHTML = `<span class="coin ${asset}" aria-hidden="true">${icon}</span><div class="txn-info"><div class="txn-line"><span class="txn-name">${name}</span><span class="txn-value ${value.startsWith('+') ? 'credit' : ''}">${value}</span>${pending ? '<span class="txn-clock" role="img" aria-label="На проверке">◷</span>' : ''}</div><small>${detail}</small></div>`;
+  document.querySelector('#history-' + day).append(row);
+}
+const btcDetail = document.querySelector('#btc-detail');
+const nightToggle = document.querySelector('#night-mode');
+const cancelledToggle = document.querySelector('#cancelled-deposit');
+const transactionIds = [
+  [document.querySelector('#btc-copy'), '93ecf6840d8e9c793341529e45ecdc15111a89514e75e33218c858df386c5751'],
+  [document.querySelector('#refund-copy'), 'a7d3e3b0de819e9e859f85fed6ce426538ea204675792954bec85765f3f902bc']
+];
+function resetTransactionIds() {
+  for (const [button, id] of transactionIds) {
+    button.textContent = id.slice(0,5) + '…' + id.slice(-6) + '　▣';
+  }
+}
+document.querySelector('#btc-close').onclick = () => btcDetail.close();
+for (const [button, id] of transactionIds) {
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(id);
+      button.textContent = 'Скопировано';
+    } catch {
+      button.textContent = id;
+      button.style.overflowWrap = 'anywhere';
+    }
+  };
+}
+function renderDepositScenario() {
+  const cancelled = cancelledToggle.checked;
+  const row = document.querySelector('#bitcoin-deposit');
+  row.hidden = !scenarioToggle.checked && !cancelled;
+  row.classList.toggle('cancelled', cancelled);
+  const amount = row.querySelector('.txn-value');
+  amount.textContent = (cancelled ? '−' : '+') + amount.textContent.slice(1);
+  const mark = row.querySelector('.txn-clock');
+  mark.textContent = cancelled ? '×' : '◷';
+  mark.setAttribute('aria-label', cancelled ? 'Отменено' : 'На проверке');
+  btcDetail.classList.toggle('cancelled', cancelled);
+  document.querySelector('#btc-status').textContent = cancelled ? 'Пополнение отменено' : 'Пополнение на исполнении';
+  document.querySelector('#btc-mark').textContent = mark.textContent;
+  document.querySelector('#refund-row').hidden = !cancelled;
+  document.querySelector('#refund-note').hidden = !cancelled;
+  pendingCard.hidden = !scenarioToggle.checked;
+  document.querySelector('#held').hidden = !scenarioToggle.checked;
+}
+for (const [toggle,key] of [[scenarioToggle,'simulator.activeDeposit'],[cancelledToggle,'simulator.cancelledDeposit'],[nightToggle,'simulator.nightMode']]) {
+  try { toggle.checked = localStorage.getItem(key) === 'true'; } catch {}
+  toggle.onchange = () => {
+    renderDepositScenario();
+    try { localStorage.setItem(key, String(toggle.checked)); } catch {}
+  };
+}
+renderDepositScenario();
+profileButton.onclick = () => settings.showModal();
+pendingCard.onclick = () => {
+  document.body.classList.add('picking');
+  pendingDetails.hidden = false;
+  document.querySelector('#pending-heading').focus();
+};
+function closeReview() {
+  pendingDetails.hidden = true;
+  document.body.classList.remove('picking');
+  pendingCard.focus();
+}
+document.querySelector('#review-back').onclick = closeReview;
+document.querySelector('#review-done').onclick = closeReview;
+const reviewTime = document.querySelector('#review-time');
+const schedule = document.querySelector('#review-schedule');
+reviewTime.onclick = () => {
+  schedule.showModal();
+  schedule.querySelector('.schedule-copy').scrollTop = 0;
+};
+schedule.querySelector('.handle').onclick = () => schedule.close();
+schedule.onclick = event => { if (event.target === schedule) schedule.close(); };
+settings.querySelector('.handle').onclick = () => settings.close();
+settings.onclick = event => { if (event.target === settings) settings.close(); };
+</script><style>
+body:has(#more-screens:not([hidden])) > main{display:none}
+body.asset-open > nav{display:none}body.asset-open .status{background:#151515;color:white}body.asset-open .status svg{filter:invert(1)}
+body.receipt-open .status{background:#f7f8f8;color:black}body.receipt-open .status svg{filter:none}body.asset-open:after{content:'';height:.4rem;width:12rem;border-radius:1rem;background:black;margin:.65rem auto;flex:none}
+nav[data-page] div{color:#949ca6}nav[data-page] div.selected{color:#333}
+nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor:pointer;padding:0}
+</style><template id="more-markup"><div id="crypto-app-demo" class="viz-dotted-background">
+  <div class="cd-phone" lang="ru" aria-label="Прототип Crypto Deposit">
+    <div class="cd-status" aria-hidden="true"><strong>22:01</strong><span>▂▄▆ <i data-lucide="wifi"></i> <i data-lucide="battery-full"></i></span></div>
+    <section class="cd-screen" data-screen="market" aria-label="Что купить">
+      <label class="cd-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 7 7"/></svg><input type="search" placeholder="Актив" aria-label="Поиск по названию или тикеру"></label>
+      <div class="market-segment" role="group" aria-label="Разделы «Что купить»"><button data-segment="catalog" aria-pressed="true">Каталог криптовалют</button><button data-segment="predictions" aria-pressed="false">Рынок предсказаний</button></div>
+      <div class="cd-scroll" aria-live="polite"></div>
+      <div id="prediction-list" class="cd-scroll" aria-live="polite" hidden></div>
+    </section>
+    <section class="cd-screen cd-profile" data-screen="profile" aria-label="Профиль" hidden>
+      <div class="cd-scroll">
+        <button type="button" class="cd-link cd-exit cursor-interaction" data-detail="exit">Выйти</button>
+        <div class="cd-name"><h1>Мария</h1><span class="cd-icon cd-avatar">●</span></div>
+        <button type="button" class="cd-card cd-profile-row cursor-interaction" data-detail="plan"><span><strong>Тариф</strong><small>Инвестор</small></span><span class="cd-icon">✓</span></button>
+        <button type="button" class="cd-card cd-profile-row cursor-interaction" data-detail="help"><span><strong>Помощь</strong><small>Ответы на часто задаваемые вопросы</small></span><span class="cd-icon">?</span></button>
+        <button type="button" class="cd-card cd-profile-row cursor-interaction" data-detail="about"><span><strong>О приложении</strong><small>Версия 1.0</small></span><span class="cd-icon">i</span></button>
+      </div>
+    </section>
+    <nav class="cd-nav" aria-label="Разделы приложения">
+      <button type="button" disabled><i data-lucide="briefcase-business" aria-hidden="true"></i>Главная</button>
+      <button type="button" class="cursor-interaction" data-tab="market" aria-current="page"><span aria-hidden="true">⌕</span>Что купить</button>
+      <button type="button" disabled><i data-lucide="message-square-text" aria-hidden="true"></i>Чат</button>
+      <button type="button" class="cursor-interaction" data-tab="profile">●Профиль</button>
+    </nav>
+    <div class="cd-home" aria-hidden="true"></div>
+<section class="trade" hidden aria-label="Карточка криптовалюты">
+ <header><button type="button" class="return" aria-label="Вернуться к активам">‹</button><select aria-label="Торговая пара"></select><span class="asset-name"></span>
+ <nav aria-label="Разделы актива"><button>Обзор</button><button>Стакан</button><button>Операции</button></nav></header>
+ <main class="trade-content"></main><footer><button>Продать</button><button>Купить</button></footer>
+</section>
+<style>
+#crypto-app-demo .trading{--trade-dark:#151515;--trade-yellow:#ffdf29;--trade-green:#088541;--trade-red:#d72d36}
+#crypto-app-demo .trading .cd-status,#crypto-app-demo .trade header{background:var(--trade-dark);color:#fff}
+#crypto-app-demo .trade{position:absolute;inset:4.2215rem 0 1.6369rem;background:white;display:flex;flex-direction:column}
+#crypto-app-demo .cd-overlay{z-index:3}
+#crypto-app-demo .trade header{text-align:center;position:relative;padding-top:0.5169rem}
+#crypto-app-demo .trade select{appearance:none;border:0;background:transparent;color:inherit;text-align:center;font-family:inherit;font-weight:700;font-size:1.5rem;cursor:pointer}
+#crypto-app-demo .trade option{color:#151515;background:white}
+#crypto-app-demo .asset-name{display:block;font-size:1.0338rem}
+#crypto-app-demo .trade .return{position:absolute;left:0.1723rem;top:0;width:3.7908rem;height:3.7908rem;font:3.0154rem/1 var(--portfolio-font)}
+#crypto-app-demo .trade nav,#crypto-app-demo .periods,#crypto-app-demo .trade footer{display:flex}
+#crypto-app-demo .trade button{cursor:pointer}
+#crypto-app-demo .trade nav{padding:0 1.0338rem;margin-top:0.6892rem}
+#crypto-app-demo .trade nav button{flex:1;font-size:1.12rem;font-weight:700;height:3.0154rem;border-bottom:0.1723rem solid transparent}
+#crypto-app-demo .trade nav [aria-pressed=true]{border-color:white}
+#crypto-app-demo .trade-content{flex:1;overflow:auto;min-height:0;padding:1.3785rem 1.2062rem}
+#crypto-app-demo .trade h2{font-size:1.6369rem;font-weight:800;letter-spacing:-.4px}
+#crypto-app-demo .trade h1{font-size:2.4985rem;font-weight:800}
+#crypto-app-demo .trade .down{color:var(--trade-red)}
+#crypto-app-demo .trade .up{color:var(--trade-green)}
+#crypto-app-demo .trade .change{font-size:1.2062rem;font-weight:700;margin:0.3446rem 0 1.2062rem}
+#crypto-app-demo .pricechart{width:calc(100% + 2.4123rem);margin-left:-1.2062rem;display:block;border-block:1px solid #eee}
+#crypto-app-demo .periods{margin:1.2062rem 0 1.5508rem;background:#f6f6f6;border-radius:1.7231rem}
+#crypto-app-demo .periods button{flex:1;height:2.7569rem;font-size:1.0338rem;font-weight:700}
+#crypto-app-demo .periods [aria-pressed=true]{color:white;background:#101010;border-radius:2.0677rem}
+#crypto-app-demo .trade .cd-card p{font-size:1.2923rem;margin-top:0.6892rem}
+#crypto-app-demo .trade footer{padding:0.6892rem 1.2062rem 1.7231rem;gap:0.6892rem}
+#crypto-app-demo .trade footer button{background:#080808;color:white;flex:1;height:4.2215rem;border-radius:1.2062rem;font-weight:600}
+#crypto-app-demo .trade footer button+button{background:var(--trade-yellow);color:#171717}
+#crypto-app-demo .depth{width:100%;margin:1.3785rem 0;display:block}
+#crypto-app-demo .book-head,#crypto-app-demo .book-row{display:flex;justify-content:space-between;font-size:1.0338rem}
+#crypto-app-demo .book-head{margin:1.2062rem 0;font-weight:700}
+#crypto-app-demo .book-row{gap:0.5169rem;margin:0.2585rem 0;font-variant-numeric:tabular-nums}
+#crypto-app-demo .book-row span{width:50%;display:flex;align-items:center;justify-content:space-between;height:2.7569rem;border-radius:0.4308rem;padding:0 0.4308rem}
+#crypto-app-demo .history{display:grid;grid-template-columns:2.6708rem minmax(0,1fr) auto;gap:0.6892rem;align-items:center;min-height:5.4277rem;font-size:1.2062rem}
+#crypto-app-demo .history .cd-coin{width:2.6708rem;height:2.6708rem}
+#crypto-app-demo .history small{font-size:0.9477rem}
+#crypto-app-demo .history em{font-style:normal;text-align:right;font-size:1.12rem}
+#crypto-app-demo .history-group{margin-bottom:1.7231rem}
+</style>
+    <div class="cd-overlay" hidden>
+      <div class="cd-sheet" role="dialog" aria-modal="true" aria-labelledby="cd-sheet-title">
+        <h2 id="cd-sheet-title"></h2><p></p><button class="cd-link cursor-interaction" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+#crypto-app-demo{padding:0.8615rem 0;display:grid;justify-items:center}
+#crypto-app-demo .cd-phone{color-scheme:light;--catalog-up:#009b34;--catalog-down:#e22432;--paper:#fff;--ink:#252729;--secondary:#686e75;--control:#f4f5f6;--link:#1769c6;--positive:#087b36;--negative:#c9232f;box-sizing:border-box;width:min(100%,33.6rem);height:62.0308rem;position:relative;display:grid;grid-template-rows:4.2215rem minmax(0,1fr) 5.0831rem 1.6369rem;background:var(--paper);color:var(--ink);border:1px solid #e8e9eb;border-radius:2.24rem;overflow:hidden;font:1.3785rem/1.24 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#crypto-app-demo *{box-sizing:border-box}
+#crypto-app-demo [hidden]{display:none!important}
+#crypto-app-demo h1,#crypto-app-demo h2,#crypto-app-demo p{margin:0;color:inherit}
+#crypto-app-demo button,#crypto-app-demo input{font:inherit;color:inherit}
+#crypto-app-demo button{border:0;background:none;padding:0}
+#crypto-app-demo .cd-status{display:flex;align-items:center;justify-content:space-between;padding:0 2.4123rem;color:#121416;font-size:1.2923rem}
+#crypto-app-demo .cd-status span{display:flex;gap:0.4308rem;align-items:center}
+#crypto-app-demo .cd-status svg{width:1.2923rem;height:1.2923rem}
+#crypto-app-demo .cd-screen{display:flex;flex-direction:column;min-height:0}
+#crypto-app-demo .cd-search{display:flex;align-items:center;gap:0.6031rem;margin:0.5169rem 1.12rem 0.8615rem;padding:0 0.8615rem;background:var(--control);border-radius:0.9477rem;color:var(--secondary)}
+#crypto-app-demo .cd-search input{width:100%;height:3.7908rem;background:transparent;border:0;min-width:0}
+#crypto-app-demo .cd-scroll{flex:1;overflow:auto;overscroll-behavior:contain;padding:1.0338rem 1.12rem 2.5846rem}
+#crypto-app-demo .cd-card{border-radius:1.8954rem;background:var(--paper);box-shadow:0 0.6892rem 2.24rem #23262c17;padding:1.4646rem 1.4646rem 1.12rem;margin:0 0 1.2923rem}
+#crypto-app-demo .cd-card h2,#crypto-app-demo .cd-profile-row strong{font-size:1.6369rem;font-weight:800;letter-spacing:-.3px}
+#crypto-app-demo small{display:block;color:var(--secondary);font-size:1.12rem;margin-top:0.2585rem}
+#crypto-app-demo .cd-sub{margin-top:0.4308rem;margin-bottom:0.3446rem}
+#crypto-app-demo .cd-asset{display:grid;grid-template-columns:2.9292rem minmax(0,1fr) auto;gap:0.8615rem;align-items:center;min-height:6.2892rem;width:100%;text-align:left}
+#crypto-app-demo .cd-asset strong{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#crypto-app-demo .cd-quote{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#crypto-app-demo .cd-quote small{color:var(--negative)}
+#crypto-app-demo .cd-quote .cd-up{color:var(--positive)}
+#crypto-app-demo .cd-coin{width:2.9292rem;height:2.9292rem;display:grid;place-items:center;border-radius:50%;background:var(--coin);color:white;font-weight:800}
+#crypto-app-demo .cd-more,#crypto-app-demo .cd-link{color:var(--link);min-height:3.7908rem;font-weight:600}
+#crypto-app-demo .cd-more{width:100%;background:var(--control);border-radius:0.9477rem;margin-top:0.6892rem}
+#crypto-app-demo .cd-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #e9eaec;background:var(--control)}
+#crypto-app-demo .cd-nav button{display:grid;align-content:center;justify-items:center;gap:0.3446rem;color:var(--secondary);font-size:0.9477rem;opacity:1}
+#crypto-app-demo .cd-nav button[aria-current]{color:var(--ink);font-weight:700}
+#crypto-app-demo .cd-nav svg{width:1.8092rem;height:1.8092rem}
+#crypto-app-demo .cd-home{background:var(--control);display:grid;justify-items:center;align-items:end;padding-bottom:0.4308rem}
+#crypto-app-demo .cd-home:after{content:"";height:0.3446rem;width:35%;border-radius:1.0338rem;background:#121416}
+#crypto-app-demo .cd-profile .cd-scroll{padding-top:0}
+#crypto-app-demo .cd-exit{display:block;margin-left:auto}
+#crypto-app-demo .cd-name{display:flex;justify-content:space-between;align-items:center;margin:0.1723rem 0 1.4646rem}
+#crypto-app-demo .cd-name h1{font-size:2.4123rem;font-weight:800;letter-spacing:-.6px}
+#crypto-app-demo .cd-icon{width:3.0154rem;height:3.0154rem;display:grid;place-items:center;border-radius:50%;background:#151618;color:white;flex:none}
+#crypto-app-demo .cd-avatar{background:#767b82}
+#crypto-app-demo .cd-profile-row{display:flex;width:100%;min-height:6.4615rem;align-items:center;justify-content:space-between;gap:0.8615rem;text-align:left;background:var(--paper);padding:1.2062rem 1.4646rem;margin-bottom:1.4646rem}
+#crypto-app-demo .cd-profile-row small{margin-top:0.4308rem}
+#crypto-app-demo .cd-overlay{position:absolute;inset:0;background:#13172055;display:grid;align-items:end;padding:1.0338rem}
+#crypto-app-demo .cd-sheet{background:var(--paper);border-radius:1.7231rem;padding:1.6369rem;display:grid;gap:0.8615rem}
+#crypto-app-demo .cd-sheet h2{font-size:1.6369rem}
+#crypto-app-demo .cd-sheet p{color:var(--secondary)}
+</style>
+<style>
+:host{flex:1;min-height:0;overflow:hidden}#crypto-app-demo{display:block;height:100%;padding:0}
+#crypto-app-demo .cd-phone{width:100%;height:100%;border:0;border-radius:0;display:flex;flex-direction:column;font-family:inherit}
+#crypto-app-demo .cd-screen{height:100%}#crypto-app-demo .cd-status,#crypto-app-demo .cd-nav,#crypto-app-demo .cd-home{display:none}
+#crypto-app-demo .trade{inset:0}#crypto-app-demo .cd-search{margin-top:0}
+
+#crypto-app-demo [data-screen=market] {color:#323232;--link:#267afa;--secondary:#89929b;--positive:var(--catalog-up);--negative:var(--catalog-down)}
+#crypto-app-demo [data-screen=market] .cd-search {height:2.8431rem;flex:none;margin:0 1.2062rem;padding:0 0.6031rem;gap:0.6031rem;background:#f7f8f8;border-radius:0.7754rem;color:#939ca7}
+#crypto-app-demo .cd-search svg {width:1.3785rem;height:1.3785rem}
+#crypto-app-demo .cd-search input {height:100%;padding:0;font-family:inherit;font-size:1.2923rem}
+#crypto-app-demo .cd-search input::placeholder {color:#939ca7}
+#crypto-app-demo [data-screen=market] .cd-scroll {padding:2.0677rem 1.2062rem 3.1015rem;scrollbar-width:none}
+#crypto-app-demo [data-screen=market] .cd-card {border-radius:1.8092rem;padding:1.2923rem 1.5508rem 1.2062rem;margin-bottom:1.2923rem;box-shadow:0 0.6892rem 2.4985rem #0002}
+#crypto-app-demo [data-screen=market] h2 {font-size:1.5508rem;line-height:1.2;letter-spacing:-.35px;font-weight:850;margin:0 0 0.7754rem}
+#crypto-app-demo .cd-asset {height:6.4615rem;grid-template-columns:3.1015rem minmax(0,1fr) auto;gap:1.2062rem;font-size:1.3354rem;letter-spacing:-.2px}
+#crypto-app-demo .cd-asset strong,#crypto-app-demo .cd-quote {font-weight:550}
+#crypto-app-demo .cd-asset small {font-size:1.0338rem;line-height:1.25;letter-spacing:0;font-weight:500;margin-top:0.2585rem}
+#crypto-app-demo .cd-asset .cd-coin {width:3.1015rem;height:3.1015rem;overflow:hidden}
+#crypto-app-demo .cd-asset .cd-coin img {width:100%;height:100%}
+#crypto-app-demo .cd-asset .cd-coin img.brand {width:57%;height:57%;filter:brightness(0) invert(1)}
+#crypto-app-demo .cd-sub {font-size:1.12rem;margin:0 0 0.6031rem;color:#89929b}
+#crypto-app-demo .cd-more {margin-top:0.8615rem;height:3.36rem;min-height:3.36rem;font-size:1.2062rem;font-weight:550;border-radius:0.9477rem;background:#f7f7f8}
+
+#crypto-app-demo .collection{position:fixed;inset:auto 0 0;margin:0 auto;width:33.6rem;max-width:100%;height:92dvh;max-height:92dvh;padding:0;border:0;border-radius:1.8954rem 1.8954rem 0 0;background:white;color:#323232;font:inherit;overflow:hidden}
+#crypto-app-demo .collection[open]{display:flex;flex-direction:column}
+.collection::backdrop{background:rgb(0 0 0 / 48%)}
+#crypto-app-demo .collection header{padding:0.4308rem 1.2062rem 0}
+#crypto-app-demo .collection-scroll{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 1.5508rem;scrollbar-width:none}
+#crypto-app-demo .collection h2{font-size:2.3262rem;font-weight:850;line-height:1.16;letter-spacing:-.7px;margin:0.5169rem -0.3446rem 2.0677rem;text-wrap:balance}
+#crypto-app-demo .collection .cd-asset{height:6.1169rem;min-height:6.1169rem}
+#crypto-app-demo .collection .cd-quote small:first-letter{font-variant-numeric:tabular-nums}
+#crypto-app-demo .cd-asset[data-asset="0:5"] .cd-quote small{color:#85898e}
+#crypto-app-demo .gesture-line{width:36%;height:0.3446rem;border-radius:0.6892rem;background:#111;flex:none;margin:1.4646rem auto 0.5169rem}
+@media(prefers-reduced-motion:no-preference){.collection[open]{animation:collection-in .22s ease-out}@keyframes collection-in{from{transform:translateY(45%);opacity:.5}to{transform:none;opacity:1}}}
+#crypto-app-demo .order-ticket{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;overflow:auto;color:#323232}
+#crypto-app-demo .order-head{position:relative;background:radial-gradient(ellipse at right bottom,#72441c,transparent 58%),#050505;color:#fff;padding:0.5169rem 1.8092rem 3.6185rem}
+#crypto-app-demo .order-back{position:absolute;left:0.1723rem;top:0;width:3.7908rem;height:3.4462rem;font-size:2.5846rem}
+#crypto-app-demo .order-toggle{display:flex;width:max-content;background:#232220;border-radius:1.7231rem;margin:auto;padding:0.1723rem}
+#crypto-app-demo .order-toggle button{border-radius:1.7231rem;padding:0.6031rem 1.2923rem;font-weight:700;font-size:1.12rem}
+#crypto-app-demo .order-toggle [aria-pressed=true]{background:white;color:#262626}
+#crypto-app-demo .order-market{display:flex;align-items:center;gap:0.3446rem;margin:2.5846rem 0 0.2585rem;font-size:1.2062rem;font-weight:750}
+#crypto-app-demo .order-mini,#crypto-app-demo .order-emblem{display:grid;place-items:center;border-radius:50%;color:white;font-weight:800}
+#crypto-app-demo .order-mini{width:1.8954rem;height:1.8954rem}
+#crypto-app-demo .order-ticket img{width:100%;height:100%;object-fit:contain}
+#crypto-app-demo .order-ticket img.brand{width:58%;height:58%;filter:brightness(0) invert(1)}
+#crypto-app-demo .order-head h1,#crypto-app-demo .order-receipt h1{font-size:2.4123rem;font-weight:800}
+#crypto-app-demo .order-head>b{font-size:1.2062rem}
+#crypto-app-demo .order-form{margin-top:-1.4646rem;position:relative;background:white;border-radius:2.4985rem 2.4985rem 0 0;padding:1.8092rem 1.2062rem 1.5508rem;display:flex;flex:1;flex-direction:column;align-items:stretch}
+#crypto-app-demo .order-kind,#crypto-app-demo .order-max{background:#f7f7f8;border-radius:2.0677rem;padding:0.6892rem 1.0338rem;font-size:1.0338rem;align-self:start;font-weight:700}
+#crypto-app-demo .order-amount{display:flex;gap:0.6892rem;margin:1.8092rem 0}
+#crypto-app-demo .order-amount>*{background:#f7f7f8;border-radius:1.12rem;padding:1.2062rem 1.0338rem;border:0}
+#crypto-app-demo .order-amount input{flex:1;min-width:0}
+#crypto-app-demo .order-amount strong{min-width:6.5477rem;text-align:center}
+#crypto-app-demo .order-primary{width:100%;border-radius:1.2062rem;background:#ffdf29;font-weight:600;min-height:4.3077rem;margin-top:auto}
+#crypto-app-demo .order-form small{text-align:center;margin-top:1.6369rem}
+#crypto-app-demo .order-error{color:#c52836;font-size:1.12rem;margin:0.8615rem 0}
+#crypto-app-demo .order-receipt{padding:0 1.2062rem 1.3785rem;flex:1;display:flex;flex-direction:column;align-items:center}
+#crypto-app-demo .order-close{align-self:start;color:#267afa;height:3.7908rem;font-weight:600}
+#crypto-app-demo .order-emblem{width:6.0308rem;height:6.0308rem;position:relative;margin:1.7231rem 0 1.2062rem;font-size:1.8954rem}
+#crypto-app-demo .order-emblem i{position:absolute;right:-0.1723rem;bottom:-0.1723rem;background:#20bc58;color:#fff;border:0.2585rem solid white;border-radius:50%;width:2.24rem;height:2.24rem;text-align:center;font:700 1.3785rem/1.8092rem var(--portfolio-font)}
+#crypto-app-demo .order-receipt h1{margin:1.5508rem 0 1.7231rem}
+#crypto-app-demo .order-receipt dl{background:#f7f7f8;border-radius:1.5508rem;width:100%;padding:0 1.4646rem;margin:0 0 1.0338rem}
+#crypto-app-demo .order-receipt dl div{display:flex;justify-content:space-between;align-items:center;gap:0.6892rem;min-height:4.3077rem;font-size:1.2923rem}
+#crypto-app-demo .order-receipt dd{margin:0;text-align:right}
+</style>
+<style>
+#crypto-app-demo .cd-phone{font-family:var(--portfolio-font);font-size:var(--row-text);color:var(--text);--secondary:var(--caption);--control:var(--soft);--link:#257bff}
+#crypto-app-demo :is(button,input,select,dialog,svg text){font-family:inherit}
+#crypto-app-demo [data-screen=market] h2,#crypto-app-demo .cd-profile-row strong,#crypto-app-demo .trade h2,#crypto-app-demo .cd-sheet h2{font-size:var(--section-text);font-weight:700;letter-spacing:normal}
+#crypto-app-demo .cd-name h1,#crypto-app-demo .trade h1,#crypto-app-demo .order-head h1,#crypto-app-demo .order-receipt h1,#crypto-app-demo .collection h2{font-size:var(--balance-text);font-weight:700;letter-spacing:-.09rem}
+#crypto-app-demo .cd-asset,#crypto-app-demo .history,#crypto-app-demo .history em,#crypto-app-demo .order-receipt dl div,#crypto-app-demo .trade .cd-card p,#crypto-app-demo .cd-search input{font-size:var(--row-text);letter-spacing:-.025rem}
+#crypto-app-demo .cd-asset strong,#crypto-app-demo .cd-quote{font-weight:400}
+#crypto-app-demo small,#crypto-app-demo .cd-asset small,#crypto-app-demo .history small,#crypto-app-demo .asset-name,#crypto-app-demo .cd-sub,#crypto-app-demo .book-row{font-size:var(--caption-text);font-weight:400}
+#crypto-app-demo .cd-scroll,#crypto-app-demo .trade-content,#crypto-app-demo .order-form,#crypto-app-demo .order-receipt{padding-inline:var(--page-gutter)}
+#crypto-app-demo .cd-card,#crypto-app-demo [data-screen=market] .cd-card{border-radius:var(--card-radius);padding-inline:var(--card-space);box-shadow:var(--card-shadow)}
+#crypto-app-demo .cd-asset,#crypto-app-demo .collection .cd-asset{height:7.55rem;grid-template-columns:3.6rem minmax(0,1fr) auto;gap:1.4rem}
+#crypto-app-demo .cd-asset .cd-coin{width:3.6rem;height:3.6rem}
+#crypto-app-demo [data-screen=market] .cd-search{margin-inline:var(--page-gutter);height:3.25rem;border-radius:.9rem}
+#crypto-app-demo .collection{width:min(100%,33.6rem)}
+#crypto-app-demo .order-primary,#crypto-app-demo .trade footer button,#crypto-app-demo .order-amount>*{border-radius:1.4rem;min-height:4.3rem}
+#crypto-app-demo .order-receipt dl{background:var(--soft);border-radius:var(--card-radius)}
+
+#crypto-app-demo .market-segment{display:flex;margin:1.2rem var(--page-gutter) 0;background:var(--soft);border-radius:1.3rem;padding:.2rem;flex:none}
+#crypto-app-demo .market-segment button{width:50%;min-height:3.6rem;border-radius:1.1rem;font:600 1.14rem/1.2 var(--portfolio-font);cursor:pointer}
+#crypto-app-demo .market-segment button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0002}
+#crypto-app-demo .prediction-events{list-style:none;padding:0;margin:0}
+#crypto-app-demo .prediction-events li{font-size:var(--row-text);line-height:1.28}
+#crypto-app-demo .prediction-events .ev-row{padding:1.45rem 0 1.65rem}
+#crypto-app-demo .prediction-events small{margin-top:.38rem;color:var(--caption)}
+#crypto-app-demo .p-event{display:grid;grid-template-columns:4.25rem minmax(0,1fr);column-gap:1.1rem;align-items:start}
+#crypto-app-demo .p-event img{width:4.25rem;height:4.25rem;object-fit:cover;border-radius:1rem;background:#f4f4f5}
+#crypto-app-demo .p-question{font-weight:400;line-height:1.27;overflow-wrap:break-word}
+#crypto-app-demo .p-odds{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:var(--caption-text);line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+#crypto-app-demo .p-odds .yes{color:var(--catalog-up)}
+#crypto-app-demo .p-odds .no{color:var(--catalog-down)}
+#crypto-app-demo .p-odds em{font-style:normal}
+#crypto-app-demo .p-meter{grid-column:1/-1;display:block;margin-top:.5rem;height:.24rem;border-radius:1rem;overflow:hidden;background:#e9ebee}
+#crypto-app-demo .p-meter span{display:block;width:var(--yes-share);height:100%;background:#a5adb6}
+
+#crypto-app-demo .ev-row{width:100%;text-align:left;cursor:pointer}
+#crypto-app-demo .ev-detail{border:0;padding:0;width:min(100%,33.6rem);max-width:100%;height:100dvh;max-height:100dvh;margin:auto;color:var(--text);background:white;font:inherit}
+.ev-detail::backdrop{background:#24282c88}
+#crypto-app-demo .ev-frame{display:flex;flex-direction:column;height:100%}
+#crypto-app-demo .ev-frame header{display:flex;align-items:center;gap:1rem;background:#151515;color:white;padding:.7rem 1rem;font-weight:600}
+#crypto-app-demo .ev-frame header button{font-size:3rem;width:3.5rem;color:white}
+#crypto-app-demo .ev-frame main{flex:1;min-height:0;overflow:auto;padding:2rem var(--page-gutter)}
+#crypto-app-demo .ev-frame .p-event{font-size:var(--section-text);margin-bottom:2rem;align-items:center}
+#crypto-app-demo .ev-frame h1{font-size:var(--balance-text);margin:.3rem 0 1rem}
+#crypto-app-demo .ev-frame svg{width:100%;display:block}
+#crypto-app-demo .ev-frame svg text{font-size:10px;fill:#717982}
+#crypto-app-demo .ev-frame article{margin:2rem 0 .5rem}
+#crypto-app-demo .ev-frame h3{font-size:var(--row-text);margin:1.4rem 0 .4rem}
+#crypto-app-demo .ev-frame p{line-height:1.4}
+#crypto-app-demo .ev-frame details{margin:.8rem 0;color:#606970;font-size:var(--caption-text);white-space:pre-line}
+#crypto-app-demo .ev-frame footer{padding:1rem var(--page-gutter) max(1.3rem,env(safe-area-inset-bottom));border-top:1px solid #eee;background:white}
+#crypto-app-demo .ev-modes,#crypto-app-demo .ev-formhead{display:flex;gap:.6rem;align-items:center}
+#crypto-app-demo .ev-modes{background:var(--soft);border-radius:1rem;padding:.2rem;margin-bottom:.75rem}
+#crypto-app-demo .ev-frame footer button{border-radius:1rem;cursor:pointer;min-height:3.4rem;flex:1;font-family:inherit}
+#crypto-app-demo .ev-modes [aria-pressed=true]{background:white;box-shadow:0 1px 4px #0002}
+#crypto-app-demo .ev-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+#crypto-app-demo .ev-actions button{display:grid;align-content:center;justify-items:center;gap:.2rem;min-width:0;height:4.5rem;padding:.3rem;font-weight:600;line-height:1.15}
+#crypto-app-demo .ev-actions .sell{background:#101010;color:white}
+#crypto-app-demo .ev-actions .yes{background:#d9f6e5;color:#116439}
+#crypto-app-demo .ev-actions .no{background:#ffe5e7;color:#9e2330}
+#crypto-app-demo .ev-actions span{font-size:1.05rem;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+#crypto-app-demo .ev-frame .ev-actions button:disabled{opacity:.55;cursor:default}
+#crypto-app-demo .ev-formhead{justify-content:space-between}
+#crypto-app-demo .ev-formhead button{flex:none;color:#257bff}
+#crypto-app-demo .ev-frame footer label{display:flex;justify-content:space-between;align-items:center;margin:1rem 0}
+#crypto-app-demo .ev-frame input{width:7rem;background:var(--soft);border:0;padding:.6rem;border-radius:.6rem}
+#crypto-app-demo .ev-frame .ev-submit{margin-top:1rem;background:#ffdf29;width:100%}
+#crypto-app-demo .ev-submit:disabled{opacity:.45}
+
+#crypto-app-demo .ev-status{background:#151515;color:white;display:flex;justify-content:space-between;align-items:center;padding:0 2.4rem 0 4rem;height:5.5rem;flex:none;font-size:1.55rem;font-weight:650}
+#crypto-app-demo .ev-status svg{width:7rem;height:1.5rem;filter:invert(1)}
+#crypto-app-demo .ev-frame header{display:block;text-align:center;position:relative;padding:.6rem 0 0;background:#151515}
+#crypto-app-demo .ev-frame header>button{position:absolute;left:.3rem;top:.3rem}
+#crypto-app-demo .ev-frame header strong{display:block;margin:0 auto .65rem;width:80%;font-size:1.55rem;font-weight:700;line-height:1.2}
+#crypto-app-demo .ev-frame nav{display:flex;padding-inline:.6rem}
+#crypto-app-demo .ev-frame nav button{width:50%;font-size:1.25rem;font-weight:700;height:3.3rem;border-bottom:2px solid transparent}
+#crypto-app-demo .ev-frame nav [aria-pressed=true]{border-color:white}
+#crypto-app-demo .ev-frame main{padding:0}
+#crypto-app-demo .ev-price{padding:1.6rem var(--page-gutter)}
+#crypto-app-demo .ev-price h1{margin:0 0 .3rem}
+#crypto-app-demo .ev-chart{padding:1rem 0;border-block:1px solid #eee}
+#crypto-app-demo .ev-frame .periods{margin:1.3rem var(--page-gutter);display:flex}
+#crypto-app-demo .ev-about{display:block;text-align:left;width:calc(100% - 2 * var(--page-gutter));margin:1.5rem var(--page-gutter);cursor:pointer}
+#crypto-app-demo .ev-about strong{display:block;font-size:var(--section-text);margin-bottom:.6rem}
+#crypto-app-demo .ev-about span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#crypto-app-demo .ev-description[open]{display:block;padding:1.5rem;overflow:auto}
+#crypto-app-demo .ev-description p{white-space:pre-line;line-height:1.45}
+#crypto-app-demo .ev-description details{margin-top:1.5rem}
+#crypto-app-demo .ev-history{padding:2rem var(--page-gutter)}
+#crypto-app-demo .ev-history>p{color:#777}
+#crypto-app-demo .ev-history .history img{object-fit:cover}
+#crypto-app-demo .ev-history .up{color:#088541}
+#crypto-app-demo .ev-history h2{font-size:var(--section-text)}
+#crypto-app-demo .ev-frame footer{border:0}
+#crypto-app-demo .ev-frame .ev-actions button{border-radius:1.4rem}
+#crypto-app-demo .ev-frame>.gesture-line{margin:.5rem auto}
+#crypto-app-demo .ev-book{padding:1.55rem var(--page-gutter)}
+#crypto-app-demo .ev-book .book-head{align-items:center;margin:0 0 .85rem}
+#crypto-app-demo .ev-book .ev-modes{margin:0}
+#crypto-app-demo .ev-book .ev-modes button{flex:1;padding:.6rem;border-radius:.9rem}
+#crypto-app-demo .ev-book .book-head b:first-child,#crypto-app-demo .ev-book .book-row span:first-child b{color:#088541}
+#crypto-app-demo .ev-book .book-head b:last-child,#crypto-app-demo .ev-book .book-row span:last-child b{color:#d72d36}
+#crypto-app-demo .event-ticket{overflow:auto;overscroll-behavior:contain}
+#crypto-app-demo .event-ticket .order-head{padding:.65rem var(--page-gutter) 3.65rem}
+#crypto-app-demo .event-order-toolbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:3.85rem}
+#crypto-app-demo .event-order-toolbar .order-back{position:static;width:3.2rem;height:3.2rem;line-height:1;text-align:left}
+#crypto-app-demo .event-order-toolbar .order-toggle{grid-column:2;margin:0}
+#crypto-app-demo .event-ticket .order-market{display:grid;grid-template-columns:2.4rem minmax(0,1fr);column-gap:.8rem;align-items:start;margin:1.55rem 0 0}
+#crypto-app-demo .event-ticket .event-order-title{margin:0;color:inherit;font-size:1.55rem;font-weight:800;line-height:1.22;font-synthesis:weight}
+#crypto-app-demo .event-ticket .order-market img{width:2.4rem;height:2.4rem;border-radius:50%}
+#crypto-app-demo .event-ticket .order-form .order-primary{font-weight:400}
+#crypto-app-demo .et-outcomes{display:flex;margin:0}
+#crypto-app-demo .et-outcomes button{min-height:3.55rem;font-size:1.18rem;cursor:pointer}
+#crypto-app-demo .et-trade-form .order-amount{margin:1.4rem 0 .95rem}
+#crypto-app-demo .et-trade-form .order-amount input{font-size:1.45rem;font-variant-numeric:tabular-nums}
+#crypto-app-demo .et-trade-form .order-amount strong{display:grid;place-items:center;min-width:5.4rem;font-size:1.35rem}
+#crypto-app-demo .event-ticket .order-max{cursor:pointer}
+#crypto-app-demo .event-ticket .order-max:disabled{opacity:.55;cursor:default}
+#crypto-app-demo .et-trade-form .order-error:empty{display:none}
+#crypto-app-demo .et-footer{margin-top:auto;padding-top:1.6rem}
+#crypto-app-demo .et-review{margin:0 0 .85rem;text-align:center;font-size:1.15rem;font-variant-numeric:tabular-nums}
+#crypto-app-demo .et-review:empty{display:none}
+#crypto-app-demo .et-purchase-summary{margin:0 0 1.15rem;padding-inline:1.0338rem;text-align:left;white-space:pre-line;line-height:1.5}
+#crypto-app-demo .et-trade-form .et-fee{margin-top:.85rem}
+#crypto-app-demo .et-trade-form .order-primary{margin-top:0}
+#crypto-app-demo .event-ticket .order-primary:disabled{opacity:.55}
+#crypto-app-demo .event-ticket .order-receipt{padding-top:4rem}
+</style></template>
+<script>
+const host=document.createElement('div');host.id='more-screens';host.hidden=true;
+const nav=document.querySelector('body > nav');nav.before(host);
+const shell=host.attachShadow({mode:'open'});
+shell.append(document.querySelector('#more-markup').content.cloneNode(true));
+const navItems=[...nav.children];
+if(location.hash==='#buy-btc') addEventListener('load',()=>{
+  switchPage('market');
+  shell.querySelector('[data-asset="0:0"]').click();
+  shell.querySelector('.trade footer button:last-child').click();
+},{once:true});
+if(['#predictions','#bitcoin-event'].includes(location.hash)) addEventListener('load',()=>{switchPage('market');shell.querySelector('[data-segment=predictions]').click();if(location.hash==='#bitcoin-event')shell.querySelector('.ev-row').click();},{once:true});
+if(location.hash==='#market') addEventListener('load',()=>switchPage('market'),{once:true});
+function switchPage(page){
+  if(!historyScreen.hidden)closeHistory();
+  nav.dataset.page=page;
+  navItems.forEach((item,i)=>item.classList.toggle('selected',['home','market','chat','profile'][i]===page));
+  host.hidden=page==='home';
+  if(!host.hidden)showCatalogPage(page);
+}
+
+
+{
+  const root = shell.querySelector('#crypto-app-demo');
+  const sections = [
+    ['Топ криптовалют по капитализации', '', [
+      ['Bitcoin','BTC/USDT','59 479,50','−1 063,5 · 1,75%','₿','#bd6508'],
+      ['Ethereum','ETH/USDT','1 667,42','−20,05 · 1,18%','◆','#536bd4'],
+      ['Tether','USDT/RUB','83,46','+0,41 · 0,5%','₮','#007e80']]],
+    ['Акции США','Инвестируйте в токенизированные акции',[
+      ['Apple xStock','AAPLX','353,10','+0,47 · 0,13%','A','#6c7073'],
+      ['NVIDIA xStock','NVDAX','153,32','−4,12 · 2,61%','N','#28652a'],
+      ['Alphabet xStock','GOOGLX','293,59','−6,25 · 2,08%','G','#234b8d']]],
+    ['Взлеты дня','',[
+      ['CoreWeave, Inc. xStock','XCRWV/USDT','52,35','+4,53 · 9,49%','CW','#334fa4'],
+      ['Advanced Micro Devices xStock','XAMD/USDT','464,53','+24,75 · 5,62%','AMD','#151618'],
+      ['RoboStrategy xStock','XBOT/USDT','22,81','+1,18 · 5,5%','R','#151618']]],
+    ['Падения дня','',[
+      ['Starknet','STRK/USDT','0,02597','−0,01 · 9,82%','✦','#30265f'],
+      ['LayerZero','ZRO/USDT','1,055','−0,09 · 7,86%','L','#151618'],
+      ['NEAR Protocol','NEAR/USDT','3,104','−0,17 · 5,45%','N','#08755b']]]
+  ];
+  const market = root.querySelector('[data-screen="market"] .cd-scroll');
+  const input = root.querySelector('input');
+  const overlay = root.querySelector('.cd-overlay');
+  const close = overlay.querySelector('button');
+  const phone = root.querySelector('.cd-phone');
+  sections[0][2].push(
+    ['XRP','XRP/USDT','0,9396','−0,01 · 1,86%','X','#20252a'],
+    ['Binance Coin','BNB/USDT','565,3','−6,5 · 1,13%','B','#edb621'],
+    ['USD Coin','USDC/USDT','1,0009','0 · 0%','$','#2775ca'],
+    ['Solana','SOL/USDT','72,57','−0,96 · 1,3%','S','#101020'],
+    ['Dogecoin','DOGE/USDT','0,05891','−0,01 · 0,54%','Ð','#bba343'],
+    ['TRON','TRX/USDT','0,2914','+0,001 · 0,34%','T','#dd1830']
+  );
+  const collection=document.createElement('dialog');
+  collection.className='collection';
+  collection.setAttribute('aria-labelledby','collection-title');
+  collection.innerHTML='<header><button type="button" class="cd-link" autofocus>Закрыть</button></header><div class="collection-scroll"><h2 id="collection-title"></h2><div class="collection-list"></div></div><div class="gesture-line" aria-hidden="true"></div>';
+  market.parentElement.append(collection);
+  const collectionScroll=collection.querySelector('.collection-scroll');
+  let resumeCollection=false;
+  collection.querySelector('header button').onclick=()=>collection.close();
+  collection.onclick=event=>{
+    if(event.target===collection && event.clientY<collection.getBoundingClientRect().top)collection.close();
+  };
+  function openCollection(index){
+    const [title,,assets]=sections[index];
+    collection.querySelector('h2').textContent=title;
+    collection.querySelector('.collection-list').innerHTML=assets.map((asset,i)=>row(asset,index,i)).join('');
+    collection.showModal();
+    collectionScroll.scrollTop=0;
+  }
+  function restoreCollection(trigger){
+    if(resumeCollection){
+      resumeCollection=false;
+      collection.showModal();
+    }
+    trigger?.focus({preventScroll:true});
+  }
+  let previousFocus;
+  const logos = { 'BTC/USDT':'btc','USDT/RUB':'usdt',AAPLX:'apple',NVDAX:'nvidia',GOOGLX:'google','XAMD/USDT':'amd' };
+  function catalogIcon(ticker, mark) {
+    if(ticker==='ETH/USDT') return ether;
+    const symbol=ticker.split('/')[0].toLowerCase();
+    const logo=logos[ticker] || (['xrp','bnb','usdc','sol','doge','trx'].includes(symbol) && symbol);
+    if(!logo) return mark;
+    const brand=['apple','nvidia','google','amd'].includes(logo)?'brand':'';
+    return `<img class="${brand}" src="icons/${logo}.svg" alt="">`;
+  }
+  const row = ([name,ticker,price,delta,mark,color], sectionIndex, rowIndex) =>
+    `<button type="button" title="${name}" class="cd-asset cursor-interaction" data-asset="${sectionIndex}:${rowIndex}"><span class="cd-coin" style="--coin:${color};font-size:${mark.length > 1 ? '10px' : '19px'}" aria-hidden="true">${catalogIcon(ticker,mark)}</span><span><strong>${name}</strong><small>${ticker}</small></span><span class="cd-quote">${price}<small class="${delta.startsWith('+')?'cd-up':''}">${delta}</small></span></button>`;
+  const eventGroups=[
+  [
+    "Криптовалюты",
+    [
+      [
+        "Достигнет ли Bitcoin $110 000 до конца 2026 года?",
+        "До конца 2026 года"
+      ],
+      [
+        "Снизится ли Bitcoin до $57 500 в декабре 2026 года?",
+        "Декабрь 2026"
+      ],
+      [
+        "Достигнет ли Ethereum $3 000 до конца 2026 года?",
+        "До конца 2026 года"
+      ],
+      [
+        "Снизится ли Ethereum до $1 250 до конца 2026 года?",
+        "До конца 2026 года"
+      ],
+      [
+        "Достигнет ли Ethereum $4 000 до конца 2027 года?",
+        "До конца 2027 года"
+      ],
+      [
+        "Переместит ли Сатоши Накамото свои биткоины в 2026 году?",
+        "2026 год"
+      ]
+    ]
+  ],
+  [
+    "Ставка ЦБ и курс рубля",
+    [
+      [
+        "Снизит ли ЦБ РФ ключевую ставку на 25 б.п. в декабре 2026 года?",
+        "Декабрь 2026"
+      ],
+      [
+        "Повысит ли ЦБ РФ ключевую ставку на 25 б.п. в декабре 2026 года?",
+        "Декабрь 2026"
+      ],
+      [
+        "Оставит ли ЦБ РФ ключевую ставку неизменной?",
+        "Декабрь 2026"
+      ],
+      [
+        "Достигнет ли доллар 110 ₽ к 20 декабря 2024 года?",
+        "20 декабря 2024"
+      ],
+      [
+        "Достигнет ли доллар 120 ₽ в ноябре 2024 года?",
+        "Ноябрь 2024"
+      ]
+    ]
+  ],
+  [
+    "Сырьевые товары",
+    [
+      [
+        "Обновит ли нефть WTI исторический максимум до конца 2026 года?",
+        "До конца 2026 года"
+      ],
+      [
+        "Достигнет ли золото $3 600 в декабре 2026 года?",
+        "Декабрь 2026"
+      ],
+      [
+        "Достигнет ли золото $3 700 в декабре 2026 года?",
+        "Декабрь 2026"
+      ],
+      [
+        "Снизится ли золото до $3 100 в декабре 2026 года?",
+        "Декабрь 2026"
+      ]
+    ]
+  ],
+  [
+    "Киберспорт",
+    [
+      [
+        "Изменит ли Team Spirit состав по CS2 до IEM Kraków 2027?",
+        "До IEM Kraków 2027"
+      ],
+      [
+        "Выиграет ли Team Spirit PGL Major Singapore 2026?",
+        "PGL Major Singapore 2026"
+      ],
+      [
+        "Изменит ли G2 состав по CS2 до IEM Kraków 2027?",
+        "До IEM Kraków 2027"
+      ],
+      [
+        "Будет ли отменён или перенесён турнир Tier 1 или Tier 2 по Dota 2 до 2027 года?",
+        "До 2027 года"
+      ],
+      [
+        "Будет ли объявлено о дисквалификации за договорные матчи в Dota 2 до 2027 года?",
+        "До 2027 года"
+      ]
+    ]
+  ],
+  [
+    "Спорт",
+    [
+      [
+        "Сделает ли Александр Овечкин больше всех хет-триков в сезоне 2026/27?",
+        "Сезон 2026/27"
+      ],
+      [
+        "Завершит ли Криштиану Роналду карьеру до 1 июля 2027 года?",
+        "До 1 июля 2027"
+      ],
+      [
+        "Завершит ли Лионель Месси карьеру до 1 июля 2027 года?",
+        "До 1 июля 2027"
+      ],
+      [
+        "Выиграет ли Лионель Месси «Золотую бутсу» MLS в 2027 году?",
+        "Сезон 2027"
+      ]
+    ]
+  ],
+  [
+    "Мировая экономика",
+    [
+      [
+        "Повысит ли ФРС процентную ставку на 25 б.п. в декабре 2026 года?",
+        "Декабрь 2026"
+      ],
+      [
+        "Оставит ли ФРС процентную ставку неизменной в декабре 2026 года?",
+        "Декабрь 2026"
+      ],
+      [
+        "Будет ли ещё одно повышение ставки ФРС в 2026 году?",
+        "2026 год"
+      ]
+    ]
+  ],
+  [
+    "Российские спортсмены и UFC",
+    [
+      [
+        "Завершит ли Ислам Махачев карьеру в UFC до конца 2027 года?",
+        "До конца 2027 года"
+      ],
+      [
+        "Выиграет ли Даниил Медведев Australian Open 2027?",
+        "Australian Open 2027"
+      ],
+      [
+        "Посетит ли Хасбулла мероприятие UFC до 31 мая 2027 года?",
+        "До 31 мая 2027"
+      ]
+    ]
+  ],
+  [
+    "Видеоигры",
+    [
+      [
+        "Выйдет ли GTA VI Online до 31 декабря 2026 года?",
+        "До 31 декабря 2026"
+      ],
+      [
+        "Выйдет ли GTA VI Online до 31 марта 2027 года?",
+        "До 31 марта 2027"
+      ],
+      [
+        "Выйдет ли GTA VI Online до 30 июня 2027 года?",
+        "До 30 июня 2027"
+      ],
+      [
+        "Выйдет ли GTA VI на ПК до конца 2027 года?",
+        "До конца 2027 года"
+      ],
+      [
+        "Побьёт ли GTA VI рекорд продаж за первые 24 часа?",
+        "Первые 24 часа после релиза"
+      ],
+      [
+        "Выпустит ли Valve официально Deadlock до 2027 года?",
+        "До 2027 года"
+      ]
+    ]
+  ],
+  [
+    "Технологии",
+    [
+      [
+        "Состоится ли IPO OpenAI до 2027 года?",
+        "До 2027 года"
+      ],
+      [
+        "Состоится ли IPO Epic Games до 2027 года?",
+        "До 2027 года"
+      ],
+      [
+        "Состоится ли IPO Cerebras до 2027 года?",
+        "До 2027 года"
+      ],
+      [
+        "Анонсирует ли Apple складной iPhone на презентации Surprise and Shine?",
+        "Презентация Surprise and Shine"
+      ]
+    ]
+  ],
+  [
+    "Политика",
+    [
+      [
+        "Будет ли объявлен импичмент Дональду Трампу до 30 июня 2027 года?",
+        "До 30 июня 2027"
+      ],
+      [
+        "Будет ли объявлен импичмент Дональду Трампу до конца 2027 года?",
+        "До конца 2027 года"
+      ],
+      [
+        "Победит ли Марин Ле Пен на президентских выборах во Франции в 2027 году?",
+        "Выборы 2027 года"
+      ],
+      [
+        "Будет ли Жордан Барделла участвовать в президентских выборах во Франции?",
+        "До выборов во Франции"
+      ],
+      [
+        "Достигнет ли рейтинг одобрения Трампа 46% до 30 июня 2027 года?",
+        "До 30 июня 2027"
+      ],
+      [
+        "Примет ли Франция государственный бюджет до конца года?",
+        "До конца года"
+      ]
+    ]
+  ],
+  [
+    "Кино",
+    [
+      [
+        "Получит ли «Дюна: Часть третья» «Оскар» за лучший фильм в 2027 году?",
+        "Премия «Оскар» 2027"
+      ],
+      [
+        "Получит ли «Одиссея» Кристофера Нолана «Оскар» за лучший фильм?",
+        "Премия «Оскар»"
+      ]
+    ]
+  ],
+  [
+    "Космос",
+    [
+      [
+        "Станет ли Starship полностью многоразовым до 2027 года?",
+        "До 2027 года"
+      ]
+    ]
+  ],
+  [
+    "Музыка",
+    [
+      [
+        "Выпустит ли Тейлор Свифт новый альбом до 2028 года?",
+        "До 2028 года"
+      ],
+      [
+        "Выпустит ли Фрэнк Оушен новый альбом до 2028 года?",
+        "До 2028 года"
+      ],
+      [
+        "Выпустит ли Тейлор Свифт альбом до конца 2026 года?",
+        "До конца 2026 года"
+      ]
+    ]
+  ],
+  [
+    "Международные конфликты",
+    [
+      [
+        "Будет ли заключено соглашение о прекращении огня между Россией и Украиной до конца 2026 года?",
+        "До конца 2026 года"
+      ],
+      [
+        "Будет ли достигнуто соглашение об энергетическом перемирии до конца 2026 года?",
+        "До конца 2026 года"
+      ],
+      [
+        "Будет ли заключено соглашение о прекращении огня до конца 2027 года?",
+        "До конца 2027 года"
+      ],
+      [
+        "Вторгнется ли Китай на Тайвань до конца 2027 года?",
+        "До конца 2027 года"
+      ]
+    ]
+  ]
+];
+  const segment=root.querySelector('.market-segment');
+  const predictions=root.querySelector('#prediction-list');
+  const predictionQuotes=[
+  [
+    {
+      "image": "events/adc37ca93a77eb.webp",
+      "yes": 0.75,
+      "no": 99.25,
+      "closed": false,
+      "source": "what-price-will-bitcoin-hit-before-2027",
+      "market": "will-bitcoin-reach-110000-by-december-31-2026-658-339-969"
+    },
+    {
+      "image": "events/adc37ca93a77eb.webp",
+      "yes": 100.0,
+      "no": 0.0,
+      "closed": true,
+      "source": "what-price-will-bitcoin-hit-in-december-2026",
+      "market": "will-bitcoin-dip-to-57pt5k-in-december-2026"
+    },
+    {
+      "image": "events/2ffb3a02401dd0.webp",
+      "yes": 1.5,
+      "no": 98.5,
+      "closed": false,
+      "source": "what-price-will-ethereum-hit-before-2027",
+      "market": "will-ethereum-reach-3000-by-december-31-2026-from-june-8"
+    },
+    {
+      "image": "events/2ffb3a02401dd0.webp",
+      "yes": 31.5,
+      "no": 68.5,
+      "closed": false,
+      "source": "what-price-will-ethereum-hit-before-2027",
+      "market": "will-ethereum-dip-to-1250-by-december-31-2026-from-june-8"
+    },
+    {
+      "image": "events/2ffb3a02401dd0.webp",
+      "yes": 18.5,
+      "no": 81.5,
+      "closed": false,
+      "source": "when-will-ethereum-hit-4k",
+      "market": "will-ethereum-hit-4k-by-december-31-2027"
+    },
+    {
+      "image": "events/2fc3346ff00aa5.webp",
+      "yes": 3.05,
+      "no": 96.95,
+      "closed": false,
+      "source": "will-satoshi-move-any-bitcoin-in-2026",
+      "market": "will-satoshi-move-any-bitcoin-in-2026"
+    }
+  ],
+  [
+    {
+      "image": "events/2a64357b6a4535.webp",
+      "yes": 3.45,
+      "no": 96.55,
+      "closed": false,
+      "source": "bank-of-russia-decision-in-december",
+      "market": "will-the-bank-of-russia-announce-a-25-bps-decrease-at-the-december-2026-meeting"
+    },
+    {
+      "image": "events/2a64357b6a4535.webp",
+      "yes": 3.35,
+      "no": 96.65,
+      "closed": false,
+      "source": "bank-of-russia-decision-in-december",
+      "market": "will-the-bank-of-russia-announce-a-25-bps-increase-at-the-december-2026-meeting"
+    },
+    {
+      "image": "events/2a64357b6a4535.webp",
+      "yes": 90.5,
+      "no": 9.5,
+      "closed": false,
+      "source": "bank-of-russia-decision-in-december",
+      "market": "will-the-bank-of-russia-announce-no-change-at-the-december-2026-meeting"
+    },
+    {
+      "image": "events/d9ebe0bc92e724.webp",
+      "yes": 0.0,
+      "no": 100.0,
+      "closed": true,
+      "source": "russian-ruble-110-to-1-usd-by-december-20",
+      "market": "russian-ruble-110-to-1-usd-by-december-20"
+    },
+    {
+      "image": "events/cc22da8a894429.webp",
+      "yes": 0.0,
+      "no": 100.0,
+      "closed": true,
+      "source": "russian-ruble-120-to-1-usd-in-november",
+      "market": "russian-ruble-120-to-1-usd-in-november"
+    }
+  ],
+  [
+    {
+      "image": "events/93723826377177.webp",
+      "yes": 1.75,
+      "no": 98.25,
+      "closed": false,
+      "source": "crude-oil-all-time-high-by",
+      "market": "will-crude-oil-reach-a-new-all-time-high-by-december-31"
+    },
+    {
+      "image": "events/d411f075f65a5e.webp",
+      "yes": 100.0,
+      "no": 0.0,
+      "closed": true,
+      "source": "what-price-will-xauusd-hit-in-december-2026",
+      "market": "will-xauusd-reach-3600-in-december-2026"
+    },
+    {
+      "image": "events/d411f075f65a5e.webp",
+      "yes": 100.0,
+      "no": 0.0,
+      "closed": true,
+      "source": "what-price-will-xauusd-hit-in-december-2026",
+      "market": "will-xauusd-reach-3700-in-december-2026"
+    },
+    {
+      "image": "events/d411f075f65a5e.webp",
+      "yes": 3.6,
+      "no": 96.4,
+      "closed": false,
+      "source": "what-price-will-xauusd-hit-in-december-2026",
+      "market": "will-xauusd-dip-to-3100-in-december-2026"
+    }
+  ],
+  [
+    {
+      "image": "events/b42b998aba43b3.webp",
+      "yes": 50.0,
+      "no": 50.0,
+      "closed": false,
+      "source": "which-cs2-teams-will-make-a-roster-change-before-iem-krakow-2027",
+      "market": "will-team-spirit-make-a-cs2-roster-change-before-iem-krakow-2027"
+    },
+    {
+      "image": "events/2a274755dd8019.webp",
+      "yes": 22.0,
+      "no": 78.0,
+      "closed": false,
+      "source": "pgl-major-singapore-2026-winner-1793811600000",
+      "market": "will-spirit-win-the-pgl-major-singapore-2026-1793811600000"
+    },
+    {
+      "image": "events/b42b998aba43b3.webp",
+      "yes": 36.5,
+      "no": 63.5,
+      "closed": false,
+      "source": "which-cs2-teams-will-make-a-roster-change-before-iem-krakow-2027",
+      "market": "will-g2-make-a-cs2-roster-change-before-iem-krakow-2027"
+    },
+    {
+      "image": "events/9c59a97a0fe12d.webp",
+      "yes": 48.5,
+      "no": 51.5,
+      "closed": false,
+      "source": "will-a-tier-1-or-tier-2-dota-2-tournament-be-canceled-or-postponed-before-2027",
+      "market": "will-a-tier-1-or-tier-2-dota-2-tournament-be-canceled-or-postponed-before-2027"
+    },
+    {
+      "image": "events/9c59a97a0fe12d.webp",
+      "yes": 100.0,
+      "no": 0.0,
+      "closed": true,
+      "source": "will-a-dota-2-match-fixing-ban-be-announced-before-2027",
+      "market": "will-a-dota-2-match-fixing-ban-be-announced-before-2027"
+    }
+  ],
+  [
+    {
+      "image": "events/b8f8a222d06343.webp",
+      "yes": 46.15,
+      "no": 53.85,
+      "closed": false,
+      "source": "nhl-player-to-record-the-most-hat-tricks-2026-27",
+      "market": "will-alex-ovechkin-record-the-most-hat-tricks-in-the-2026-27-regular-season"
+    },
+    {
+      "image": "events/cf79a009492649.webp",
+      "yes": 51.5,
+      "no": 48.5,
+      "closed": false,
+      "source": "which-players-will-retire-before-1-july-2027",
+      "market": "will-cristiano-ronaldo-retire-before-1-july-2027"
+    },
+    {
+      "image": "events/cf79a009492649.webp",
+      "yes": 18.5,
+      "no": 81.5,
+      "closed": false,
+      "source": "which-players-will-retire-before-1-july-2027",
+      "market": "will-lionel-messi-retire-before-1-july-2027"
+    },
+    {
+      "image": "events/12a68943a1d345.webp",
+      "yes": 51.0,
+      "no": 49.0,
+      "closed": false,
+      "source": "will-lionel-messi-win-the-2027-mls-golden-boot",
+      "market": "will-lionel-messi-win-the-2027-mls-golden-boot"
+    }
+  ],
+  [
+    {
+      "image": "events/7bb51a4622fa4f.webp",
+      "yes": 95.25,
+      "no": 4.75,
+      "closed": false,
+      "source": "fed-decision-in-december-20260729232808632",
+      "market": "will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636"
+    },
+    {
+      "image": "events/7bb51a4622fa4f.webp",
+      "yes": 1.25,
+      "no": 98.75,
+      "closed": false,
+      "source": "fed-decision-in-december-20260729232808632",
+      "market": "will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635"
+    },
+    {
+      "image": "events/23145e2e3c7837.webp",
+      "yes": 98.55,
+      "no": 1.45,
+      "closed": false,
+      "source": "another-fed-rate-hike-in-2026",
+      "market": "another-fed-rate-hike-in-2026"
+    }
+  ],
+  [
+    {
+      "image": "events/3fb8e5af326ab5.webp",
+      "yes": 34.5,
+      "no": 65.5,
+      "closed": false,
+      "source": "will-islam-makhachev-retire-from-the-ufc-by-the-end-of-2027",
+      "market": "will-islam-makhachev-retire-from-the-ufc-by-the-end-of-2027"
+    },
+    {
+      "image": "events/4fb51137c2533f.webp",
+      "yes": 1.95,
+      "no": 98.05,
+      "closed": false,
+      "source": "2027-mens-australian-open-winner",
+      "market": "will-daniil-medvedev-win-the-2027-australian-open"
+    },
+    {
+      "image": "events/121424bea0a044.webp",
+      "yes": 79.0,
+      "no": 21.0,
+      "closed": false,
+      "source": "will-hasbulla-attend-a-ufc-event-by-may-31-2027",
+      "market": "will-hasbulla-attend-a-ufc-event-by-may-31-2027"
+    }
+  ],
+  [
+    {
+      "image": "events/10aa317288f1eb.webp",
+      "yes": 4.2,
+      "no": 95.8,
+      "closed": false,
+      "source": "gta-vi-online-released-by",
+      "market": "gta-vi-online-released-by-december-31-2026"
+    },
+    {
+      "image": "events/10aa317288f1eb.webp",
+      "yes": 23.5,
+      "no": 76.5,
+      "closed": false,
+      "source": "gta-vi-online-released-by",
+      "market": "gta-vi-online-released-by-march-31-2027"
+    },
+    {
+      "image": "events/10aa317288f1eb.webp",
+      "yes": 51.5,
+      "no": 48.5,
+      "closed": false,
+      "source": "gta-vi-online-released-by",
+      "market": "gta-vi-online-released-by-june-30-2027"
+    },
+    {
+      "image": "events/10aa317288f1eb.webp",
+      "yes": 84.0,
+      "no": 16.0,
+      "closed": false,
+      "source": "rockstar-releases-pc-version-of-gta-vi-by",
+      "market": "rockstar-releases-pc-version-of-gta-vi-by-december-31-2027"
+    },
+    {
+      "image": "events/10aa317288f1eb.webp",
+      "yes": 100.0,
+      "no": 0.0,
+      "closed": true,
+      "source": "will-gta-vi-break-the-24-hour-sales-record",
+      "market": "will-gta-vi-break-the-24-hour-sales-record"
+    },
+    {
+      "image": "events/d0e0d7306cae43.webp",
+      "yes": 8.95,
+      "no": 91.05,
+      "closed": false,
+      "source": "will-valve-officially-release-deadlock-before-2027-20260615174246158",
+      "market": "will-valve-officially-release-deadlock-before-2027-20260615174246158"
+    }
+  ],
+  [
+    {
+      "image": "events/a06b0cd2918bf3.webp",
+      "yes": 1.15,
+      "no": 98.85,
+      "closed": false,
+      "source": "ipos-before-2027",
+      "market": "openai-ipo-before-2027"
+    },
+    {
+      "image": "events/a102501e9e1a3b.webp",
+      "yes": 1.3,
+      "no": 98.7,
+      "closed": false,
+      "source": "ipos-before-2027",
+      "market": "epic-games-ipo-before-2027"
+    },
+    {
+      "image": "events/a20eca44a3422a.webp",
+      "yes": 100.0,
+      "no": 0.0,
+      "closed": true,
+      "source": "ipos-before-2027",
+      "market": "cerebras-ipo-before-2027"
+    },
+    {
+      "image": "events/a804ca481bcc3b.webp",
+      "yes": 100.0,
+      "no": 0.0,
+      "closed": true,
+      "source": "apple-announces-foldable-iphone-at-surprise-and-shine-event",
+      "market": "apple-announces-foldable-iphone-at-surprise-and-shine-event"
+    }
+  ],
+  [
+    {
+      "image": "events/5f8760a7ecafcc.webp",
+      "yes": 33.5,
+      "no": 66.5,
+      "closed": false,
+      "source": "will-trump-be-impeached-by-december-31-2026",
+      "market": "will-trump-be-impeached-by-june-30-2027"
+    },
+    {
+      "image": "events/5f8760a7ecafcc.webp",
+      "yes": 57.5,
+      "no": 42.5,
+      "closed": false,
+      "source": "will-trump-be-impeached-by-december-31-2026",
+      "market": "will-trump-be-impeached-by-december-31-2027"
+    },
+    {
+      "image": "events/606815b1443642.webp",
+      "yes": 47.75,
+      "no": 52.25,
+      "closed": false,
+      "source": "next-french-presidential-election",
+      "market": "will-marine-le-pen-win-the-2027-french-presidential-election"
+    },
+    {
+      "image": "events/fba3311df9ed1d.webp",
+      "yes": 7.0,
+      "no": 93.0,
+      "closed": false,
+      "source": "2027-french-presidential-election-who-will-be-on-the-ballot",
+      "market": "will-jordan-bardella-be-on-the-ballot-for-the-2027-french-presidential-election"
+    },
+    {
+      "image": "events/47634a22688911.webp",
+      "yes": 4.9,
+      "no": 95.1,
+      "closed": false,
+      "source": "what-will-trumps-approval-rating-hit-by-june-30-2027",
+      "market": "will-trumps-approval-rating-hit-46-by-june-30-2027"
+    },
+    {
+      "image": "events/af42c23c362628.webp",
+      "yes": 58.5,
+      "no": 41.5,
+      "closed": false,
+      "source": "will-france-pass-a-national-budget-by-december-31",
+      "market": "will-france-pass-a-national-budget-by-december-31"
+    }
+  ],
+  [
+    {
+      "image": "events/795c94d861832e.webp",
+      "yes": 3.2,
+      "no": 96.8,
+      "closed": false,
+      "source": "oscars-2027-best-picture-winner-20260727173620857",
+      "market": "will-dune-part-three-win-best-picture-at-the-99th-academy-awards-20260727173620858"
+    },
+    {
+      "image": "events/795c94d861832e.webp",
+      "yes": 45.5,
+      "no": 54.5,
+      "closed": false,
+      "source": "oscars-2027-best-picture-winner-20260727173620857",
+      "market": "will-the-odyssey-win-best-picture-at-the-99th-academy-awards-20260727173620859"
+    }
+  ],
+  [
+    {
+      "image": "events/41bb3ff6f1c93f.webp",
+      "yes": 38.5,
+      "no": 61.5,
+      "closed": false,
+      "source": "spacex-starship-fully-reusable-before-2027",
+      "market": "spacex-starship-fully-reusable-before-2027"
+    }
+  ],
+  [
+    {
+      "image": "events/2448336192f9ef.webp",
+      "yes": 34.0,
+      "no": 66.0,
+      "closed": false,
+      "source": "which-artists-will-release-new-albums-before-2028",
+      "market": "will-taylor-swift-release-an-album-before-2028"
+    },
+    {
+      "image": "events/2448336192f9ef.webp",
+      "yes": 20.5,
+      "no": 79.5,
+      "closed": false,
+      "source": "which-artists-will-release-new-albums-before-2028",
+      "market": "will-frank-ocean-release-an-album-before-2028"
+    },
+    {
+      "image": "events/2448336192f9ef.webp",
+      "yes": 7.0,
+      "no": 93.0,
+      "closed": false,
+      "source": "which-artists-will-release-new-albums-in-2026",
+      "market": "will-taylor-swift-release-an-album-in-2026"
+    }
+  ],
+  [
+    {
+      "image": "events/23f076eb3d6be6.webp",
+      "yes": 4.5,
+      "no": 95.5,
+      "closed": false,
+      "source": "russia-x-ukraine-ceasefire-agreement-by",
+      "market": "russia-x-ukraine-ceasefire-agreement-by-december-31-2026"
+    },
+    {
+      "image": "events/23f076eb3d6be6.webp",
+      "yes": 8.5,
+      "no": 91.5,
+      "closed": false,
+      "source": "russia-x-ukraine-energy-ceasefire-agreement-by",
+      "market": "russia-x-ukraine-energy-ceasefire-agreement-by-december-31-2026"
+    },
+    {
+      "image": "events/23f076eb3d6be6.webp",
+      "yes": 68.5,
+      "no": 31.5,
+      "closed": false,
+      "source": "russia-x-ukraine-ceasefire-agreement-by",
+      "market": "russia-x-ukraine-ceasefire-agreement-by-december-31-2027"
+    },
+    {
+      "image": "events/586c35d302b1b3.webp",
+      "yes": 8.5,
+      "no": 91.5,
+      "closed": false,
+      "source": "will-china-invade-taiwan-by-december-31-2027",
+      "market": "will-china-invade-taiwan-by-december-31-2027"
+    }
+  ]
+];
+  const eventInfo=new Map(eventGroups.flatMap(([,items],group)=>items.map((item,i)=>[item,predictionQuotes[group][i]])));
+  const percent=value=>value.toLocaleString('ru-RU',{maximumFractionDigits:2})+'%';
+  function eventRows(items){
+    return '<ul class="prediction-events">'+items.map(item=>{
+      const [name]=item, info=eventInfo.get(item);
+      const odds=`<div class="p-odds"><span class="yes"><em>ДА</em> ${percent(info.yes)}</span><span class="no"><em>НЕТ</em> ${percent(info.no)}</span></div>`;
+      return `<li><button class="ev-row" data-open-event="${info.market}"><div class="p-event"><img loading="lazy" src="${info.image}" alt=""><div><span class="p-question">${name}</span>${info.closed?'<small>Завершено</small>':''}</div>${odds}<span class="p-meter" aria-hidden="true" style="--yes-share:${info.yes}%"><span></span></span></div></button></li>`;
+    }).join('')+'</ul>';
+  }
+  const eventDialog=document.createElement('dialog');
+  eventDialog.className='ev-detail';
+  eventDialog.setAttribute('aria-label','Карточка события');
+  phone.append(eventDialog);
+  const eventPositions=new Map();
+  let eventUsdt=initialEventUsdt;
+  const bySlug=new Map([...eventInfo].map(([item,info])=>[info.market,item]));
+  const positionList=document.querySelector('#portfolio-event-positions');
+  const portfolioSearch=document.querySelector('main .search input');
+  const positionKey=(slug,side)=>slug+'/'+side;
+  const demoPositions=[
+    ['will-the-bank-of-russia-announce-a-25-bps-decrease-at-the-december-2026-meeting','yes',100,10.2],
+    ['will-ethereum-hit-4k-by-december-31-2027','yes',60,6.2],
+    ['gta-vi-online-released-by-march-31-2027','no',40,32.2],
+    ['will-lionel-messi-win-the-2027-mls-golden-boot','yes',25,10.2]
+  ];
+  for(const [slug,side,units,cost] of demoPositions){
+    if(bySlug.has(slug))eventPositions.set(positionKey(slug,side),{units,cost});
+  }
+  const positionNumber=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:6});
+  const positionValue=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2});
+  const signedPositionValue=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2,signDisplay:'exceptZero'});
+  function renderPortfolioPositions(){
+    const query=portfolioSearch.value.trim().toLowerCase();
+    positionList.replaceChildren();
+    for(const [key,{units,cost}] of eventPositions){
+      if(units<=1e-8)continue;
+      const [slug,side]=key.split('/');
+      const item=bySlug.get(slug),info=eventInfo.get(item);
+      const label=side==='yes'?'Да':'Нет';
+      const row=document.createElement('button');
+      row.type='button';
+      row.className='row position-row';
+      row.dataset.search=item[0]+' '+label+' USDT';
+      row.dataset.position=key;
+      row.hidden=!row.dataset.search.toLowerCase().includes(query);
+      const value=units*info[side]/100;
+      const change=value-cost;
+      const resultClass=change<0?'position-loss':change>0?'position-profit':'position-flat';
+      row.innerHTML=`
+        <span class="position-heading"><img class="position-logo" src="${info.image}" alt=""><span class="position-title">${item[0]}</span></span>
+        <span class="position-metrics">
+          <span class="position-metric"><span class="position-number">${positionNumber.format(units)} ${label.toUpperCase()} · ${positionValue.format(value)} USDT</span></span>
+          <span class="position-metric"><span class="position-number ${resultClass}">${signedPositionValue.format(change)} USDT · ${positionValue.format(Math.abs(change/cost*100))}%</span></span>
+        </span>`;
+      row.onclick=()=>{
+        switchPage('market');
+        openEvent(slug);
+        eventDialog.addEventListener('close',()=>{
+          switchPage('home');
+          positionList.querySelector('[data-position="'+CSS.escape(key)+'"]')?.focus({preventScroll:true});
+        },{once:true});
+      };
+      positionList.append(row);
+    }
+    positionList.parentElement.hidden=!positionList.querySelector('.row:not([hidden])');
+  }
+  renderPortfolioPositions();
+  const day=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'UTC'});
+  function probabilityChart(points){
+    const first=points[0][0],last=points.at(-1)[0];
+    const values=points.map(p=>p[1]),low=Math.max(0,Math.floor(Math.min(...values))-1),high=Math.min(100,Math.ceil(Math.max(...values))+1);
+    const coords=points.map(([t,v])=>[last===first?164:14+300*(t-first)/(last-first),123-111*(v-low)/(high-low)]);
+    return `<svg viewBox="0 0 360 150" role="img" aria-label="Вероятность Да: ${points.map(([t,v])=>day(t*1000)+' — '+percent(v)).join(', ')}">${[high,low].map((v,i)=>`<path d="M14 ${12+111*i}h300" stroke="#e8e9eb"/><text x="355" y="${16+111*i}" text-anchor="end">${v}%</text>`).join('')}<polyline points="${coords.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#222" stroke-width="2"/>${coords.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#222"/>`).join('')}<text x="14" y="146">${day(first*1000)}</text>${last!==first?`<text x="314" y="146" text-anchor="end">${day(last*1000)}</text>`:''}</svg>`;
+  }
+  const eventBooks=new Map();
+  const eventTransactions=new Map();
+  const predictionTradeDetails=document.querySelector('#prediction-trade-details');
+  predictionTradeDetails.querySelector('button').onclick=()=>predictionTradeDetails.close();
+  predictionTradeDetails.onclick=e=>{if(e.target===predictionTradeDetails)predictionTradeDetails.close();};
+  const tradeDay=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Moscow'});
+  const tradeNumber=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:6});
+  const tradeMoney=n=>n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:6})+' USDT';
+  const tradeDateTime=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'});
+  function showPredictionTrade(slug,record){
+    const item=bySlug.get(slug),info=eventInfo.get(item);
+    const {action,label,units,price,fee,netAmount,payout,timestamp,fills,result,basis}=record;
+    const debit=action==='Покупка';
+    const signed=n=>(n<0?'−':n>0?'+':'')+tradeMoney(Math.abs(n));
+    const formatDate=t=>tradeDateTime.format(t).replace(',','');
+    const get=selector=>predictionTradeDetails.querySelector(selector);
+    get('time').dateTime=new Date(timestamp).toISOString();
+    get('time').textContent=formatDate(timestamp);
+    get('.prediction-detail-logo').src=info.image;
+    get('h2').textContent=payout?action:action+' · '+units+' '+label.toUpperCase();
+    get('.prediction-detail-event').textContent=item[0];
+    const totals=get('.prediction-detail-total');
+    totals.textContent=(debit?'−':'+')+tradeMoney(netAmount);
+    totals.classList.toggle('credit',!debit);
+    const priceLabel=payout?'Выплата за долю':debit?'Цена покупки':'Цена продажи';
+    const fields=[
+      ['Исход',label.toUpperCase()],
+      ['Количество',units],
+      [priceLabel,price+' USDT'],
+      ['Комиссия',fee?'−'+tradeMoney(fee):tradeMoney(0)]
+    ];
+    if(result!==undefined){
+      fields.push(['Результат',signed(result)+' · '+tradeNumber(Math.abs(result/basis*100))+'%',result<0?'prediction-detail-loss':result>0?'credit':'']);
+    }
+    get('dl').innerHTML=fields.map(([name,value,style=''])=>`<div><dt>${name}</dt><dd class="${style}">${value}</dd></div>`).join('');
+    const fillsCard=get('.prediction-detail-fills');
+    fillsCard.hidden=!fills.length;
+    const count=fills.length;
+    fillsCard.querySelector('h3').textContent=count+' '+({one:'сделка',few:'сделки',many:'сделок'}[new Intl.PluralRules('ru').select(count)]);
+    fillsCard.querySelector('div').innerHTML=fills.map(fill=>`<div class="prediction-fill"><time datetime="${new Date(timestamp).toISOString()}">${formatDate(timestamp)}</time><span>${tradeNumber(fill.units)} ${label.toUpperCase()}<small>По цене ${tradeMoney(fill.price)}</small></span></div>`).join('');
+    get('.sheet').scrollTop=0;
+    predictionTradeDetails.showModal();
+  }
+  function addPredictionTrade(slug,{action,label,units,price,fee,total,fills,result,basis},group='today'){
+    const item=bySlug.get(slug),info=eventInfo.get(item);
+    const payout=action==='Выплата по прогнозу', debit=action==='Покупка';
+    const signedTotal=(debit?'−':'+')+tradeMoney(total);
+    const text=payout?action:`${action} ${tradeNumber(units)} ${label.toUpperCase()}`;
+    const timestamp=Date.now()-(group==='yesterday'?86400000:0);
+    const date=tradeDay.format(timestamp);
+    const records=eventTransactions.get(slug)||[];
+    const record={action,label,units:tradeNumber(units),price:tradeNumber(price),total:tradeNumber(total),netAmount:total,date,fee,payout,timestamp,fills:fills??(payout?[]:[{units,price}]),result,basis};
+    records.unshift(record);
+    eventTransactions.set(slug,records);
+    const row=document.createElement('button');
+    row.type='button';
+    row.className='txn prediction-txn';
+    row.setAttribute('aria-haspopup','dialog');
+    row.innerHTML=`<img class="coin" src="${info.image}" alt=""><span class="txn-info"><span class="txn-line"><span class="txn-name">${text}</span><span class="txn-value ${debit?'':'credit'}">${signedTotal}</span></span><small>${item[0]}</small></span>`;
+    row.onclick=()=>showPredictionTrade(slug,record);
+    document.querySelector('#history-'+group).prepend(row);
+  }
+  for(const [slug,side,units,cost] of [...demoPositions].reverse()){
+    if(bySlug.has(slug)){
+      addPredictionTrade(slug,{action:'Покупка',label:side==='yes'?'Да':'Нет',units,price:(cost-.2)/units,fee:.2,total:cost});
+    }
+  }
+  const payoutExample='will-bitcoin-dip-to-57pt5k-in-december-2026';
+  if(bySlug.has(payoutExample)){
+    addPredictionTrade(payoutExample,{action:'Выплата по прогнозу',label:'Да',units:5,price:1,fee:0,total:5},'yesterday');
+  }
+  function openEvent(slug){
+    const item=bySlug.get(slug),info=eventInfo.get(item),meta=eventHistory[slug];
+    const answer=item[0].replace(' ли ',' ').replace(/\?$/,'');
+    const condition=meta.rule.includes('Binance') && /Bitcoin|Ethereum/.test(item[0]) && item[0].includes('$')
+      ? 'Для исхода «Да» цена на Binance должна достичь указанного порога в течение периода рынка. Учитывается '+(item[0].startsWith('Снизится')?'минимум':'максимум')+' минутной свечи.'
+      : 'Исход «Да» выиграет, если подтвердится следующее: '+answer[0].toLowerCase()+answer.slice(1)+'.';
+    const finish=new Date(meta.end).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+    const description=condition+' Рынок закрывается '+finish+' (UTC). При расчёте выигравшая доля приносит 1 USDC, проигравшая — 0 USDC.';
+    eventDialog.innerHTML=`<div class="ev-frame"><div class="ev-status" aria-hidden="true"></div><header><button aria-label="Назад к событиям">‹</button><strong>${item[0]}</strong><nav aria-label="Разделы события"><button aria-pressed="true">Обзор</button><button aria-pressed="false">Стакан</button><button aria-pressed="false">Операции</button></nav></header><main><div class="ev-overview"><div class="ev-price"><h1>${percent(info.yes)}</h1><span>Вероятность «Да»</span></div><div class="ev-chart"></div><div class="periods"></div><button class="cd-card ev-about"><strong>О событии</strong><span></span></button></div><div class="ev-book" hidden></div><div class="ev-history" hidden></div></main><footer></footer><div class="gesture-line" aria-hidden="true"></div></div><div class="event-ticket order-ticket" hidden></div><dialog class="collection ev-description" aria-label="О событии"><button class="cd-link">Закрыть</button><h2>О событии</h2><p></p><details><summary>Полные условия на английском</summary><p lang="en"></p></details></dialog>`;
+    eventDialog.querySelector('.ev-status').innerHTML=document.querySelector('body > .status').innerHTML;
+    const sheet=eventDialog.querySelector('.ev-description');
+    sheet.querySelector('p').textContent=description;
+    sheet.querySelector('[lang=en]').textContent=meta.rule;
+    sheet.querySelector('button').onclick=()=>sheet.close();
+    const about=eventDialog.querySelector('.ev-about');
+    about.querySelector('span').textContent=description;
+    about.onclick=()=>sheet.showModal();
+    const ranges=[['Д',1],['Н',7],['М',30],['Все',Infinity]];
+    const periods=eventDialog.querySelector('.periods');
+    function changePeriod(days){
+      const end=meta.points.at(-1)[0];
+      eventDialog.querySelector('.ev-chart').innerHTML=probabilityChart(meta.points.filter(([t])=>end-t<=days*86400));
+      [...periods.children].forEach((btn,i)=>btn.setAttribute('aria-pressed',String(ranges[i][1]===days)));
+    }
+    for(const [name,days] of ranges){const b=document.createElement('button');b.textContent=name;b.onclick=()=>changePeriod(days);periods.append(b);}
+    changePeriod(Infinity);
+    eventDialog.querySelector('header button').onclick=()=>eventDialog.close();
+    const footer=eventDialog.querySelector('footer');
+    const historyPanel=eventDialog.querySelector('.ev-history');
+    const records=eventTransactions.get(slug)||[];
+    eventTransactions.set(slug,records);
+    function showHistory(){
+      const days=new Map();
+      for(const [index,r] of records.entries()){
+        if(!days.has(r.date))days.set(r.date,[]);
+        const amount=r.action==='Покупка'?'−':'+';
+        days.get(r.date).push(`<button type="button" class="history prediction-event-operation" aria-haspopup="dialog" data-operation="${index}"><img class="cd-coin" src="${info.image}" alt=""><span><b>${r.action}${r.payout?'':' «'+r.label+'» · '+r.units+' дол.'}</b><small>${r.payout?'За долю':'По цене'} ${r.price} USDT · комиссия ${tradeNumber(r.fee)} USDT</small></span><em class="${amount==='+'?'up':''}">${amount}${r.total} USDT</em></button>`);
+      }
+      historyPanel.innerHTML=[...days].map(([day,rows])=>`<section class="history-group"><h2>${day}</h2>${rows.join('')}</section>`).join('') || '<h2>Операции</h2><p>По этому событию пока нет операций.</p>';
+      historyPanel.querySelectorAll('[data-operation]').forEach(button=>{
+        button.onclick=()=>showPredictionTrade(slug,records[Number(button.dataset.operation)]);
+      });
+    }
+    eventDialog.querySelectorAll('header nav button').forEach((btn,i)=>btn.onclick=()=>{
+      eventDialog.querySelectorAll('header nav button').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
+      bookPanel.hidden=i!==1;if(i===1)drawBook();historyPanel.hidden=i!==2;eventDialog.querySelector('.ev-overview').hidden=!!i;showHistory();controls();
+      eventDialog.querySelector('main').scrollTop=0;
+    });
+    function controls(){
+      if(info.closed){footer.textContent='Торги завершены';return;}
+      const buyButton=(side,label)=>{
+        const best=books[side].asks.find(level=>level.size>1e-8);
+        const price=best?fmt(best.price)+' USDT':'Нет заявок';
+        return `<button type="button" class="${side}" aria-label="Купить «${label}», ${best?price+' за долю':price}" ${best?'':'disabled'}>${label}<span>${price}</span></button>`;
+      };
+      footer.innerHTML=`<div class="ev-actions" role="group" aria-label="Сделки по событию"><button type="button" class="sell">Продать</button>${buyButton('yes','Да')}${buyButton('no','Нет')}</div>`;
+      footer.querySelector('.sell').onclick=()=>{
+        const hasYes=eventPositions.has(positionKey(slug,'yes'));
+        const hasNo=eventPositions.has(positionKey(slug,'no'));
+        order(false,hasNo&&!hasYes?'no':'yes');
+      };
+      footer.querySelector('.yes').onclick=()=>order(true,'yes');
+      footer.querySelector('.no').onclick=()=>order(true,'no');
+    }
+    const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:6});
+    const fee=.2;
+    const bookPanel=eventDialog.querySelector('.ev-book');
+    let bookSide='yes';
+    if(!eventBooks.has(slug)){
+      const bidTick=Math.max(1,Math.min(8,Math.floor(info.yes/10)));
+      const levels=(bid,ask)=>({
+        bids:Array.from({length:bid},(_,i)=>({price:(bid-i)/10,size:50+i*25})),
+        asks:Array.from({length:10-ask},(_,i)=>({price:(ask+i)/10,size:60+i*20}))
+      });
+      eventBooks.set(slug,{yes:levels(bidTick,bidTick+1),no:levels(9-bidTick,10-bidTick)});
+    }
+    const books=eventBooks.get(slug);
+    function drawBook(){
+      if(info.closed){bookPanel.innerHTML='<p>Торги завершены</p>';return;}
+      const {bids,asks}=books[bookSide];
+      const available=[...bids,...asks].filter(l=>l.size>0);
+      const cell=(l,bid)=>l&&l.size>0?`<span style="background:linear-gradient(to ${bid?'left':'right'},${bid?'#daf3df':'#ffe2e2'} ${Math.round(75*l.size/Math.max(...available.map(v=>v.size)))}%,transparent 0)">${bid?fmt(l.price):'<b>'+fmt(l.size)+'</b>'}${bid?'<b>'+fmt(l.size)+'</b>':fmt(l.price)}</span>`:'<span></span>';
+      bookPanel.innerHTML=`<div class="book-head"><b>Покупка</b><div class="ev-modes" role="group" aria-label="Исход"><button type="button" aria-pressed="${bookSide==='yes'}">Да</button><button type="button" aria-pressed="${bookSide==='no'}">Нет</button></div><b>Продажа</b></div>${Array.from({length:Math.max(bids.length,asks.length)},(_,i)=>'<div class="book-row">'+cell(bids[i],true)+cell(asks[i],false)+'</div>').join('')}`;
+      bookPanel.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{bookSide=i?'no':'yes';drawBook();bookPanel.querySelectorAll('button')[i].focus();});
+    }
+    function order(buying,side,draft='',focusOutcome=false){
+      const label=side==='yes'?'Да':'Нет';
+      const key=positionKey(slug,side);
+      const {units:held,cost:positionCost}=eventPositions.get(key)||{units:0,cost:0};
+      const levels=(buying?books[side].asks:books[side].bids).filter(level=>level.size>1e-8);
+      const bookUnits=levels.reduce((sum,level)=>sum+level.size,0);
+      const bookValue=levels.reduce((sum,level)=>sum+level.size*level.price,0);
+      const maxAmount=buying?Math.max(0,Math.min(eventUsdt-fee,bookValue)):Math.min(held,bookUnits);
+      const shareRules=new Intl.PluralRules('ru-RU',{maximumFractionDigits:6});
+      const formatShares=units=>{
+        const unit={one:'доля',few:'доли',many:'долей',other:'доли'}[shareRules.select(units)];
+        return fmt(units)+' '+unit;
+      };
+      const availableLabel=buying?fmt(eventUsdt)+' USDT':formatShares(held);
+      const amountLabel=buying?'Сумма покупки':'Количество долей';
+      const screen=eventDialog.querySelector('.event-ticket');
+      const frame=eventDialog.querySelector('.ev-frame');
+      frame.hidden=true;screen.hidden=false;
+      function back(){
+        screen.hidden=true;frame.hidden=false;controls();drawBook();showHistory();
+        const action=footer.querySelector(buying?'.'+side:'.sell');
+        (action?.disabled?footer.querySelector('.sell'):action)?.focus();
+      }
+      screen.innerHTML=`
+        <div class="ev-status" aria-hidden="true"></div>
+        <div class="order-head">
+          <div class="event-order-toolbar"><button class="order-back" aria-label="Назад к событию">‹</button><div class="order-toggle"><button aria-pressed="${buying}">Купить</button><button aria-pressed="${!buying}">Продать</button></div></div>
+          <div class="order-market"><img src="${info.image}" alt=""><h2 class="event-order-title">${item[0]}</h2></div>
+        </div>
+        <form class="order-form et-trade-form" novalidate>
+          <div class="periods et-outcomes" role="group" aria-label="Исход">
+            <button type="button" class="yes" aria-pressed="${side==='yes'}">ДА</button>
+            <button type="button" class="no" aria-pressed="${side==='no'}">НЕТ</button>
+          </div>
+          <div class="order-amount"><input aria-label="${amountLabel}" inputmode="decimal" autocomplete="off" placeholder="${amountLabel}"><strong>${buying?'USDT':'Доли'}</strong></div>
+          ${buying?'<p class="et-review et-purchase-summary" role="status"></p>':''}
+          <button type="button" class="order-max" ${maxAmount<=0||(buying&&maxAmount<1)?'disabled':''}>Доступно ${availableLabel}</button>
+          <p class="order-error" role="status"></p>
+          <div class="et-footer">
+            ${buying?'':'<p class="et-review" role="status"></p>'}
+            <button class="order-primary" type="submit">${buying?'Купить':'Продать'}</button>
+            <small class="et-fee">Комиссия ${fmt(fee)} USDT</small>
+          </div>
+        </form>`;
+      screen.querySelector('.ev-status').innerHTML=document.querySelector('body > .status').innerHTML;
+      screen.querySelector('.order-back').onclick=back;
+      screen.querySelectorAll('.order-toggle button').forEach((b,i)=>b.onclick=()=>order(i===0,side));
+      const form=screen.querySelector('form'),input=form.querySelector('input'),submit=form.querySelector('.order-primary');
+      input.value=draft;
+      const review=form.querySelector('.et-review');
+      const outcomes=form.querySelectorAll('.et-outcomes button');
+      outcomes.forEach((button,index)=>{
+        button.onclick=()=>order(buying,index?'no':'yes',input.value,true);
+      });
+      function quote(){
+        const raw=input.value.trim().replace(',','.'),value=Number(raw);
+        let error='',rest=value,units=0,cost=0;const fills=[];
+        if(!raw)error=' ';
+        else if(!/^\d+(?:\.\d{1,6})?$/.test(raw)||!Number.isFinite(value)||value<=0)error=buying?'Введите сумму в USDT':'Введите количество долей';
+        else if(buying&&value<1)error='Минимальная сумма покупки — 1 USDT';
+        else if(buying&&value+fee>eventUsdt+1e-8)error='Недостаточно USDT с учётом комиссии';
+        else if(!buying&&value>held+1e-8)error='Недостаточно долей';
+        if(!error){
+          for(const l of levels){
+            const qty=Math.min(l.size,buying?rest/l.price:rest);
+            if(qty<=0)break;
+            fills.push([l,qty]);units+=qty;cost+=qty*l.price;rest-=buying?qty*l.price:qty;
+            if(rest<1e-9)break;
+          }
+          if(rest>1e-8)error='Недостаточно объёма в стакане';
+          else if(!buying&&cost<fee)error='Сумма продажи меньше комиссии 0,2 USDT';
+        }
+        const total=buying?cost+fee:cost-fee;
+        submit.disabled=!!error;
+        const action=buying?'Купить':'Продать';
+        submit.textContent=error?action:buying?action+' за '+fmt(total)+' USDT':action;
+        review.textContent=error?'':buying
+          ?'Покупаете '+formatShares(units)+'\nВыплата при выигрыше — '+fmt(units)+' USDC'
+          :'К получению '+fmt(total)+' USDT';
+        screen.querySelector('.order-error').textContent=error.trim();
+        return {error,total,units,cost,fills};
+      }
+      form.querySelector('.order-max').onclick=()=>{
+        const rounded=Math.floor((maxAmount+1e-10)*1e6)/1e6;
+        input.value=rounded.toFixed(6).replace(/\.?0+$/,'').replace('.',',');
+        quote();
+      };
+      input.oninput=quote;quote();
+      (focusOutcome?form.querySelector('.et-outcomes [aria-pressed=true]'):screen.querySelector('.order-back')).focus({preventScroll:true});
+      form.onsubmit=e=>{
+        e.preventDefault();const q=quote();if(q.error)return;
+        for(const [level,qty] of q.fills)level.size=Math.max(0,level.size-qty);
+        const remaining=Math.max(0,held+(buying?1:-1)*q.units);
+        if(remaining>1e-8){
+          const cost=buying?positionCost+q.total:positionCost*remaining/held;
+          eventPositions.set(key,{units:remaining,cost});
+        }else eventPositions.delete(key);
+        eventUsdt=Math.max(0,eventUsdt+(buying?-q.total:q.total));
+        document.querySelector('#assets .usd').closest('.row').querySelector('.amount').textContent=fmt(eventUsdt)+' USDT';
+        renderPortfolioPositions();
+        const basis=buying?undefined:positionCost*q.units/held;
+        addPredictionTrade(slug,{
+          action:buying?'Покупка':'Продажа',label,units:q.units,price:q.cost/q.units,total:q.total,fee,
+          fills:q.fills.map(([level,units])=>({price:level.price,units})),
+          basis,result:basis>0?q.total-basis:undefined
+        });
+        screen.innerHTML=`<div class="order-receipt"><div class="order-emblem" style="background:#e5f5ec;color:#16904d">✓</div><strong>${buying?'Покупка':'Продажа'} «${label}» выполнена</strong><h1>${fmt(q.units)} дол.</h1><dl><div><dt>Сумма сделки</dt><dd>${fmt(q.cost)} USDT</dd></div><div><dt>Комиссия</dt><dd>0,2 USDT</dd></div><div><dt>${buying?'Списано':'Получено'}</dt><dd>${fmt(q.total)} USDT</dd></div></dl><button class="order-primary">Готово</button></div>`;
+        screen.querySelector('button').onclick=back;screen.querySelector('button').focus();
+      };
+    }
+    controls();eventDialog.showModal();
+  }
+  root.addEventListener('click',e=>{const b=e.target.closest('[data-open-event]');if(b)openEvent(b.dataset.openEvent);});
+  function renderPredictions(){
+    const query=input.value.trim().toLowerCase();
+    const cards=eventGroups.map(([title,items],index)=>{
+      const matches=query ? items.filter(event=>[title,...event].join(' ').toLowerCase().includes(query)) : items.slice(0,3);
+      if(!matches.length)return '';
+      const more=query?'':`<button type="button" class="cd-more" data-event-group="${index}">Посмотреть все</button>`;
+      return `<section class="cd-card"><h2>${title}</h2>${eventRows(matches)}${more}</section>`;
+    }).join('');
+    predictions.innerHTML=cards || '<p>События не найдены</p>';
+  }
+  const queries={catalog:'',predictions:''};
+  let activeSegment='catalog';
+  function selectSegment(next){
+    queries[activeSegment]=input.value;
+    activeSegment=next;
+    const isPrediction=next==='predictions';
+    market.hidden=isPrediction;
+    predictions.hidden=!isPrediction;
+    input.value=queries[next];
+    input.placeholder=isPrediction?'Событие':'Актив';
+    input.setAttribute('aria-label',isPrediction?'Поиск события':'Поиск по названию или тикеру');
+    for(const button of segment.children)button.setAttribute('aria-pressed',String(button.dataset.segment===next));
+    if(isPrediction)renderPredictions();else renderMarket();
+  }
+  segment.onclick=e=>{const b=e.target.closest('button');if(b)selectSegment(b.dataset.segment);};
+  predictions.onclick=e=>{
+    const button=e.target.closest('[data-event-group]');
+    if(!button)return;
+    const [title,items]=eventGroups[Number(button.dataset.eventGroup)];
+    collection.querySelector('h2').textContent=title;
+    collection.querySelector('.collection-list').innerHTML=eventRows(items);
+    collection.showModal();
+    collectionScroll.scrollTop=0;
+  };
+  function renderMarket() {
+    const query = input.value.trim().toLowerCase();
+    const filtered = sections.map(([title,sub,assets], index) => {
+
+      const matches = (query ? assets : assets.slice(0,3)).map((asset, rowIndex) =>
+        (!query || asset.slice(0,2).some(value => value.toLowerCase().includes(query))) ? row(asset,index,rowIndex) : ''
+      ).join('');
+      if (!matches) return '';
+      const heading = index === 0 ? 'Топ криптовалют<br>по капитализации' : title;
+      return `<section class="cd-card"><h2>${heading}</h2>${sub ? `<small class="cd-sub">${sub}</small>` : ''}${matches}${!query ? `<button type="button" class="cd-more cursor-interaction" data-group="${index}">Посмотреть все</button>` : ''}</section>`;
+    }).join('');
+    market.innerHTML = filtered || '<p>Активы не найдены</p>';
+  }
+  function showDetail(title, text, trigger) {
+    previousFocus = trigger;
+    overlay.querySelector('h2').textContent = title;
+    overlay.querySelector('p').textContent = text;
+    for (const element of phone.children) if (element !== overlay) element.inert = true;
+    overlay.hidden = false;
+    close.focus();
+  }
+  function closeDetail() {
+    overlay.hidden = true;
+    for (const element of phone.children) element.inert = false;
+    if(!trade.hidden) for(const element of phone.querySelectorAll('.cd-screen,.cd-nav'))element.inert=true;
+    restoreCollection(previousFocus);
+  }
+  const trade = phone.querySelector('.trade');
+  const panel = trade.querySelector('main');
+  const pair = trade.querySelector('select');
+  const coins = [...sections[0][2], ...sections[3][2], ...sections[1][2], ...sections[2][2]];
+  const periods = ['Д','Н','М','6М','Г','Все'];
+  const descriptions = ['Bitcoin (BTC) — цифровая валюта сети Bitcoin.','Ethereum (ETH) — криптовалюта, запущенная в 2015 году для расчётов внутри сети Ethereum.','Tether (USDT) — стейблкоин, курс которого привязан к доллару США.','XRP — цифровой актив сети XRP Ledger.','BNB — токен сети BNB Chain.','USDC — стейблкоин, привязанный к доллару США.','SOL — токен сети Solana.','DOGE — криптовалюта сети Dogecoin.','TRX — токен сети TRON.','STRK — токен сети Starknet.','ZRO — токен протокола LayerZero.','NEAR — токен сети NEAR Protocol.'];
+  pair.innerHTML = coins.map((c,i)=>`<option value="${i}">${c[1]} ▾</option>`).join('');
+  let coinIndex=1, tabIndex=0, period=0, sourceButton;
+  const format=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:n<1?5:2});
+  const price=()=>coinIndex===1?1668.75:Number(coins[coinIndex][2].replaceAll(' ','').replace(',','.'));
+  function overview(){
+    const value=price(), points=[12,46,74,89,173,144,153,100,89,117,131,144,121,22,44,93,136,147,94,58,43,64,78,148,101,149,136,153,92,145,124,134,126];
+    const end=points.at(-1), amplitude=.00014*(1+period*1.3);
+    const line=Array.from({length:199},(_,i)=>{
+      const t=i/198*(points.length-1), j=Math.floor(t), f=t-j;
+      const y=points[j]*(1-f)+points[Math.min(j+1,points.length-1)]*f+Math.sin(i*(2.19+period*.12))*6*Math.sin(i*Math.PI/198)+10*Math.sin(t*period);
+      return (i*306/198).toFixed(1)+','+y.toFixed(1);
+    }).join(' ');
+    const labels=[['02','07:00','12:00','18:00'],['Пн','Ср','Пт','Вс'],['1','10','20','30'],['Июн','Авг','Сен','Ноя'],['Янв','Май','Авг','Дек'],['2020','2022','2024','2026']][period];
+    const delta=coinIndex===1?'−18,73 · 1,1%':coins[coinIndex][3];
+    return `<h1>${format(value)}</h1><p class="change ${delta.startsWith('+')?'up':'down'}">${delta} за сегодня</p>
+    <svg class="pricechart" viewBox="0 0 360 218" role="img" aria-label="Демонстрационный график цены за выбранный период"><line x1="0" x2="312" y1="${end}" y2="${end}" stroke="#c9c9c9" stroke-dasharray="2 2"/><polyline points="${line}" fill="none" stroke="#151515" stroke-width="1.8"/><g fill="#797979" font-size="8" text-anchor="end">${[10,end,188].map(y=>`<text x="357" y="${y+3}">${format(value*(1+(end-y)*amplitude))}</text>`).join('')}</g><g fill="#767676" font-size="9">${labels.map((l,i)=>`<text x="${19+85*i}" y="211">${l}</text>`).join('')}</g></svg>
+    <div class="periods">${periods.map((p,i)=>`<button data-period="${i}" aria-pressed="${period===i}">${p}</button>`).join('')}</div>
+    <section class="cd-card"><h2>${descriptions[coinIndex]?"О криптовалюте":"Об активе"}</h2><p>${descriptions[coinIndex] || coins[coinIndex][0]}</p></section>`;
+  }
+  function book(){
+    const bids=[1667.8,1666.89,1666.32,1650,1631,1630,1621.21,1620.62,1620,1616,1615], asks=[1669.2,1670.17,1671.18,1738,1800,1938,2018,2156,2300,2330,2385];
+    const buy=[4,8,12,.0231,.1386,.305,.02,.01,.6666,.06,.005],sell=[4,8,12,.0322,.143,.3781,.025,.3282,.151,.053,.003];
+    const green='M0 10 H5 V84 H9 V86 H15 V88 H21 V160',red='M27 160 V88 H83 V87 H145 V86 H207 V80 H231 V76 H244 V73 H282 V72 H330 V71';
+    return `<h2>Стакан</h2><svg class="depth" viewBox="0 0 330 165" role="img" aria-label="Глубина рынка: заявки на покупку и продажу"><defs>${['#1da654','#e5434f'].map((c,i)=>`<linearGradient id="depth-${i}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".30"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`).join('')}</defs>${[green,red].map((p,i)=>`<path d="${p} V160 H${i?27:0} Z" fill="url(#depth-${i})"/><path d="${p}" fill="none" stroke="${i?'#dd3949':'#16a151'}"/></svg>`.replace('</svg>','')).join('')}</svg><div class="book-head"><b class="up">Покупка</b><b class="down">Продажа</b></div>${bids.map((b,i)=>`<div class="book-row"><span style="background:linear-gradient(to left,#daf3df ${Math.max(2,buy[i]*4)}%,transparent 0)">${format(b*price()/1668.75)}<b class="up">${format(buy[i])}</b></span><span style="background:linear-gradient(to right,#ffe2e2 ${Math.max(2,sell[i]*4)}%,transparent 0)"><b class="down">${format(sell[i])}</b>${format(asks[i]*price()/1668.75)}</span></div>`).join('')}`;
+  }
+  function history(){
+    if(coinIndex!==1)return '<h2>Операции</h2><p style="margin-top:16px">По этой криптовалюте пока нет операций.</p>';
+    const dates=[['3 ноября',[['Комиссия за операцию','Т-Крипто','−0,03661'],['Продажа 0.0032 Ethereum','По цене 2 288,1 USDT','+7,32','−0,46 · 5,94%']]],['19 октября',[['Покупка 0.0032 Ethereum','По цене 2 432,69 USDT','−7,78']]],['21 августа',[['Продажа 0.0061 Ethereum','По цене 2 382,89 USDT','+14,54','+2,87 · 24,55%'],['Продажа 0.0001 Ethereum','По цене 2 383,29 USDT','+0,24','+0,05 · 25,43%']]],['20 августа',[['Покупка 0.0002 Ethereum','','−0,46']]]];
+    return dates.map(([day,entries])=>`<section class="history-group"><h2>${day}</h2>${entries.map(([name,sub,total,delta])=>`<div class="history"><b class="cd-coin" style="--coin:#576fd4">◆</b><span><b>${name}</b><small>${sub}</small></span><em class="${total.startsWith('+')?'up':''}">${total} USDT${delta?`<small class="${delta.startsWith('+')?'up':'down'}">${delta}</small>`:''}</em></div>`).join('')}</section>`).join('');
+  }
+  function renderTrade(){
+    pair.value=coinIndex;
+    trade.querySelector('.asset-name').textContent=coins[coinIndex][0];
+    trade.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tabIndex)));
+    panel.innerHTML=[overview,book,history][tabIndex]();
+    trade.querySelector('footer').hidden=tabIndex===1;
+    panel.scrollTop=0;
+  }
+  function openTrade(index,trigger){
+    document.body.classList.add("asset-open");
+    sourceButton=trigger;coinIndex=index;tabIndex=period=0;
+    phone.classList.add('trading');trade.hidden=false;
+    for(const element of phone.querySelectorAll('.cd-screen,.cd-nav'))element.inert=true;
+    renderTrade();trade.querySelector('.return').focus({preventScroll:true});
+  }
+  trade.querySelector('.return').onclick=()=>{
+    document.body.classList.remove("asset-open");
+    if(returnHome){returnHome=false;switchPage("home");}
+    trade.hidden=true;phone.classList.remove('trading');
+    for(const element of phone.querySelectorAll('.cd-screen,.cd-nav'))element.inert=false;
+    restoreCollection(sourceButton);
+  };
+  pair.onchange=()=>{coinIndex=Number(pair.value);period=0;renderTrade();};
+  trade.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{tabIndex=i;renderTrade();});
+  const ticket=document.createElement('div');
+  ticket.className='order-ticket';
+  ticket.hidden=true;
+  phone.append(ticket);
+  const number=(n,digits=8)=>n.toLocaleString('ru-RU',{maximumFractionDigits:digits});
+  const money=n=>n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const feeRate=.005;
+  let buying, origin;
+  function leaveOrder(){
+    ticket.hidden=true;
+    trade.hidden=false;
+    document.body.classList.remove('receipt-open');
+    origin.focus();
+  }
+  function showOrder(){
+    const [name,pairName,,change,mark,color]=coins[coinIndex];
+    const [base,quote='USDT']=pairName.split('/');
+    const rate=price();
+    const maxQty=buying ? Math.floor(2.42/(rate*(1+feeRate))*1e8)/1e8 : (base==='BTC'?.0504685:base==='ETH'?1.2:.021);
+    const icon=catalogIcon(pairName,mark);
+    ticket.innerHTML=`<div class="order-head"><button class="order-back" aria-label="Назад к активу">‹</button><div class="order-toggle"><button aria-pressed="${buying}">Купить</button><button aria-pressed="${!buying}">Продать</button></div><div class="order-market"><b class="order-mini" style="background:${color}">${icon}</b>${base}/${quote}</div><h1>${money(rate)}</h1><b style="color:${change.startsWith('+')?'#45ce70':'#ff414a'}">${change} за сегодня</b></div>
+    <form class="order-form"><b class="order-kind">Рыночная</b><label class="order-amount"><input aria-label="Количество ${base}" inputmode="decimal" autocomplete="off" placeholder="0 ${base}"><strong>${base}</strong></label><button type="button" class="order-max">${buying?'Хватит на':'Доступно'} ${number(maxQty)} ${base}</button><p class="order-error" role="alert"></p><button class="order-primary" type="submit">${buying?'Покупка':'Продажа'}</button><small>Точную сумму и комиссию<br>рассчитаем в момент сделки</small></form>`;
+    ticket.querySelector('.order-back').onclick=leaveOrder;
+    ticket.querySelectorAll('.order-toggle button').forEach((b,i)=>b.onclick=()=>{buying=i===0;showOrder();});
+    const input=ticket.querySelector('input'),error=ticket.querySelector('.order-error');
+    input.oninput=()=>error.textContent='';
+    ticket.querySelector('.order-max').onclick=()=>{input.value=String(maxQty).replace('.',',');error.textContent='';};
+    ticket.querySelector('form').onsubmit=e=>{
+      e.preventDefault();
+      const raw=input.value.trim().replace(',','.');
+      const qty=Number(raw);
+      if(!/^\d*\.?\d{1,8}$/.test(raw)||!Number.isFinite(qty)||qty<=0||qty>maxQty){
+        error.textContent=qty>maxQty?'Недостаточно средств':'Введите количество больше нуля, до 8 знаков после запятой';input.focus();return;
+      }
+      const total=qty*rate,fee=total*feeRate;
+      document.body.classList.add('receipt-open');
+      ticket.innerHTML=`<div class="order-receipt"><button class="order-close">Закрыть</button><div class="order-emblem" style="background:${color}">${icon}<i>✓</i></div><strong>${name}</strong><small>${base}/${quote}</small><h1>${buying?'+'+number(qty)+' '+base:'+'+money(total)+' '+quote}</h1><dl><div><dt>Средняя цена ${buying?'покупки':'продажи'}</dt><dd>${money(rate)}</dd></div><div><dt>Количество</dt><dd>${number(qty)} ${base}</dd></div><div><dt>Комиссия</dt><dd>${number(fee)} ${quote}</dd></div></dl><button class="order-primary">Понятно</button></div>`;
+      ticket.querySelector('.order-close').onclick=leaveOrder;
+      ticket.querySelector('.order-primary').onclick=()=>{
+        resumeCollection=false;
+        returnHome=false;
+        leaveOrder();
+        trade.querySelector('.return').click();
+        switchPage('home');
+        if(location.hash) window.history.replaceState(null,'',location.pathname+location.search);
+        walletButton.focus({preventScroll:true});
+      };
+      ticket.querySelector('.order-close').focus({preventScroll:true});
+    };
+  }
+  trade.querySelectorAll('footer button').forEach((b,i)=>b.onclick=()=>{
+    origin=b;buying=i===1;trade.hidden=true;ticket.hidden=false;showOrder();ticket.querySelector('.order-back').focus({preventScroll:true});
+  });
+
+  panel.onclick=e=>{const b=e.target.closest('[data-period]');if(b){period=Number(b.dataset.period);renderTrade();panel.querySelector('[aria-pressed=true]').focus({preventScroll:true});}};
+  const details = {
+    plan:['Тариф','Инвестор'],
+    help:['Помощь','Ответы на часто задаваемые вопросы будут доступны здесь.'],
+    about:['О приложении','Версия 1.0'],
+    exit:['Выйти','В прототипе нет активного сеанса.']
+  };
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button === close) { closeDetail(); return; }
+    if (button.dataset.tab) {
+      root.querySelectorAll('[data-screen]').forEach(screen => { screen.hidden = screen.dataset.screen !== button.dataset.tab; });
+      root.querySelectorAll('[data-tab]').forEach(tab => {
+        if (tab === button) tab.setAttribute('aria-current','page');
+        else tab.removeAttribute('aria-current');
+      });
+    }
+    if(button.dataset.group!==undefined){openCollection(Number(button.dataset.group));return;}
+    if (button.dataset.asset) {
+      if(collection.open){resumeCollection=true;collection.close();}
+      const [sectionIndex,rowIndex] = button.dataset.asset.split(':').map(Number);
+      const [name,ticker,price,delta] = sections[sectionIndex][2][rowIndex];
+      const index = coins.indexOf(sections[sectionIndex][2][rowIndex]);
+      if (index >= 0) { openTrade(index,button); return; }
+      showDetail(name,ticker + ' · ' + price + ' · ' + delta,button);
+    }
+    if (button.dataset.detail) showDetail(...details[button.dataset.detail],button);
+  });
+  root.addEventListener('keydown', event => { if (event.key === 'Escape' && !overlay.hidden) closeDetail(); });
+  input.addEventListener('input', () => { if(activeSegment==='predictions'){renderPredictions();predictions.scrollTop=0;}else{renderMarket();market.scrollTop=0;} });
+  renderMarket();
+  let returnHome=false;
+  window.openWalletAsset=(i,b)=>{switchPage("market");returnHome=true;openTrade(i,b);};
+  window.showCatalogPage=page=>root.querySelector('[data-tab="'+page+'"]').click();
+  const settingsLink=document.createElement('button');
+  settingsLink.className='cd-link';settingsLink.textContent='Настройки';
+  settingsLink.onclick=()=>settings.showModal();
+  root.querySelector('.cd-profile .cd-scroll').append(settingsLink);
+}
+
+walletButton.addEventListener('click',()=>switchPage('home'));
+const marketButton=document.createElement('button');marketButton.append(...navItems[1].childNodes);navItems[1].append(marketButton);marketButton.onclick=()=>switchPage('market');
+profileButton.onclick=()=>switchPage('profile');
+document.querySelectorAll('#assets .row').forEach((row,i)=>{
+ row.setAttribute('role','button');row.tabIndex=0;row.style.cursor='pointer';
+ row.onclick=()=>openWalletAsset(i,row);
+ row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();row.click();}};
+});
+</script></html>
