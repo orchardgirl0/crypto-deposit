@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обновление портфеля</title>
+<style>
+  body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#fff;color:#323232;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+  main{text-align:center;padding:1.5rem}
+  a{color:#1769c6}
+</style>
+<main>
+  <p role="status">Обновляем портфель…</p>
+  <a href="./refresh.html" hidden>Повторить</a>
+</main>
+<script>
+(async () => {
+  const registration = await navigator.serviceWorker?.getRegistration('./');
+  if (registration) {
+    await registration.update();
+    const update = registration.installing || registration.waiting;
+    if (update && update.state !== 'activated') {
+      await new Promise((resolve, reject) => {
+        function checkState() {
+          if (update.state === 'activated') resolve();
+          if (update.state === 'redundant') reject(new Error('Update failed'));
+        }
+        update.addEventListener('statechange', checkState);
+        checkState();
+      });
+    }
+  }
+  location.replace('./' + location.hash);
+})().catch(() => {
+  document.querySelector('[role=status]').textContent = 'Не удалось обновить портфель. Проверьте подключение к интернету.';
+  document.querySelector('a').hidden = false;
+});
+</script>
+</html>

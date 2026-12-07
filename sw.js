@@ -1,7 +1,9 @@
 const CACHE_PREFIX = 'crypto-deposit-pwa-';
-const CACHE_NAME = CACHE_PREFIX + 'ac943c70d74a1079';
-const appUrl = new URL('./index.html', self.registration.scope).href;
+const CACHE_NAME = CACHE_PREFIX + '5a8d2951421fbb0c';
+const appUrl = self.registration.scope;
+const indexPath = new URL('./index.html', appUrl).pathname;
 const staticFiles = [
+  "./",
   "./app-icons/apple-touch-icon.png",
   "./app-icons/icon-192.png",
   "./app-icons/icon-512.png",
@@ -61,7 +63,6 @@ const staticFiles = [
   "./icons/usdc.svg",
   "./icons/usdt.svg",
   "./icons/xrp.svg",
-  "./index.html",
   "./manifest.webmanifest",
   "./qr-code.js"
 ];
@@ -70,7 +71,7 @@ const assetUrls = new Set(staticFiles.map(path => new URL(path, self.registratio
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll([...assetUrls].map(url => new Request(url, {cache: 'reload'})));
+    await cache.addAll([...assetUrls].map(url => new Request(url, {cache: 'reload', redirect: 'error'})));
     await self.skipWaiting();
   })());
 });
@@ -90,9 +91,17 @@ self.addEventListener('fetch', event => {
 
   if (request.mode === 'navigate') {
     const url = new URL(request.url);
-    const launchUrl = new URL(self.registration.scope);
-    if (url.pathname !== launchUrl.pathname && url.pathname !== new URL(appUrl).pathname) return;
-    event.respondWith(caches.open(CACHE_NAME).then(async cache => (await cache.match(appUrl)) || fetch(request)));
+    if (url.pathname !== new URL(appUrl).pathname && url.pathname !== indexPath) return;
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        return response.redirected ? Response.redirect(response.url) : response;
+      } catch {
+        const cache = await caches.open(CACHE_NAME);
+        const offline = await cache.match(appUrl);
+        return offline && !offline.redirected ? offline : Response.error();
+      }
+    })());
   } else if (assetUrls.has(request.url)) {
     event.respondWith(caches.open(CACHE_NAME).then(async cache => (await cache.match(request)) || fetch(request)));
   }
