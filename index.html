@@ -1,4 +1,10 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Портфель</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./app-icons/apple-touch-icon.png">
+<title>Портфель</title>
 <style>
 .prediction-txn{width:100%;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer;padding:.7rem 0}
 .prediction-txn .coin{object-fit:cover}
@@ -38,7 +44,7 @@
 
 :root{--portfolio-font:Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif;--row-text:1.5rem;--section-text:1.75rem;--balance-text:2.65rem;--caption-text:1.19rem;--caption:#969faa;--soft:#f7f7f8;--text:#323232;--page-gutter:1.45rem;--card-radius:2rem;--card-space:1.75rem;--card-shadow:0 .7rem 2.8rem #0002}
 
-*{box-sizing:border-box}html{font-size:min(3vw,1.24dvh,16px);background:#41484e}body{margin:auto;width:33.6rem;height:100dvh;max-width:100%;background:white;color:#323232;font-family:var(--portfolio-font);border-radius:3.6rem;overflow:hidden;display:flex;flex-direction:column}.status{display:flex;justify-content:space-between;align-items:center;height:5.5rem;flex:none;padding:0 2.4rem 0 4rem;font-size:1.55rem;font-weight:650;color:black}.status svg{width:7rem;height:1.5rem}main{overflow:auto;flex:1;padding:0 1.45rem 2rem;scrollbar-width:none}.search{display:flex;align-items:center;background:#f7f8f8;border-radius:.9rem;height:3.25rem;padding:0 .65rem;color:#939ca7;gap:.6rem}.search svg{width:1.55rem}input{border:0;background:none;width:100%;font:inherit;font-size:1.5rem;color:inherit}input::placeholder{color:#939ca7}section{background:white;border-radius:var(--card-radius);padding:var(--card-space);box-shadow:var(--card-shadow);margin-top:1.8rem}.summary{margin-top:1.45rem}.balance,.gain,.actions,.row,nav{display:flex;align-items:center}.balance,.row{justify-content:space-between}.balance strong{font-size:var(--balance-text);letter-spacing:-.09rem}.balance b{font-size:2.45rem;color:#c8ccd0}.gain{gap:.85rem;margin:.6rem 0 1.8rem;color:#949ca6;font-size:1.25rem;font-weight:600}.gain span{background:#d5f5dc;color:#00ad31;padding:.4rem .72rem;border-radius:2rem;font-size:1.18rem}.actions{gap:1rem;text-align:center;font-size:.98rem;color:#555}.action{flex:1}.pad{display:grid;place-items:center;background:#f7f7f8;height:4.3rem;border-radius:1.4rem;margin-bottom:.4rem}.symbol{background:linear-gradient(135deg,#333,#808080);border-radius:50%;width:2rem;height:2rem;color:white;font-size:1.55rem;font-weight:bold;display:grid;place-items:center}h2{margin:0 0 1.1rem;font-size:var(--section-text)}.row{height:7.55rem;gap:1.4rem;font-size:var(--row-text);letter-spacing:-.025rem}.coin{width:3.6rem;height:3.6rem;border-radius:50%;display:grid;place-items:center;flex:none;color:white;font-size:2.45rem;font-weight:bold}.btc{background:#ff9417;transform:rotate(12deg)}.eth{background:#657eee}.usd{background:#00999a}.rub{background:linear-gradient(white 33%,#0560c8 33% 66%,#eb342a 66%);border:1px solid #dadde0}.name{flex:1}.amount{text-align:right;white-space:nowrap}small{display:block;margin-top:.45rem;font-size:1.19rem;color:#969faa}.amount small{color:#00b337}section:not(.summary){padding-top:1.5rem;padding-bottom:.85rem}nav{justify-content:space-around;border-top:1px solid #ebebeb;background:#f9f9fa;padding:.5rem 0 2.8rem;position:relative;color:#949ca6}nav div{text-align:center;font-size:.9rem;flex:1}nav div:first-child{color:#333}nav svg{display:block;margin:0 auto .35rem;width:2.25rem;height:2.25rem;fill:currentColor}nav:after{content:'';position:absolute;bottom:.55rem;background:black;border-radius:1rem;width:12rem;height:.4rem}[hidden]{display:none}#empty{text-align:center;color:#75808c}@media(max-width:600px){html{font-size:2.976vw;background:white}body{width:100%;border-radius:0}}
+*{box-sizing:border-box}html{font-size:min(3vw,1.24dvh,16px);background:#41484e}body{margin:auto;width:33.6rem;height:100dvh;max-width:100%;background:white;color:#323232;font-family:var(--portfolio-font);border-radius:3.6rem;overflow:hidden;display:flex;flex-direction:column}main{overflow:auto;flex:1;padding:0 1.45rem 2rem;scrollbar-width:none}.search{display:flex;align-items:center;background:#f7f8f8;border-radius:.9rem;height:3.25rem;padding:0 .65rem;color:#939ca7;gap:.6rem}.search svg{width:1.55rem}input{border:0;background:none;width:100%;font:inherit;font-size:1.5rem;color:inherit}input::placeholder{color:#939ca7}section{background:white;border-radius:var(--card-radius);padding:var(--card-space);box-shadow:var(--card-shadow);margin-top:1.8rem}.summary{margin-top:1.45rem}.balance,.gain,.actions,.row,nav{display:flex;align-items:center}.balance,.row{justify-content:space-between}.balance strong{font-size:var(--balance-text);letter-spacing:-.09rem}.balance b{font-size:2.45rem;color:#c8ccd0}.gain{gap:.85rem;margin:.6rem 0 1.8rem;color:#949ca6;font-size:1.25rem;font-weight:600}.gain span{background:#d5f5dc;color:#00ad31;padding:.4rem .72rem;border-radius:2rem;font-size:1.18rem}.actions{gap:1rem;text-align:center;font-size:.98rem;color:#555}.action{flex:1}.pad{display:grid;place-items:center;background:#f7f7f8;height:4.3rem;border-radius:1.4rem;margin-bottom:.4rem}.symbol{background:linear-gradient(135deg,#333,#808080);border-radius:50%;width:2rem;height:2rem;color:white;font-size:1.55rem;font-weight:bold;display:grid;place-items:center}h2{margin:0 0 1.1rem;font-size:var(--section-text)}.row{height:7.55rem;gap:1.4rem;font-size:var(--row-text);letter-spacing:-.025rem}.coin{width:3.6rem;height:3.6rem;border-radius:50%;display:grid;place-items:center;flex:none;color:white;font-size:2.45rem;font-weight:bold}.btc{background:#ff9417;transform:rotate(12deg)}.eth{background:#657eee}.usd{background:#00999a}.rub{background:linear-gradient(white 33%,#0560c8 33% 66%,#eb342a 66%);border:1px solid #dadde0}.name{flex:1}.amount{text-align:right;white-space:nowrap}small{display:block;margin-top:.45rem;font-size:1.19rem;color:#969faa}.amount small{color:#00b337}section:not(.summary){padding-top:1.5rem;padding-bottom:.85rem}nav{justify-content:space-around;border-top:1px solid #ebebeb;background:#f9f9fa;padding:.5rem 0 2.8rem;position:relative;color:#949ca6}nav div{text-align:center;font-size:.9rem;flex:1}nav div:first-child{color:#333}nav svg{display:block;margin:0 auto .35rem;width:2.25rem;height:2.25rem;fill:currentColor}[hidden]{display:none}#empty{text-align:center;color:#75808c}@media(max-width:600px){html{font-size:2.976vw;background:white}body{width:100%;border-radius:0}}
 
 .action-button,.handle{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 .deposit{position:fixed;inset:0;margin:auto;width:min(100%,33.6rem);height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:#0008;color:inherit;border-radius:3.6rem;overflow:hidden}
@@ -50,12 +56,12 @@
 .method{display:flex;align-items:center;gap:1.45rem;min-height:5rem;font-size:1.5rem}
 .method:after{content:'';width:.6rem;height:.6rem;border:solid #c7cbce;border-width:.18rem .18rem 0 0;transform:rotate(45deg);margin-left:auto;flex:none}
 .method-icon{display:grid;place-items:center;width:3.6rem;height:3.6rem;background:#f1f1f2;border-radius:50%;flex:none}
-.sheet:after{content:'';position:absolute;bottom:.65rem;left:32%;width:36%;height:.45rem;border-radius:1rem;background:black}
+
 @media(max-width:600px){.deposit{border-radius:0}}
 
 #crypto-method,.asset-option,.picker-back{border:0;background:transparent;color:inherit;padding:0;cursor:pointer;font-family:inherit}
 #crypto-method{width:100%;text-align:left}
-body.picking .status{height:4rem;padding:0 1rem 0 2.5rem}
+
 body.picking main:first-of-type,body.picking nav{display:none}
 #picker{padding:0 1rem 1rem}
 .picker-bar{height:5.1rem;display:grid;place-items:center;position:relative}
@@ -75,8 +81,6 @@ body.picking main:first-of-type,body.picking nav{display:none}
 #network-title .coin{width:2.2rem;height:2.2rem;font-size:1.55rem}
 .network-note{display:flex;align-items:flex-start;gap:1.2rem;padding:1.1rem 1.2rem;margin:.25rem 0 .55rem;background:#e2ecff;border-radius:1.1rem;font-size:1.36rem;line-height:1.22}
 .network-note b{flex:none;display:grid;place-items:center;background:#5997ff;color:white;border-radius:50%;width:2rem;height:2rem}
-#networks:not([hidden]) + .home-line{display:block;width:12rem;height:.45rem;flex:none;background:black;border-radius:1rem;margin:.25rem auto}
-.home-line{display:none}
 
 #amount-screen:not([hidden]){display:flex;flex-direction:column}
 #amount-screen{padding:0;background:white}
@@ -96,7 +100,7 @@ body.picking main:first-of-type,body.picking nav{display:none}
 #continue:disabled{opacity:.5}
 .amount-footer p{font-size:1.16rem}
 #keypad{background:#d3d5da;display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;padding:.55rem .35rem max(2rem,7vh);position:relative}
-#keypad:after{content:'';position:absolute;bottom:.4rem;left:32%;width:36%;height:.4rem;border-radius:1rem;background:black}
+
 #keypad button{border:0;border-radius:.35rem;background:white;box-shadow:0 1px #888;font-size:2.2rem;height:clamp(2.8rem,6vh,4.4rem);color:black;line-height:1}
 #keypad button:nth-child(10),#keypad button:last-child{background:none;box-shadow:none}
 #keypad small{font-size:.85rem;color:black;letter-spacing:.19rem;font-weight:bold;margin:.1rem 0 0}
@@ -224,8 +228,18 @@ body.in-history main:first-of-type{display:none}
 #credit-help h2{font-size:2.55rem;line-height:1.12;margin:2.7rem 0 3rem}
 #credit-help ul{padding-left:1.45em}
 #credit-help li+li{margin-top:.55em}
+
+:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+body{padding-top:max(.75rem,var(--safe-top))}
+body.asset-open{background:linear-gradient(#151515 0 max(.75rem,var(--safe-top)),white max(.75rem,var(--safe-top)))}
+body.receipt-open{background:linear-gradient(#f7f8f8 0 max(.75rem,var(--safe-top)),white max(.75rem,var(--safe-top)))}
+body>nav{padding-bottom:max(.7rem,var(--safe-bottom))}
+.sheet,#keypad{padding-bottom:max(1.2rem,var(--safe-bottom))}
+@media (max-width:600px){
+  html{font-size:min(2.976vw,16px)}
+  :is(input[type=search],input[type=text]){font-size:max(16px,1.5rem)}
+}
 </style>
-<header class="status">9:41<svg viewBox="0 0 112 24" aria-hidden="true"><path d="M1 20v-6h4v6zm7 0V10h4v10zm7 0V6h4v14zm7 0V2h4v18z"/><path d="M39 8q12-11 24 0m-20 4q8-7 16 0m-12 4q4-4 8 0" fill="none" stroke="black" stroke-width="3.5"/><circle cx="51" cy="19" r="2"/><rect x="74" y="3" width="33" height="17" rx="5" fill="none" stroke="#888"/><rect x="76" y="5" width="29" height="13" rx="3"/><path d="M109 9h2v5h-2z"/></svg></header>
 <main><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 7 7"/></svg><input type="search" aria-label="Поиск актива" placeholder="Актив"></label>
 <section class="summary"><div class="balance"><strong>4 240 766 ₽</strong><b>USDT</b></div><div class="gain"><span>+784 117,63 ₽ · 18,49%</span>за всё время</div><div class="actions"></div></section>
 <button id="pending-card" hidden><span><strong>Пополнение на проверке</strong><small>Нажмите чтобы узнать подробнее</small></span><i aria-hidden="true"></i></button>
@@ -242,7 +256,7 @@ body.in-history main:first-of-type{display:none}
 <header class="picker-bar"><button class="picker-back" id="network-back" aria-label="Назад к активам"></button><h1 id="network-title" tabindex="-1"></h1></header>
 <p class="network-note"><b aria-hidden="true">ℹ</b>Проверьте, что сеть отправки и сеть получения совпадают</p>
 <div id="network-options"></div>
-</main><div class="home-line" aria-hidden="true"></div>
+</main>
 <main id="amount-screen" hidden>
 <header class="picker-bar"><button class="picker-back" id="amount-back" aria-label="Назад к сетям"></button><h1 id="amount-title">Пополнить</h1></header>
 <div class="amount-entry"><input id="quantity" aria-label="Сумма пополнения" aria-describedby="minimum-note limit-note" autocomplete="off" inputmode="none" placeholder="0" maxlength="22"><span id="unit"></span></div>
@@ -843,13 +857,11 @@ settings.querySelector('.handle').onclick = () => settings.close();
 settings.onclick = event => { if (event.target === settings) settings.close(); };
 </script><style>
 body:has(#more-screens:not([hidden])) > main{display:none}
-body.asset-open > nav{display:none}body.asset-open .status{background:#151515;color:white}body.asset-open .status svg{filter:invert(1)}
-body.receipt-open .status{background:#f7f8f8;color:black}body.receipt-open .status svg{filter:none}body.asset-open:after{content:'';height:.4rem;width:12rem;border-radius:1rem;background:black;margin:.65rem auto;flex:none}
+body.asset-open > nav{display:none}
 nav[data-page] div{color:#949ca6}nav[data-page] div.selected{color:#333}
 nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor:pointer;padding:0}
 </style><template id="more-markup"><div id="crypto-app-demo" class="viz-dotted-background">
   <div class="cd-phone" lang="ru" aria-label="Прототип Crypto Deposit">
-    <div class="cd-status" aria-hidden="true"><strong>22:01</strong><span>▂▄▆ <i data-lucide="wifi"></i> <i data-lucide="battery-full"></i></span></div>
     <section class="cd-screen" data-screen="market" aria-label="Что купить">
       <label class="cd-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 7 7"/></svg><input type="search" placeholder="Актив" aria-label="Поиск по названию или тикеру"></label>
       <div class="market-segment" role="group" aria-label="Разделы «Что купить»"><button data-segment="catalog" aria-pressed="true">Каталог криптовалют</button><button data-segment="predictions" aria-pressed="false">Рынок предсказаний</button></div>
@@ -871,7 +883,6 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
       <button type="button" disabled><i data-lucide="message-square-text" aria-hidden="true"></i>Чат</button>
       <button type="button" class="cursor-interaction" data-tab="profile">●Профиль</button>
     </nav>
-    <div class="cd-home" aria-hidden="true"></div>
 <section class="trade" hidden aria-label="Карточка криптовалюты">
  <header><button type="button" class="return" aria-label="Вернуться к активам">‹</button><select aria-label="Торговая пара"></select><span class="asset-name"></span>
  <nav aria-label="Разделы актива"><button>Обзор</button><button>Стакан</button><button>Операции</button></nav></header>
@@ -879,7 +890,7 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 </section>
 <style>
 #crypto-app-demo .trading{--trade-dark:#151515;--trade-yellow:#ffdf29;--trade-green:#088541;--trade-red:#d72d36}
-#crypto-app-demo .trading .cd-status,#crypto-app-demo .trade header{background:var(--trade-dark);color:#fff}
+#crypto-app-demo .trade header{background:var(--trade-dark);color:#fff}
 #crypto-app-demo .trade{position:absolute;inset:4.2215rem 0 1.6369rem;background:white;display:flex;flex-direction:column}
 #crypto-app-demo .cd-overlay{z-index:3}
 #crypto-app-demo .trade header{text-align:center;position:relative;padding-top:0.5169rem}
@@ -932,9 +943,6 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 #crypto-app-demo h1,#crypto-app-demo h2,#crypto-app-demo p{margin:0;color:inherit}
 #crypto-app-demo button,#crypto-app-demo input{font:inherit;color:inherit}
 #crypto-app-demo button{border:0;background:none;padding:0}
-#crypto-app-demo .cd-status{display:flex;align-items:center;justify-content:space-between;padding:0 2.4123rem;color:#121416;font-size:1.2923rem}
-#crypto-app-demo .cd-status span{display:flex;gap:0.4308rem;align-items:center}
-#crypto-app-demo .cd-status svg{width:1.2923rem;height:1.2923rem}
 #crypto-app-demo .cd-screen{display:flex;flex-direction:column;min-height:0}
 #crypto-app-demo .cd-search{display:flex;align-items:center;gap:0.6031rem;margin:0.5169rem 1.12rem 0.8615rem;padding:0 0.8615rem;background:var(--control);border-radius:0.9477rem;color:var(--secondary)}
 #crypto-app-demo .cd-search input{width:100%;height:3.7908rem;background:transparent;border:0;min-width:0}
@@ -955,8 +963,7 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 #crypto-app-demo .cd-nav button{display:grid;align-content:center;justify-items:center;gap:0.3446rem;color:var(--secondary);font-size:0.9477rem;opacity:1}
 #crypto-app-demo .cd-nav button[aria-current]{color:var(--ink);font-weight:700}
 #crypto-app-demo .cd-nav svg{width:1.8092rem;height:1.8092rem}
-#crypto-app-demo .cd-home{background:var(--control);display:grid;justify-items:center;align-items:end;padding-bottom:0.4308rem}
-#crypto-app-demo .cd-home:after{content:"";height:0.3446rem;width:35%;border-radius:1.0338rem;background:#121416}
+
 #crypto-app-demo .cd-profile .cd-scroll{padding-top:0}
 #crypto-app-demo .cd-exit{display:block;margin-left:auto}
 #crypto-app-demo .cd-name{display:flex;justify-content:space-between;align-items:center;margin:0.1723rem 0 1.4646rem}
@@ -973,7 +980,7 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 <style>
 :host{flex:1;min-height:0;overflow:hidden}#crypto-app-demo{display:block;height:100%;padding:0}
 #crypto-app-demo .cd-phone{width:100%;height:100%;border:0;border-radius:0;display:flex;flex-direction:column;font-family:inherit}
-#crypto-app-demo .cd-screen{height:100%}#crypto-app-demo .cd-status,#crypto-app-demo .cd-nav,#crypto-app-demo .cd-home{display:none}
+#crypto-app-demo .cd-screen{height:100%}#crypto-app-demo .cd-nav{display:none}
 #crypto-app-demo .trade{inset:0}#crypto-app-demo .cd-search{margin-top:0}
 
 #crypto-app-demo [data-screen=market] {color:#323232;--link:#267afa;--secondary:#89929b;--positive:var(--catalog-up);--negative:var(--catalog-down)}
@@ -1002,7 +1009,7 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 #crypto-app-demo .collection .cd-asset{height:6.1169rem;min-height:6.1169rem}
 #crypto-app-demo .collection .cd-quote small:first-letter{font-variant-numeric:tabular-nums}
 #crypto-app-demo .cd-asset[data-asset="0:5"] .cd-quote small{color:#85898e}
-#crypto-app-demo .gesture-line{width:36%;height:0.3446rem;border-radius:0.6892rem;background:#111;flex:none;margin:1.4646rem auto 0.5169rem}
+
 @media(prefers-reduced-motion:no-preference){.collection[open]{animation:collection-in .22s ease-out}@keyframes collection-in{from{transform:translateY(45%);opacity:.5}to{transform:none;opacity:1}}}
 #crypto-app-demo .order-ticket{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;overflow:auto;color:#323232}
 #crypto-app-demo .order-head{position:relative;background:radial-gradient(ellipse at right bottom,#72441c,transparent 58%),#050505;color:#fff;padding:0.5169rem 1.8092rem 3.6185rem}
@@ -1084,7 +1091,7 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 #crypto-app-demo .ev-frame h3{font-size:var(--row-text);margin:1.4rem 0 .4rem}
 #crypto-app-demo .ev-frame p{line-height:1.4}
 #crypto-app-demo .ev-frame details{margin:.8rem 0;color:#606970;font-size:var(--caption-text);white-space:pre-line}
-#crypto-app-demo .ev-frame footer{padding:1rem var(--page-gutter) max(1.3rem,env(safe-area-inset-bottom));border-top:1px solid #eee;background:white}
+#crypto-app-demo .ev-frame footer{padding:1rem var(--page-gutter) max(1.3rem,var(--safe-bottom));border-top:1px solid #eee;background:white}
 #crypto-app-demo .ev-modes,#crypto-app-demo .ev-formhead{display:flex;gap:.6rem;align-items:center}
 #crypto-app-demo .ev-modes{background:var(--soft);border-radius:1rem;padding:.2rem;margin-bottom:.75rem}
 #crypto-app-demo .ev-frame footer button{border-radius:1rem;cursor:pointer;min-height:3.4rem;flex:1;font-family:inherit}
@@ -1103,8 +1110,6 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 #crypto-app-demo .ev-frame .ev-submit{margin-top:1rem;background:#ffdf29;width:100%}
 #crypto-app-demo .ev-submit:disabled{opacity:.45}
 
-#crypto-app-demo .ev-status{background:#151515;color:white;display:flex;justify-content:space-between;align-items:center;padding:0 2.4rem 0 4rem;height:5.5rem;flex:none;font-size:1.55rem;font-weight:650}
-#crypto-app-demo .ev-status svg{width:7rem;height:1.5rem;filter:invert(1)}
 #crypto-app-demo .ev-frame header{display:block;text-align:center;position:relative;padding:.6rem 0 0;background:#151515}
 #crypto-app-demo .ev-frame header>button{position:absolute;left:.3rem;top:.3rem}
 #crypto-app-demo .ev-frame header strong{display:block;margin:0 auto .65rem;width:80%;font-size:1.55rem;font-weight:700;line-height:1.2}
@@ -1129,7 +1134,7 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 #crypto-app-demo .ev-history h2{font-size:var(--section-text)}
 #crypto-app-demo .ev-frame footer{border:0}
 #crypto-app-demo .ev-frame .ev-actions button{border-radius:1.4rem}
-#crypto-app-demo .ev-frame>.gesture-line{margin:.5rem auto}
+
 #crypto-app-demo .ev-book{padding:1.55rem var(--page-gutter)}
 #crypto-app-demo .ev-book .book-head{align-items:center;margin:0 0 .85rem}
 #crypto-app-demo .ev-book .ev-modes{margin:0}
@@ -1161,6 +1166,18 @@ nav button{font:inherit;color:inherit;background:none;border:0;width:100%;cursor
 #crypto-app-demo .et-trade-form .order-primary{margin-top:0}
 #crypto-app-demo .event-ticket .order-primary:disabled{opacity:.55}
 #crypto-app-demo .event-ticket .order-receipt{padding-top:4rem}
+
+#crypto-app-demo .ev-frame header{padding-top:calc(.6rem + var(--safe-top))}
+#crypto-app-demo .ev-frame header>button{top:calc(.3rem + var(--safe-top))}
+#crypto-app-demo .event-ticket .order-head{padding-top:calc(.65rem + var(--safe-top))}
+#crypto-app-demo .event-ticket .order-receipt{padding-top:calc(4rem + var(--safe-top))}
+#crypto-app-demo .order-form,#crypto-app-demo .order-receipt,#crypto-app-demo .trade footer{padding-bottom:max(1.2rem,var(--safe-bottom))}
+#crypto-app-demo .collection[open]{padding-bottom:var(--safe-bottom)}
+#crypto-app-demo .ev-description[open]{padding-bottom:max(1.5rem,var(--safe-bottom))}
+@media (max-width:600px){
+  #crypto-app-demo .cd-search input{font-size:max(16px,var(--row-text))}
+  #crypto-app-demo .order-form input{font-size:max(16px,1.45rem)}
+}
 </style></template>
 <script>
 const host=document.createElement('div');host.id='more-screens';host.hidden=true;
@@ -1182,7 +1199,6 @@ function switchPage(page){
   host.hidden=page==='home';
   if(!host.hidden)showCatalogPage(page);
 }
-
 
 {
   const root = shell.querySelector('#crypto-app-demo');
@@ -1220,7 +1236,7 @@ function switchPage(page){
   const collection=document.createElement('dialog');
   collection.className='collection';
   collection.setAttribute('aria-labelledby','collection-title');
-  collection.innerHTML='<header><button type="button" class="cd-link" autofocus>Закрыть</button></header><div class="collection-scroll"><h2 id="collection-title"></h2><div class="collection-list"></div></div><div class="gesture-line" aria-hidden="true"></div>';
+  collection.innerHTML='<header><button type="button" class="cd-link" autofocus>Закрыть</button></header><div class="collection-scroll"><h2 id="collection-title"></h2><div class="collection-list"></div></div>';
   market.parentElement.append(collection);
   const collectionScroll=collection.querySelector('.collection-scroll');
   let resumeCollection=false;
@@ -2183,8 +2199,8 @@ function switchPage(page){
       : 'Исход «Да» выиграет, если подтвердится следующее: '+answer[0].toLowerCase()+answer.slice(1)+'.';
     const finish=new Date(meta.end).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
     const description=condition+' Рынок закрывается '+finish+' (UTC). При расчёте выигравшая доля приносит 1 USDC, проигравшая — 0 USDC.';
-    eventDialog.innerHTML=`<div class="ev-frame"><div class="ev-status" aria-hidden="true"></div><header><button aria-label="Назад к событиям">‹</button><strong>${item[0]}</strong><nav aria-label="Разделы события"><button aria-pressed="true">Обзор</button><button aria-pressed="false">Стакан</button><button aria-pressed="false">Операции</button></nav></header><main><div class="ev-overview"><div class="ev-price"><h1>${percent(info.yes)}</h1><span>Вероятность «Да»</span></div><div class="ev-chart"></div><div class="periods"></div><button class="cd-card ev-about"><strong>О событии</strong><span></span></button></div><div class="ev-book" hidden></div><div class="ev-history" hidden></div></main><footer></footer><div class="gesture-line" aria-hidden="true"></div></div><div class="event-ticket order-ticket" hidden></div><dialog class="collection ev-description" aria-label="О событии"><button class="cd-link">Закрыть</button><h2>О событии</h2><p></p><details><summary>Полные условия на английском</summary><p lang="en"></p></details></dialog>`;
-    eventDialog.querySelector('.ev-status').innerHTML=document.querySelector('body > .status').innerHTML;
+    eventDialog.innerHTML=`<div class="ev-frame"><header><button aria-label="Назад к событиям">‹</button><strong>${item[0]}</strong><nav aria-label="Разделы события"><button aria-pressed="true">Обзор</button><button aria-pressed="false">Стакан</button><button aria-pressed="false">Операции</button></nav></header><main><div class="ev-overview"><div class="ev-price"><h1>${percent(info.yes)}</h1><span>Вероятность «Да»</span></div><div class="ev-chart"></div><div class="periods"></div><button class="cd-card ev-about"><strong>О событии</strong><span></span></button></div><div class="ev-book" hidden></div><div class="ev-history" hidden></div></main><footer></footer></div><div class="event-ticket order-ticket" hidden></div><dialog class="collection ev-description" aria-label="О событии"><button class="cd-link">Закрыть</button><h2>О событии</h2><p></p><details><summary>Полные условия на английском</summary><p lang="en"></p></details></dialog>`;
+
     const sheet=eventDialog.querySelector('.ev-description');
     sheet.querySelector('p').textContent=description;
     sheet.querySelector('[lang=en]').textContent=meta.rule;
@@ -2284,7 +2300,6 @@ function switchPage(page){
         (action?.disabled?footer.querySelector('.sell'):action)?.focus();
       }
       screen.innerHTML=`
-        <div class="ev-status" aria-hidden="true"></div>
         <div class="order-head">
           <div class="event-order-toolbar"><button class="order-back" aria-label="Назад к событию">‹</button><div class="order-toggle"><button aria-pressed="${buying}">Купить</button><button aria-pressed="${!buying}">Продать</button></div></div>
           <div class="order-market"><img src="${info.image}" alt=""><h2 class="event-order-title">${item[0]}</h2></div>
@@ -2304,7 +2319,7 @@ function switchPage(page){
             <small class="et-fee">Комиссия ${fmt(fee)} USDT</small>
           </div>
         </form>`;
-      screen.querySelector('.ev-status').innerHTML=document.querySelector('body > .status').innerHTML;
+
       screen.querySelector('.order-back').onclick=back;
       screen.querySelectorAll('.order-toggle button').forEach((b,i)=>b.onclick=()=>order(i===0,side));
       const form=screen.querySelector('form'),input=form.querySelector('input'),submit=form.querySelector('.order-primary');
@@ -2597,4 +2612,12 @@ document.querySelectorAll('#assets .row').forEach((row,i)=>{
  row.onclick=()=>openWalletAsset(i,row);
  row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();row.click();}};
 });
-</script></html>
+</script>
+<script>
+if (window.isSecureContext && /^https?:$/.test(location.protocol) && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Offline mode unavailable', error));
+  });
+}
+</script>
+</html>
