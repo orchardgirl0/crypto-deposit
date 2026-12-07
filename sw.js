@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'crypto-deposit-pwa-';
-const CACHE_NAME = CACHE_PREFIX + '8b13436bab0467f1';
+const CACHE_NAME = CACHE_PREFIX + 'ac943c70d74a1079';
 const appUrl = new URL('./index.html', self.registration.scope).href;
 const staticFiles = [
   "./app-icons/apple-touch-icon.png",
